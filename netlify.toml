@@ -1,0 +1,19 @@
+# Netlify-configuratie — camperbouwtools.nl
+# Pure statische site: geen build-stap, publiceer de projectmap zelf.
+
+[build]
+  publish = "."
+
+# Beveiligingsheaders voor alle pagina's.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# HTML niet lang cachen, zodat updates meteen zichtbaar zijn.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

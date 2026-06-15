@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camper Kabeldikte Calculator — Kabeldoorsnede &amp; Zekering Berekenen</title>
+  <meta name="description" content="Bereken de juiste kabeldikte (mm²) en zekeringwaarde voor je camper. Vul stroom of vermogen, systeemspanning en kabellengte in — krijg direct de veilige doorsnede, spanningsval en zekering. Voor 12V en 24V.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="/" class="nav-logo" aria-label="CamperTools — home">
+      <svg class="logo-mark" viewBox="0 0 42 28" aria-hidden="true">
+        <path d="M2.6 22.5V15q0-1.3 1.1-2L6.6 11.2q.5-.2 1.1-.2H27q1.5 0 1.7 1.4L29.6 22.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2.6 22.5H6.2M11.8 22.5H21.2M26.8 22.5H29.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M9 10.8h15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M8.5 9.4Q16 8.2 24.5 9.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M4.3 14.6 6.7 12.3q.3-.3.8-.3H8.2v2.9H4.6q-.3 0-.3-.3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="10" y="13" width="7.4" height="3.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="9" cy="22.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="24" cy="22.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <g class="logo-gear">
+          <circle class="accent" cx="34" cy="6.5" r="3" fill="none" stroke-width="1.5"/>
+          <path class="accent" d="M37 6.5h1.3M36.12 8.62l.92.92M34 9.5v1.3M31.88 8.62l-.92.92M31 6.5h-1.3M31.88 4.38l-.92-.92M34 3.5V2.2M36.12 4.38l.92-.92" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+          <circle class="vul-vol" cx="34" cy="6.5" r="1.05"/>
+        </g>
+      </svg>
+      <span class="logo-tekst">Camper<span>Tools</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/elektra/">Elektra</a></li>
+      <li><a href="/kabels/" class="active">Kabels</a></li>
+      <li><a href="/water/">Water</a></li>
+      <li><a href="/gewicht/">Gewicht</a></li>
+      <li><a href="/isolatie/">Isolatie</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="tool-header">
+    <p class="tool-eyebrow">Rekentool</p>
+    <h1>Kabeldikte &amp; Zekering Calculator</h1>
+    <p class="tool-lead">Vul in hoeveel stroom (of vermogen) er door je kabel loopt en hoe lang die kabel is. Wij rekenen de veilige kabeldoorsnede in mm² uit, de bijbehorende zekering en hoeveel spanning je onderweg verliest — voor een 12V- of 24V-camperinstallatie.</p>
+  </header>
+
+  <!-- TOOL BODY -->
+  <main class="tool-main">
+
+    <section class="tool-inputs">
+
+      <div class="veld-groep">
+        <label for="preset-select">
+          <span class="label-tekst">Veelvoorkomend circuit (optioneel)</span>
+          <select id="preset-select">
+            <option value="">Kies een circuit om in te vullen…</option>
+          </select>
+        </label>
+        <span class="veld-hint">Een keuze vult voorbeeldwaarden in. Pas ze daarna gewoon aan jouw situatie aan.</span>
+      </div>
+
+      <div class="veld-groep">
+        <span class="label-tekst">Systeemspanning</span>
+        <div class="segmented" role="radiogroup" aria-label="Systeemspanning">
+          <input type="radio" name="voltage" id="volt-12" value="12" checked>
+          <label for="volt-12">12 V</label>
+          <input type="radio" name="voltage" id="volt-24" value="24">
+          <label for="volt-24">24 V</label>
+          <input type="radio" name="voltage" id="volt-48" value="48">
+          <label for="volt-48">48 V</label>
+        </div>
+        <span class="veld-hint">De meeste zelfbouwcampers werken op 12 V. Bij 24 V loopt er bij hetzelfde vermogen half zoveel stroom — dat scheelt koper.</span>
+      </div>
+
+      <div class="veld-groep">
+        <span class="label-tekst">Wat weet je van de verbruiker?</span>
+        <div class="segmented" role="radiogroup" aria-label="Invoer: stroom of vermogen">
+          <input type="radio" name="mode" id="mode-stroom" value="stroom" checked>
+          <label for="mode-stroom">Stroom (A)</label>
+          <input type="radio" name="mode" id="mode-vermogen" value="vermogen">
+          <label for="mode-vermogen">Vermogen (W)</label>
+        </div>
+
+        <div id="veld-stroom" style="margin-top:0.8rem;">
+          <label for="in-stroom">
+            <span class="label-tekst">Stroom door de kabel</span>
+            <input type="number" id="in-stroom" min="0" step="0.1" inputmode="decimal" placeholder="bijv. 30" aria-describedby="hint-stroom">
+          </label>
+          <span class="veld-hint" id="hint-stroom">In ampère (A). Staat dit niet op je apparaat? Schakel hierboven naar "Vermogen (W)".</span>
+        </div>
+
+        <div id="veld-vermogen" style="margin-top:0.8rem;" hidden>
+          <label for="in-vermogen">
+            <span class="label-tekst">Vermogen van de verbruiker</span>
+            <input type="number" id="in-vermogen" min="0" step="1" inputmode="numeric" placeholder="bijv. 1000" aria-describedby="hint-vermogen">
+          </label>
+          <span class="veld-hint" id="hint-vermogen">In watt (W). We delen dit door de systeemspanning om de stroom te bepalen.</span>
+        </div>
+      </div>
+
+      <div class="veld-groep">
+        <label for="in-lengte">
+          <span class="label-tekst">Kabellengte — enkele richting</span>
+          <input type="number" id="in-lengte" min="0" step="0.1" inputmode="decimal" placeholder="bijv. 3" aria-describedby="hint-lengte">
+        </label>
+        <span class="veld-hint" id="hint-lengte">In meter, van de bron naar de verbruiker. We rekenen automatisch heen én terug (plus- en minkabel).</span>
+      </div>
+
+      <div class="veld-groep">
+        <span class="label-tekst">Maximale spanningsval</span>
+        <div class="segmented" role="radiogroup" aria-label="Maximale spanningsval">
+          <input type="radio" name="drop" id="drop-3" value="3" checked>
+          <label for="drop-3">3% — kritisch</label>
+          <input type="radio" name="drop" id="drop-5" value="5">
+          <label for="drop-5">5% — gewoon</label>
+          <input type="radio" name="drop" id="drop-10" value="10">
+          <label for="drop-10">10% — onkritisch</label>
+        </div>
+        <span class="veld-hint">3% voor laadkabels, koelkast en verlichting (gevoelig voor spanningsverlies). 5–10% mag voor minder kritische verbruikers over korte afstand.</span>
+      </div>
+
+      <div class="tool-action">
+        <button type="button" class="btn-primary" id="btn-bereken">Bereken kabeldikte</button>
+      </div>
+
+      <div class="foutmelding" id="fout" hidden></div>
+    </section>
+
+    <!-- RESULTATEN -->
+    <section class="tool-results" id="resultaten" hidden>
+      <h2 class="results-titel">Jouw kabel- en zekeringadvies</h2>
+      <p class="wizard-stap-uitleg" id="advies-intro"></p>
+
+      <div class="spec-rij" id="spec-rij"></div>
+
+      <div class="resultaat-grid" id="resultaat-grid"></div>
+
+      <div id="advies-meldingen"></div>
+
+      <section class="advies-sectie">
+        <h3>Dit heb je nodig</h3>
+        <ul class="product-lijst" id="product-lijst"></ul>
+        <p class="prijs-disclaimer">Prijzen worden niet getoond omdat kabel per meter en per type sterk verschilt. Links gaan naar een passende zoekopdracht bij Bol.com. Dit zijn affiliate-links: koop je via zo'n link, dan ontvangen wij mogelijk een kleine commissie — zonder meerkosten voor jou.</p>
+      </section>
+
+      <div class="wizard-nav" style="margin-top:var(--space-lg);">
+        <button type="button" class="btn-secundair" id="btn-opnieuw">↺ Opnieuw beginnen</button>
+        <span>
+          <button type="button" class="btn-secundair btn-kopieer" id="btn-kopieer">Kopieer samenvatting</button>
+          <span class="kopieer-status" id="kopieer-status" hidden>Gekopieerd ✓</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- UITLEG SECTIE (SEO-content) -->
+    <section class="tool-explainer">
+      <h2>Hoe bereken je de juiste kabeldikte?</h2>
+      <p>
+        Te dunne kabels zijn een van de meest voorkomende — en gevaarlijkste — fouten in een
+        zelfbouwcamper. Een kabel die te dun is voor de stroom die erdoorheen loopt, wordt warm,
+        verliest spanning en kan in het ergste geval brand veroorzaken. De juiste doorsnede hangt
+        af van drie dingen: hoeveel stroom (ampère) erdoorheen gaat, hoe lang de kabel is, en
+        hoeveel spanningsverlies je accepteert. Deze calculator rekent met de Europese
+        koperconstante (κ ≈ 56 m/Ω·mm²) en houdt rekening met de volledige heen- en terugweg van
+        de stroom — want zowel de plus- als de minkabel telt mee.
+      </p>
+      <p>
+        Spanningsval is de stille spelbreker. Over een lange, dunne kabel "lekt" een deel van je
+        12 volt weg als warmte, en juist gevoelige apparaten — een compressorkoelkast, een
+        laadregelaar, LED-verlichting — werken slechter bij een te lage spanning. Daarom rekenen
+        we standaard met maximaal 3% spanningsval voor kritische circuits. Voor minder gevoelige
+        verbruikers over korte afstand mag dat oplopen tot 5 of zelfs 10%. Hoe langer de kabel,
+        hoe dikker hij moet zijn om binnen die grens te blijven: bij lange runs bepaalt de
+        spanningsval de dikte, niet de stroom.
+      </p>
+      <p>
+        De zekering ten slotte beschermt niet je apparaat, maar je kabel. Een zekering moet
+        daarom altijd lager zijn dan wat de gekozen kabel veilig aankan, en hoger dan de normale
+        werkstroom — zo slaat hij door vóórdat de kabel oververhit raakt, maar niet bij gewoon
+        gebruik. Voor continue belasting (zoals een omvormer of koelkast) kies je de zekering
+        vaak een maatje ruimer, en voor motoren of compressors een traag-smeltend type tegen de
+        aanloopstroom. Onze uitkomsten zijn een veilig startpunt; controleer altijd de specificatie
+        van je eigen kabel, want isolatietype, temperatuur en het bundelen van kabels beïnvloeden
+        hoeveel stroom een ader echt aankan.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- INTERNE LINKS -->
+  <section class="tool-related">
+    <h3>Andere calculators</h3>
+    <div class="related-grid">
+      <a href="/elektra/" class="related-kaart"><strong><svg class="icon icon-sm" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vul" d="m13 2-10 12h9l-1 8 10-12h-9l1-8z"/><path d="m13 2-10 12h9l-1 8 10-12h-9l1-8z"/></svg> Elektra</strong><span>Accu &amp; zonnepanelen</span></a>
+      <a href="/water/" class="related-kaart"><strong><svg class="icon icon-sm" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vul" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg> Water</strong><span>Tankgrootte berekenen</span></a>
+      <a href="/gewicht/" class="related-kaart"><strong><svg class="icon icon-sm" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vul" d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path class="vul" d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> Gewicht</strong><span>Payload &amp; laadvermogen</span></a>
+      <a href="/isolatie/" class="related-kaart"><strong><svg class="icon icon-sm" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vul" d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> Isolatie</strong><span>R-waarde berekenen</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© <span class="js-year">2025</span> Camperbouwtools.nl</p>
+    <p class="disclaimer">Uitkomsten zijn indicatief en geen vervanging van een gecertificeerde installatie. Twijfel je? Laat je elektra controleren door een vakman.</p>
+  </footer>
+
+  <script src="../js/shared.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>

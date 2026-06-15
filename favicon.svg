@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1C1F23"/>
+  <g fill="none" stroke="#F0EEE9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- carrosserie -->
+    <path d="M11 46V31q0-3 2.4-4.4L19 23q1-.6 2.2-.6H44q3 0 3.4 3L51 46"/>
+    <!-- onderkant met wielgaten -->
+    <path d="M11 46H16M27 46H40M46 46H51"/>
+    <!-- imperiaal + surfplank -->
+    <path d="M20 21H43" stroke-width="2.2"/>
+    <path d="M19 17Q32 14 45 17" stroke-width="2.2"/>
+    <!-- raam -->
+    <rect x="24" y="27" width="13" height="7" rx="2" stroke-width="2.2"/>
+    <!-- wielen -->
+    <circle cx="20" cy="46" r="5"/>
+    <circle cx="46" cy="46" r="5"/>
+  </g>
+  <!-- gereedschap: tandwiel-accent -->
+  <g stroke="#F5A623" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <circle cx="50" cy="15" r="5"/>
+    <path d="M55 15h2M53.54 18.54l1.41 1.41M50 20v2M46.46 18.54l-1.41 1.41M45 15h-2M46.46 11.46l-1.41-1.41M50 10V8M53.54 11.46l1.41-1.41"/>
+  </g>
+  <circle cx="50" cy="15" r="1.9" fill="#F5A623"/>
+</svg>
