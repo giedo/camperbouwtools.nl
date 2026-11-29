@@ -1,0 +1,205 @@
+<!--meta
+{
+  "id": "home",
+  "type": "home",
+  "nl": { "path": "/", "title": "Camperbouwtools — de rekenkaart voor zelfbouwers in heel Europa", "description": "Gratis rekentools voor wie zelf een bus ombouwt: kies je bestemming op de kaart van Europa en zie je zonnepanelen, accu, water en isolatie. Met gemeten zonuren (PVGIS), zonder account." },
+  "en": { "path": "/en/", "title": "Camperbouwtools — the calculator map for van builders across Europe", "description": "Free calculators for DIY van builders: pick your destination on the map of Europe and see your solar, battery, water and insulation. Using measured sun hours (PVGIS), no account needed." },
+  "scripts": ["/js/elektra-advies.js", "/js/home.js"],
+  "faq": [
+    { "q": { "nl": "Zijn de tools echt gratis?", "en": "Are the calculators really free?" },
+      "a": { "nl": "Ja. Je hebt geen account nodig en er is geen betaalde versie. Ik houd de site in de lucht met affiliate-links: koop je een product via een link, dan krijg ik soms een kleine commissie van de winkel. Jij betaalt daar niets extra voor.", "en": "Yes. No account and no paid tier. I keep the site running through affiliate links: if you buy a product through a link, the shop may pay me a small commission. You pay nothing extra." } },
+    { "q": { "nl": "Waar komen de zonuren op de kaart vandaan?", "en": "Where do the sun hours on the map come from?" },
+      "a": { "nl": "Uit PVGIS, de zonnedatabase van het Joint Research Centre van de Europese Commissie (SARAH3-satellietdata, 2015 tot en met 2020). Per bestemming staat de gemiddelde instraling op een plat dak, het zomerhalfjaar (april tot september) en het winterhalfjaar apart.", "en": "From PVGIS, the solar database of the European Commission's Joint Research Centre (SARAH3 satellite data, 2015 to 2020). For each destination I use the average radiation on a flat roof, with the summer half (April to September) and the winter half kept apart." } },
+    { "q": { "nl": "Bewaar je wat ik invul?", "en": "Do you store what I enter?" },
+      "a": { "nl": "Nee. Alle berekeningen gebeuren in je eigen browser; wat je invult verlaat je apparaat niet. Alleen feedback die je zelf verstuurt komt bij mij binnen, anoniem. Zie <a href='/cookies/'>cookies &amp; privacy</a>.", "en": "No. Every calculation runs in your own browser; what you enter never leaves your device. Only feedback you choose to send reaches me, anonymously. See <a href='/en/cookies/'>cookies &amp; privacy</a>." } },
+    { "q": { "nl": "Hoe nauwkeurig zijn de uitkomsten?", "en": "How accurate are the results?" },
+      "a": { "nl": "Ze zijn bedoeld om de juiste maat te kiezen, niet om een installateur te vervangen. Ik reken met gemeten data en gangbare normen (PVGIS, KNMI, EN ISO 6946, RDW) en kies bij twijfel de veilige kant. Onder elke tool staat de formule, zodat je het zelf kunt narekenen.", "en": "They are meant for choosing the right size, not for replacing an installer. I use measured data and common standards (PVGIS, KNMI, EN ISO 6946, Dutch RDW) and lean to the safe side. Every calculator shows its formula so you can check it." } },
+    { "q": { "nl": "Werkt het ook voor 24 volt, een caravan of een camper met opbouw?", "en": "Does it work for 24 volt, a caravan or a coachbuilt motorhome?" },
+      "a": { "nl": "De kabelcalculator rekent met 12, 24 en 48 volt. Elektra, water en isolatie werken voor elk type camper of caravan; de standaardmaten in de gewicht- en isolatietool gaan uit van bestelbussen (L1H1 tot L3H3), maar je kunt alles zelf invullen.", "en": "The cable calculator handles 12, 24 and 48 volt. Electrics, water and insulation work for any campervan, motorhome or caravan; the presets in the weight and insulation tools assume panel vans (L1H1 to L3H3), but every value can be entered by hand." } },
+    { "q": { "nl": "Welke tools komen er nog bij?", "en": "Which calculators are coming next?" },
+      "a": { "nl": "Op de planning: een standkachel-calculator (vermogen en diesel per nacht, uit het warmteverlies van je isolatie), een aslast-check voor voor- en achteras, en een gasfles-planner. Laat onder een tool weten wat jij mist.", "en": "Planned: a diesel heater calculator (output and fuel per night, from your insulation's heat loss), an axle load check, and an LPG bottle planner. Tell me under any calculator what you are missing." } }
+  ]
+}
+-->
+    <div class="vel-marge">
+      <div class="raster-boven" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+      <div class="raster-zij" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+      <section class="vel" aria-labelledby="hero-kop">
+        <div class="kaartvlak">{{kaart}}</div>
+        <div class="vouw" style="left:25%" aria-hidden="true"></div><div class="vouw" style="left:50%" aria-hidden="true"></div><div class="vouw" style="left:75%" aria-hidden="true"></div><div class="vouw vouw--h" aria-hidden="true"></div>
+
+        <nav class="index index--kaart" aria-label="{{Rekentools||Calculators}}">
+          <a href="{{link:elektra}}">{{Elektra||Electrics}}</a><a href="{{link:kabels}}">{{Kabels||Cables}}</a><a href="{{link:water}}">Water</a><a href="{{link:gewicht}}">{{Gewicht||Weight}}</a><a href="{{link:isolatie}}">{{Isolatie||Insulation}}</a><a class="taal" href="{{=alt_path}}" hreflang="{{=alt_lang}}" lang="{{=alt_lang}}">{{English||Nederlands}}</a>
+        </nav>
+
+        <header class="kartouche kader">
+          <a href="{{link:home}}" class="merk"><svg viewBox="0 0 120 72" aria-hidden="true"><use href="#e12v"/></svg><span>camperbouwtools</span></a>
+          <h1 id="hero-kop">{{Waar rijd je heen?||Where are you driving?}}</h1>
+          <p class="lead">{{Je bestemming bepaalt je zonnepanelen, accu en isolatie. Gratis rekentools voor zelfbouwers in heel Europa.||Your destination decides your solar, battery and insulation. Free calculators for van builders across Europe.}}</p>
+        </header>
+
+        <form class="legenda kader" id="legenda" action="{{link:elektra}}" method="get" aria-labelledby="legenda-kop">
+          <h2 id="legenda-kop">{{Legenda van jouw reis||Legend of your trip}}</h2>
+          <div class="legenda-velden">
+            <label><span class="veldnaam">{{Van||From}}</span><select name="van" id="lg-van">{{opties:utrecht}}</select></label>
+            <label><span class="veldnaam">{{Naar||To}}</span><select name="bestemming" id="lg-naar">{{opties:algarve}}</select></label>
+            <fieldset class="knoppenrij knoppenrij--half">
+              <legend class="visually-hidden">{{Seizoen||Season}}</legend>
+              <input type="radio" name="seizoen" id="lg-zomer" value="zomer" checked><label for="lg-zomer">{{Zomer||Summer}}</label>
+              <input type="radio" name="seizoen" id="lg-winter" value="winter"><label for="lg-winter">Winter</label>
+            </fieldset>
+            <fieldset class="knoppenrij knoppenrij--half">
+              <legend class="visually-hidden">{{Personen||People}}</legend>
+              <input type="radio" name="personen" id="lg-p1" value="1"><label for="lg-p1">1</label>
+              <input type="radio" name="personen" id="lg-p2" value="2" checked><label for="lg-p2">{{2 pers.||2 ppl}}</label>
+              <input type="radio" name="personen" id="lg-p3" value="3"><label for="lg-p3">3</label>
+              <input type="radio" name="personen" id="lg-p4" value="4"><label for="lg-p4">4</label>
+            </fieldset>
+            <fieldset class="knoppenrij">
+              <legend class="visually-hidden">{{Dagen zonder bijladen||Days without recharging}}</legend>
+              <input type="radio" name="dagen" id="lg-d2" value="2"><label for="lg-d2">{{2 dagen||2 days}}</label>
+              <input type="radio" name="dagen" id="lg-d3" value="3" checked><label for="lg-d3">3</label>
+              <input type="radio" name="dagen" id="lg-d5" value="5"><label for="lg-d5">5</label>
+              <input type="radio" name="dagen" id="lg-d7" value="7"><label for="lg-d7">7</label>
+            </fieldset>
+          </div>
+          <div class="legenda-rijen" aria-live="polite">
+            <div class="leg"><span class="symbool" id="lg-tint" style="background:var(--zon-4)"></span><span class="uitleg">{{Zon per dag op de bestemming||Sun per day at destination}}</span><span class="waarde"><span id="lg-zon">6,9</span><small>{{u||h}}</small></span></div>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Zonnepanelen voor 1 kWh per dag||Solar for 1 kWh a day}}</span><span class="waarde"><span id="lg-wp">210</span><small>Wp</small></span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg" id="lg-accu-uitleg">{{Accu, 3 dagen zonder bijladen||Battery, 3 days without charging}}</span><span class="waarde"><span id="lg-ah">270</span><small>Ah</small></span></div>
+            <div class="leg"><span class="symbool" style="background:var(--water-tekst)"></span><span class="uitleg" id="lg-water-uitleg">{{Drinkwater, 2 personen||Fresh water, 2 people}}</span><span class="waarde"><span id="lg-water">60</span><small>L</small></span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Isolatie die je nodig hebt||Insulation you need}}</span><span class="waarde">R&nbsp;<span id="lg-r">1,0</span></span></div>
+          </div>
+          <p class="leg-noot" id="lg-noot" hidden></p>
+          <button type="submit" class="btn-primary" id="lg-knop"><span>{{Maak mijn bouwplan||Make my build plan}}</span><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></button>
+        </form>
+
+        <div class="schaalbox kader" aria-hidden="true">
+          <span class="balk"></span><span>500 km</span>
+          <span class="zonband"><i style="background:var(--zon-1)"></i><i style="background:var(--zon-2)"></i><i style="background:var(--zon-3)"></i><i style="background:var(--zon-4)"></i></span>
+          <span>{{Zonuren apr–sep: 4 tot 7||Sun hours Apr–Sep: 4 to 7}}</span>
+          <span id="lg-afstand"></span>
+        </div>
+      </section>
+      <script type="application/json" id="kaartdata">{{kaartdata}}</script>
+    </div>
+
+    <section class="sectie wrap" aria-labelledby="tools-kop">
+      <div class="sectie-kop">
+        <h2 id="tools-kop" class="opkomst">{{Legenda: vijf rekentools||Legend: five calculators}}</h2>
+        <p class="opkomst" style="--d:1">{{Elk symbool is een tool. Ze rekenen in eenheden die je kunt bestellen en geven elkaar door wat ze weten: liters en accukilo's tellen mee in je laadvermogen.||Each symbol is a calculator. They answer in units you can order and pass on what they know: litres and battery kilos count towards your payload.}}</p>
+      </div>
+      <div class="toolslegenda kader opkomst">
+        <a class="tool-regel" href="{{link:elektra}}">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><rect x="2" y="10" width="68" height="28" fill="#f2c98d" stroke="#161616" stroke-width="3"/><circle cx="36" cy="24" r="8" fill="#d7301f"/><path d="M36 4v4M36 40v4M14 24h4M54 24h4M20 10l3 3M52 10l-3 3" stroke="#161616" stroke-width="3"/></svg>
+          <div><h3>{{Elektra &amp; accu||Electrics &amp; battery}}</h3><p>{{Welke accu, hoeveel zonnepanelen en welke omvormer, met de zon van jouw bestemming.||Which battery, how much solar and which inverter, using your destination's sun.}}</p><div class="geeft">Ah · Wp · VA</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
+        <a class="tool-regel" href="{{link:kabels}}">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 24H68" stroke="#161616" stroke-width="14" stroke-linecap="round"/><path d="M4 24H68" stroke="#d7301f" stroke-width="8" stroke-linecap="round"/><path d="M8 24H64" stroke="#ffd34d" stroke-width="2" stroke-dasharray="6 6"/></svg>
+          <div><h3>{{Kabels &amp; zekeringen||Cables &amp; fuses}}</h3><p>{{De veilige doorsnede en zekering voor elk circuit op 12, 24 of 48 volt.||The safe wire size and fuse for every circuit at 12, 24 or 48 volt.}}</p><div class="geeft">mm² · A · %</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
+        <a class="tool-regel" href="{{link:water}}">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M8 30c6-14 22-22 34-16s22 2 26 8v20H8z" fill="#a6cbe0" stroke="#161616" stroke-width="3"/><path d="M18 34c6 3 12 3 18 0s12-3 18 0" fill="none" stroke="#2c6b8f" stroke-width="3"/></svg>
+          <div><h3>{{Water &amp; tanks||Water &amp; tanks}}</h3><p>{{Hoeveel liter drinkwater en grijswater je meeneemt, en wat dat weegt.||How many litres of fresh and grey water to carry, and what it weighs.}}</p><div class="geeft">{{liter · kg||litres · kg}}</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
+        <a class="tool-regel" href="{{link:gewicht}}">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><rect x="10" y="8" width="52" height="32" fill="#fbfaf5" stroke="#161616" stroke-width="3"/><text x="36" y="31" text-anchor="middle" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="20" fill="#161616">3,5 t</text><path d="M2 44H70" stroke="#161616" stroke-width="3"/></svg>
+          <div><h3>{{Gewicht &amp; laadvermogen||Weight &amp; payload}}</h3><p>{{Wat je bouw weegt en hoeveel je overhoudt onder je maximale massa.||What your build weighs and how much is left under your maximum mass.}}</p><div class="geeft">{{kg speling||kg margin}}</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
+        <a class="tool-regel" href="{{link:isolatie}}">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 44C14 20 28 10 36 10s22 10 32 34" fill="#dce8d3" stroke="#161616" stroke-width="3"/><path d="M14 44C20 30 28 22 36 22s16 8 22 22M26 44c3-8 6-12 10-12s7 4 10 12" fill="none" stroke="#7b7768" stroke-width="2"/></svg>
+          <div><h3>{{Isolatie &amp; R-waarde||Insulation &amp; R-value}}</h3><p>{{De R-waarde van wand, dak en vloer, laag voor laag, tegen het doel van jouw seizoen.||The R-value of walls, roof and floor, layer by layer, against your season's target.}}</p><div class="geeft">R · U · mm</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
+        <div class="tool-regel tool-regel--binnenkort">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 24H68" stroke="#7b7768" stroke-width="10" stroke-dasharray="10 8"/></svg>
+          <div><h3>{{Standkachel, aslast, gas||Heater, axle load, LPG}}</h3><p>{{In aanleg. De kachel-tool rekent straks met het warmteverlies uit je isolatie.||Under construction. The heater tool will use the heat loss from your insulation.}}</p></div><span class="open">{{In aanleg||Planned}}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectie wrap" aria-labelledby="etappe-kop">
+      <div class="sectie-kop">
+        <h2 id="etappe-kop" class="opkomst">{{Je bouw in vijf etappes||Your build in five stages}}</h2>
+        <p class="opkomst" style="--d:1">{{Een bus bouw je van buiten naar binnen en van zwaar naar licht. Begin met wat later niet meer kan: je gewichtsbudget en de isolatie achter de wanden.||You build a van from the outside in and from heavy to light. Start with what cannot change later: your weight budget and the insulation behind the walls.}}</p>
+      </div>
+      <div class="etappes">
+        <div class="etappes-weg" aria-hidden="true"></div>
+        <ol>
+          <li class="etappe opkomst" style="--d:0"><span class="afrit" aria-hidden="true">1</span><h3>{{Gewicht||Weight}}</h3><p>{{Een L2H2-bus van 3500 kg heeft ± 1400 kg laadvermogen; een complete bouw neemt daar al snel een kwart van.||A 3,500 kg L2H2 van has about 1,400 kg of payload; a full build easily takes a quarter of it.}}</p><a href="{{link:gewicht}}">{{Naar gewicht||To weight}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+          <li class="etappe opkomst" style="--d:1"><span class="afrit" aria-hidden="true">2</span><h3>{{Isolatie||Insulation}}</h3><p>{{Verdwijnt achter de wandpanelen. Kies nu de dikte die jouw seizoen en bestemming vragen.||Disappears behind the wall panels. Pick the thickness your season and destination need now.}}</p><a href="{{link:isolatie}}">{{Naar isolatie||To insulation}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+          <li class="etappe opkomst" style="--d:2"><span class="afrit" aria-hidden="true">3</span><h3>{{Elektra||Electrics}}</h3><p>{{Je apparaten bepalen de accu, je bestemming bepaalt de zonnepanelen.||Your appliances decide the battery, your destination decides the solar.}}</p><a href="{{link:elektra}}">{{Naar elektra||To electrics}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+          <li class="etappe opkomst" style="--d:3"><span class="afrit" aria-hidden="true">4</span><h3>{{Kabels||Cables}}</h3><p>{{Liggen de stromen vast, dan reken je per circuit kabel en zekering uit, vóór de panelen dichtgaan.||Once the currents are known, size wire and fuse per circuit, before the panels go on.}}</p><a href="{{link:kabels}}">{{Naar kabels||To cables}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+          <li class="etappe opkomst" style="--d:4"><span class="afrit" aria-hidden="true">5</span><h3>Water</h3><p>{{Tanks komen als laatste: het zwaarste wat je per reis anders laadt. Check daarna je gewicht nog één keer.||Tanks come last: the heaviest thing you load differently each trip. Check your weight once more.}}</p><a href="{{link:water}}">{{Naar water||To water}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sectie wrap" aria-labelledby="route-kop">
+      <div class="sectie-kop">
+        <h2 id="route-kop" class="opkomst">{{Drie routes, dezelfde bestemming||Three routes, one destination}}</h2>
+        <p class="opkomst" style="--d:1">{{Elke tool eindigt in drie complete pakketten. Zelfde maten, andere weg erheen: binnendoor, de hoofdweg of de snelweg.||Every calculator ends in three complete kits. Same sizes, different road there: the back road, the main road or the motorway.}}</p>
+      </div>
+      <div class="routes">
+        <article class="route-kaart kader opkomst" style="--d:0">
+          <div class="wegklasse-rij"><span class="wegklasse wegklasse--lokaal" aria-hidden="true"></span><span class="wegnaam">{{Binnendoor||Back road}}</span></div>
+          <h3>{{Goed||Good}}</h3>
+          <p class="prijs">≈ € <span data-pakket-prijs="goed">600</span><small>{{Voorbeeld: weekendbus, 100 Ah, 200 Wp||Example: weekend van, 100 Ah, 200 Wp}}</small></p>
+          <ul><li>{{Budget-LiFePO4-accu||Budget LiFePO4 battery}}</li><li>{{Eenvoudige MPPT-regelaar||Simple MPPT controller}}</li><li>{{Rigide panelen||Rigid panels}}</li></ul>
+        </article>
+        <article class="route-kaart kader is-aanbevolen opkomst" style="--d:1">
+          <div class="wegklasse-rij"><span class="wegklasse wegklasse--hoofd" aria-hidden="true"></span><span class="wegnaam">{{Hoofdweg · mijn advies||Main road · my pick}}</span></div>
+          <h3>{{Beter||Better}}</h3>
+          <p class="prijs">≈ € <span data-pakket-prijs="beter">940</span><small>{{Zelfde bus, A-merk en DC-DC-lader||Same van, branded parts and DC-DC charger}}</small></p>
+          <ul><li>{{A-merk-accu met Bluetooth||Branded battery with Bluetooth}}</li><li>Victron SmartSolar</li><li>{{DC-DC-lader die bijlaadt tijdens het rijden||DC-DC charger that tops up while driving}}</li></ul>
+        </article>
+        <article class="route-kaart kader opkomst" style="--d:2">
+          <div class="wegklasse-rij"><span class="wegklasse wegklasse--snel" aria-hidden="true"></span><span class="wegnaam">{{Snelweg||Motorway}}</span></div>
+          <h3>Best</h3>
+          <p class="prijs">≈ € <span data-pakket-prijs="best">1.350</span><small>{{Victron-accu en accumonitor||Victron battery and monitor}}</small></p>
+          <ul><li>{{Victron LiFePO4 met externe BMS||Victron LiFePO4 with external BMS}}</li><li>{{Accumonitor (SmartShunt)||Battery monitor (SmartShunt)}}</li><li>{{Hoogrendement-panelen||High-efficiency panels}}</li></ul>
+        </article>
+      </div>
+      <div class="routes-voet"><span>{{Prijzen indicatief, prijspeil 2026. Productlinks kunnen affiliate-links zijn.||Indicative prices, 2026 level. Product links may be affiliate links.}} <a href="{{link:disclaimer}}#producten">{{Zo kies ik producten||How I pick products}}</a></span><a class="btn-primary" href="{{link:elektra}}"><span>{{Stel je eigen pakket samen||Build your own kit}}</span><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></div>
+    </section>
+
+    <section class="sectie wrap" id="bronnen" aria-labelledby="bron-kop">
+      <div class="colofon kader opkomst">
+        <div class="colofon-kop">
+          <h2 id="bron-kop">{{Kaartgegevens en bronnen||Map data and sources}}</h2>
+          <p>{{Zoals op elke goede kaart staat hier waar de getallen vandaan komen. Onder elke tool lees je de formule.||As on any good map, this is where the numbers come from. Every calculator shows its formula.}}</p>
+        </div>
+        <dl>
+          <dt>PVGIS</dt><dd>{{Zonuren per bestemming en per land: maandelijkse instraling op een horizontaal vlak, SARAH3-satellietdata 2015–2020, Joint Research Centre van de Europese Commissie.||Sun hours per destination and country: monthly radiation on a horizontal plane, SARAH3 satellite data 2015–2020, European Commission Joint Research Centre.}}</dd>
+          <dt>Natural Earth</dt><dd>{{Landsgrenzen (1:50 miljoen, publiek domein), geprojecteerd in ETRS89-LAEA, de officiële Europese gelijkoppervlakteprojectie.||Country borders (1:50 million, public domain), projected in ETRS89-LAEA, the official European equal-area projection.}}</dd>
+          <dt>KNMI</dt><dd>{{Controle van de Nederlandse instraling (De Bilt, 1991–2020).||Cross-check of Dutch radiation (De Bilt, 1991–2020).}}</dd>
+          <dt>EN ISO 6946</dt><dd>{{R- en U-waarden, overgangsweerstanden en stilstaande luchtlagen.||R and U values, surface resistances and still air layers.}}</dd>
+          <dt>RDW</dt><dd>{{Massa rijklaar (bestuurder 75 kg en 90% brandstof) en laadvermogen.||Mass in running order (75 kg driver and 90% fuel) and payload.}}</dd>
+          <dt>{{Koper κ = 56||Copper κ = 56}}</dt><dd>{{Geleidbaarheid voor de spanningsval; zekeringen continu tot hoogstens 80% belast.||Conductivity for voltage drop; fuses loaded continuously to no more than 80%.}}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sectie faq-blok" aria-labelledby="faq-kop">
+      <div class="wrap">
+        <h2 id="faq-kop" class="opkomst">{{Vragen langs de route||Questions along the way}}</h2>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="slot-kop">
+      <div class="omslag opkomst">
+        <div class="omslag-band">
+          <a href="{{link:home}}" class="merk"><svg viewBox="0 0 120 72" aria-hidden="true"><use href="#e12v"/></svg><span>camperbouwtools</span></a>
+          <div>
+            <h2 id="slot-kop">{{Begin bij je stroom.||Start with your power.}}</h2>
+            <p>{{In vier korte stappen weet je welke accu, hoeveel zonnepanelen en welke omvormer passen bij hoe en waar jij reist.||In four short steps you know which battery, how much solar and which inverter fit how and where you travel.}}</p>
+          </div>
+        </div>
+        <div class="omslag-kaart">
+          {{kaart-klein}}
+          <a class="btn-primary" href="{{link:elektra}}"><span>{{Open de elektra-adviseur||Open the electrics advisor}}</span><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a>
+        </div>
+      </div>
+    </section>

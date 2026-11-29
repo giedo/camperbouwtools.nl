@@ -1,0 +1,128 @@
+<!--meta
+{
+  "id": "kabels",
+  "type": "tool",
+  "nl": { "path": "/kabels/", "h1": "Kabeldikte- en zekeringcalculator", "title": "Kabeldikte berekenen 12V / 24V camper — mm² en zekering | Camperbouwtools", "description": "Bereken de juiste kabeldoorsnede (mm²) en zekering voor elk 12, 24 of 48V-circuit in je camper, op basis van stroom of vermogen, kabellengte en spanningsval." },
+  "en": { "path": "/en/cables/", "h1": "Wire size and fuse calculator", "title": "12V / 24V wire size calculator for campervans — mm² and fuse | Camperbouwtools", "description": "Work out the right wire cross-section (mm² and AWG) and fuse for every 12, 24 or 48 V circuit in your campervan, from current or power, cable length and voltage drop." },
+  "scripts": ["/js/kabels.js"],
+  "faq": [
+    { "q": { "nl": "Hoe dik moet de kabel van mijn accu naar de omvormer zijn?", "en": "How thick should the cable from battery to inverter be?" },
+      "a": { "nl": "Voor een omvormer van 1000 W op 12 volt loopt er ± 93 ampère (inclusief 10% omvormerverlies). Bij 1,5 meter kabel kom je dan op 35 mm² met een zekering van 125 A. Houd deze kabels zo kort mogelijk.", "en": "A 1000 W inverter on 12 volts draws about 93 amps (including 10% inverter loss). With 1.5 metres of cable that means 35 mm² (2 AWG) with a 125 A fuse. Keep these cables as short as possible." } },
+    { "q": { "nl": "Waarom telt de kabellengte twee keer mee?", "en": "Why does the cable length count twice?" },
+      "a": { "nl": "De stroom loopt heen via de plus en terug via de min. De spanningsval ontstaat over beide kabels, dus reken ik met twee keer de enkele lengte.", "en": "Current flows out through the positive and back through the negative. Voltage drop happens across both cables, so I use twice the one-way length." } },
+    { "q": { "nl": "Welke zekering hoort bij mijn kabel?", "en": "Which fuse goes with my cable?" },
+      "a": { "nl": "De zekering beschermt de kabel, niet het apparaat. Kies hem minstens 1,25 keer de continue stroom, zodat hij niet onnodig doorslaat, en nooit hoger dan wat de kabel aankan. Plaats hem zo dicht mogelijk bij de pluspool van de accu.", "en": "The fuse protects the cable, not the appliance. Pick at least 1.25 times the continuous current so it doesn't blow needlessly, and never more than the cable can carry. Fit it as close as possible to the battery positive." } }
+  ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Kabeldikte- en zekeringcalculator||Wire size and fuse calculator}}</h1>
+          <p class="tool-lead">{{Vul de stroom of het vermogen en de kabellengte in. Je krijgt de veilige doorsnede in mm², de zekering en hoeveel spanning je onderweg verliest.||Enter the current or power and the cable length. You get the safe cross-section in mm², the fuse and how much voltage you lose along the way.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Kabeldoorsnede||Wire cross-section}}</span><span class="waarde">mm²</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Zekering voor die kabel||Fuse for that cable}}</span><span class="waarde">A</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Spanningsval onderweg||Voltage drop along the way}}</span><span class="waarde">%</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Verlies in de kabel||Loss in the cable}}</span><span class="waarde">W</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="Calculator">
+      <div class="tool-paneel tool-inputs kader">
+        <h2 class="wizard-stap-titel">{{Jouw circuit||Your circuit}}</h2>
+        <label for="preset-select"><span class="label-tekst">{{Begin met een voorbeeld (optioneel)||Start from an example (optional)}}</span></label>
+        <select id="preset-select"><option value="">{{Kies een circuit…||Choose a circuit…}}</option></select>
+
+        <div class="veld-groep">
+          <span class="label-tekst" id="v-label">{{Systeemspanning||System voltage}}</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="v-label">
+            <input type="radio" name="voltage" id="v-12" value="12" checked><label for="v-12">12 V</label>
+            <input type="radio" name="voltage" id="v-24" value="24"><label for="v-24">24 V</label>
+            <input type="radio" name="voltage" id="v-48" value="48"><label for="v-48">48 V</label>
+          </div>
+        </div>
+        <div class="veld-groep">
+          <span class="label-tekst" id="m-label">{{Ik weet de||I know the}}</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="m-label">
+            <input type="radio" name="mode" id="m-stroom" value="stroom" checked><label for="m-stroom">{{Stroom (A)||Current (A)}}</label>
+            <input type="radio" name="mode" id="m-vermogen" value="vermogen"><label for="m-vermogen">{{Vermogen (W)||Power (W)}}</label>
+          </div>
+        </div>
+        <div class="veld-groep" id="veld-stroom">
+          <label for="in-stroom"><span class="label-tekst">{{Stroom in ampère||Current in amps}}</span></label>
+          <input type="number" id="in-stroom" min="0" step="0.1" inputmode="decimal" placeholder="{{bijv. 20||e.g. 20}}">
+        </div>
+        <div class="veld-groep" id="veld-vermogen" hidden>
+          <label for="in-vermogen"><span class="label-tekst">{{Vermogen in watt||Power in watts}}</span></label>
+          <input type="number" id="in-vermogen" min="0" step="1" inputmode="numeric" placeholder="{{bijv. 1000||e.g. 1000}}">
+          <label class="toggle" style="margin-top:14px"><input type="checkbox" id="in-omvormer"><span class="track"></span><span class="label-tekst">{{Het is een omvormer (reken met 90% rendement)||It is an inverter (use 90% efficiency)}}</span></label>
+        </div>
+        <div class="veld-groep">
+          <label for="in-lengte"><span class="label-tekst">{{Kabellengte in meter, enkele richting||Cable length in metres, one way}}</span></label>
+          <input type="number" id="in-lengte" min="0" step="0.1" inputmode="decimal" placeholder="{{bijv. 2,5||e.g. 2.5}}" aria-describedby="lengte-hint">
+          <span class="veld-hint" id="lengte-hint">{{Van bron tot apparaat. De terugweg via de min reken ik zelf mee.||From source to appliance. I add the return path through the negative ourselves.}}</span>
+        </div>
+        <div class="veld-groep">
+          <span class="label-tekst" id="d-label">{{Maximale spanningsval||Maximum voltage drop}}</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="d-label">
+            <input type="radio" name="drop" id="d-3" value="3" checked><label for="d-3">{{3% (laden, koelkast)||3% (charging, fridge)}}</label>
+            <input type="radio" name="drop" id="d-5" value="5"><label for="d-5">{{5% (pomp, ventilator)||5% (pump, fan)}}</label>
+            <input type="radio" name="drop" id="d-10" value="10"><label for="d-10">{{10% (verlichting)||10% (lighting)}}</label>
+          </div>
+        </div>
+        <p style="margin-top:28px"><button type="button" class="btn-primary" id="btn-bereken">{{Bereken kabel en zekering||Calculate cable and fuse}}</button></p>
+        <div class="foutmelding" id="fout" role="alert" hidden></div>
+
+        <div id="resultaten" hidden style="margin-top:40px; scroll-margin-top:16px">
+          <h2 class="wizard-stap-titel">{{Jouw kabeladvies||Your cable plan}}</h2>
+          <p class="wizard-stap-uitleg" id="advies-intro"></p>
+          <div class="spec-rij" id="spec-rij"></div>
+          <div class="resultaat-grid" id="resultaat-grid"></div>
+          <div id="advies-meldingen"></div>
+          <section class="advies-sectie">
+            <h3>{{Wat je nodig hebt||What you need}}</h3>
+            <ul class="product-lijst" id="product-lijst"></ul>
+            <p class="prijs-disclaimer">{{Links gaan naar een passende zoekopdracht. Het zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Links lead to a matching search. They are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+          </section>
+          <div class="resultaat-acties">
+            <button type="button" class="btn-secundair" id="btn-opnieuw">{{Opnieuw beginnen||Start over}}</button>
+            <span><button type="button" class="btn-primary" id="btn-kopieer">{{Kopieer als lijstje||Copy as a list}}</button><span class="kopieer-status" id="kopieer-status" role="status" hidden></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo reken ik||How I calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Spanningsval||Voltage drop}}</h3>
+          <p class="formule">{{A (mm²) = 2 × lengte × stroom ÷ (56 × toegestane val in volt)||A (mm²) = 2 × length × current ÷ (56 × allowed drop in volts)}}</p>
+          <p>{{Koper geleidt 56 meter per ohm per vierkante millimeter. Hoe langer de kabel en hoe hoger de stroom, hoe meer spanning er onderweg verdwijnt als warmte. Voor laders en koelkasten houd ik 3% aan, want daar telt elke tiende volt; voor verlichting mag het 10% zijn.||Copper conducts 56 metres per ohm per square millimetre. The longer the cable and the higher the current, the more voltage is lost as heat along the way. For chargers and fridges I keep to 3%, where every tenth of a volt counts; lighting can take 10%.}}</p>
+          <h3>{{Stroomdraagvermogen||Current capacity}}</h3>
+          <p>{{Een kabel mag niet te warm worden. Ik gebruik conservatieve waarden voor gebundelde kabels in een afgesloten ruimte, zoals achter een wandpaneel. Uit spanningsval en draagvermogen kies ik de dikste.||A cable must not get too hot. I use conservative values for bundled cables in an enclosed space, such as behind a wall panel. Of voltage drop and capacity I take the thicker result.}}</p>
+          <h3>{{Zekering||Fuse}}</h3>
+          <p class="formule">{{1,25 × continue stroom ≤ zekering ≤ draagvermogen van de kabel||1.25 × continuous current ≤ fuse ≤ cable capacity}}</p>
+          <p>{{De zekering beschermt de kabel tegen brand bij kortsluiting. Ligt de zekering te dicht bij de werkstroom, dan slaat hij door bij warmte of aanloopstroom; daarom minstens een kwart ruimte.||The fuse protects the cable from fire in a short circuit. If it sits too close to the working current it blows from heat or start-up current, so I keep at least a quarter headroom.}}</p>
+          <h3>{{Bronnen||Sources}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Geleidbaarheid koper κ ≈ 56 m/(Ω·mm²) bij 20 °C.||Copper conductivity κ ≈ 56 m/(Ω·mm²) at 20 °C.}}</li>
+            <li>{{Fabrikantenrichtlijnen voor zekeringen: continu belasten tot hoogstens ± 80% van de nominale waarde.||Fuse manufacturer guidance: continuous load at no more than about 80% of the rating.}}</li>
+            <li>{{Victron Energy, handleidingen Phoenix en Orion-Tr: aanbevolen kabeldoorsneden en zekeringen.||Victron Energy, Phoenix and Orion-Tr manuals: recommended cable sizes and fuses.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-faq faq wrap" aria-labelledby="tfaq-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="tfaq-kop">{{Veelgestelde vragen||Frequently asked}}</h2></div>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>

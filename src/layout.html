@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="{{=lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{=title}}</title>
+  <meta name="description" content="{{=description}}">
+  <link rel="canonical" href="{{=canonical}}">
+  <link rel="alternate" hreflang="nl" href="{{=url_nl}}">
+  <link rel="alternate" hreflang="en" href="{{=url_en}}">
+  <link rel="alternate" hreflang="x-default" href="{{=url_nl}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Camperbouwtools">
+  <meta property="og:title" content="{{=title}}">
+  <meta property="og:description" content="{{=description}}">
+  <meta property="og:url" content="{{=canonical}}">
+  <meta property="og:image" content="{{=og_image}}">
+  <meta property="og:locale" content="{{=og_locale}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#a6cbe0">
+  <link rel="preload" href="/assets/fonts/sofia-sans-xcond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>document.documentElement.classList.add("js")</script>
+  {{=jsonld}}
+</head>
+<body class="{{=body_class}} page-{{=page_id}}">
+  <div class="cookie" id="cookie" role="region" aria-labelledby="cookie-kop" hidden>
+    <p class="cookie-tekst"><b id="cookie-kop">{{Cookies? Alleen met jouw ja.||Cookies? Only if you say yes.}}</b> {{Zonder toestemming volgt niets je; met "Accepteren" tel ik anoniem welke tools gebruikt worden.||Without consent nothing tracks you; with "Accept" I count anonymously which tools get used.}} <a href="{{link:cookies}}">{{Meer over cookies||More about cookies}}</a></p>
+    <div class="cookie-knoppen">
+      <button type="button" class="btn-secundair" data-cookie="noodzakelijk">{{Alleen noodzakelijk||Necessary only}}</button>
+      <button type="button" class="btn-primary" data-cookie="alles">{{Accepteren||Accept}}</button>
+    </div>
+  </div>
+
+  <a class="skip" href="#main">{{Naar de inhoud||Skip to content}}</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="kruis" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="pijl" viewBox="0 0 22 14"><path d="M1 7h18M13 1l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <g id="e12v">
+        <rect x="2" y="2" width="116" height="68" rx="11" fill="#18734a" stroke="#161616" stroke-width="3"/>
+        <rect x="8" y="8" width="104" height="56" rx="7" fill="none" stroke="#fff" stroke-width="3.5"/>
+        <text x="60" y="51" text-anchor="middle" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="44" fill="#fff">E12V</text>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="site-kop">
+    <a href="{{link:home}}" class="merk" aria-label="{{Camperbouwtools, naar de homepage||Camperbouwtools, home}}">
+      <svg viewBox="0 0 120 72" aria-hidden="true"><use href="#e12v"/></svg>
+      <span>camperbouwtools</span>
+    </a>
+    <nav class="index" aria-label="{{Rekentools||Calculators}}">
+      <a href="{{link:elektra}}"{{nav:elektra}}>{{Elektra||Electrics}}</a>
+      <a href="{{link:kabels}}"{{nav:kabels}}>{{Kabels||Cables}}</a>
+      <a href="{{link:water}}"{{nav:water}}>Water</a>
+      <a href="{{link:gewicht}}"{{nav:gewicht}}>{{Gewicht||Weight}}</a>
+      <a href="{{link:isolatie}}"{{nav:isolatie}}>{{Isolatie||Insulation}}</a>
+      <a class="taal" href="{{=alt_path}}" hreflang="{{=alt_lang}}" lang="{{=alt_lang}}" data-taalwissel>{{English||Nederlands}}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+{{content}}
+{{feedback}}
+  </main>
+
+  <footer class="site-voet">
+    <div class="wrap">
+      <div class="voet-raster">
+        <div class="voet-merk">
+          <a href="{{link:home}}" class="merk"><svg viewBox="0 0 120 72" aria-hidden="true"><use href="#e12v"/></svg><span>camperbouwtools</span></a>
+          <p style="margin-top:14px;font-size:var(--t-klein)">{{Gratis rekentools voor zelfbouwers, gemaakt door een zelfbouwer.||Free calculators for van builders, made by a van builder.}}</p>
+        </div>
+        <nav aria-labelledby="f-tools">
+          <h2 id="f-tools">{{Rekentools||Calculators}}</h2>
+          <ul>
+            <li><a href="{{link:elektra}}">{{Elektra &amp; accu||Electrics &amp; battery}}</a></li>
+            <li><a href="{{link:kabels}}">{{Kabels &amp; zekeringen||Cables &amp; fuses}}</a></li>
+            <li><a href="{{link:water}}">{{Water &amp; tanks||Water &amp; tanks}}</a></li>
+            <li><a href="{{link:gewicht}}">{{Gewicht &amp; laadvermogen||Weight &amp; payload}}</a></li>
+            <li><a href="{{link:isolatie}}">{{Isolatie &amp; R-waarde||Insulation &amp; R-value}}</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-over">
+          <h2 id="f-over">{{Over de kaart||About}}</h2>
+          <ul>
+            <li><a href="{{link:home}}#bronnen">{{Bronnen en methode||Sources and method}}</a></li>
+            <li><a href="{{link:disclaimer}}">Disclaimer</a></li>
+            <li><a href="{{link:cookies}}">{{Cookies &amp; privacy||Cookies &amp; privacy}}</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-taal">
+          <h2 id="f-taal">{{Taal||Language}}</h2>
+          <ul>
+            <li><a href="{{=url_nl}}" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="{{=url_en}}" hreflang="en" lang="en">English</a></li>
+          </ul>
+        </nav>
+        <div class="voet-clausule">
+          <p>{{Alle uitkomsten zijn indicatief en vervangen geen advies van een installateur, fabrikant of keuringsinstantie. Camperbouwtools.nl is niet aansprakelijk voor schade die voortkomt uit het gebruik van deze tools. Lees de <a href="/disclaimer/">volledige disclaimer</a>.||All results are indicative and do not replace advice from an installer, manufacturer or inspection authority. Camperbouwtools.nl accepts no liability for damage resulting from the use of these tools. Read the <a href="/en/disclaimer/">full disclaimer</a>.}}</p>
+          <p>{{Sommige productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Some product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}}</p>
+        </div>
+      </div>
+      <div class="voet-onder">
+        <span>© <span class="js-year">2026</span> Camperbouwtools.nl</span>
+        <button type="button" data-cookie-open>{{Cookie-instellingen||Cookie settings}}</button>
+      </div>
+      <p class="voet-bron">{{Kaart||Map}}: Natural Earth ({{publiek domein||public domain}}), {{projectie||projection}} ETRS89-LAEA. {{Zonuren||Sun hours}}: PVGIS-SARAH3 © {{Europese Unie||European Union}}, 2015–2020.</p>
+    </div>
+  </footer>
+
+  <script src="/js/shared.js" defer></script>
+  {{=scripts}}
+</body>
+</html>

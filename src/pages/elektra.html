@@ -1,0 +1,204 @@
+<!--meta
+{
+  "id": "elektra",
+  "type": "tool",
+  "nl": { "path": "/elektra/", "h1": "Elektra- en accu-adviseur", "title": "Camper accu & zonnepanelen berekenen — Elektra-adviseur | Camperbouwtools", "description": "Bereken in 4 stappen welke accu (Ah), hoeveel zonnepanelen (Wp) en welke omvormer je camper nodig heeft. Met zonuren per regio en drie complete pakketten." },
+  "en": { "path": "/en/electrics/", "h1": "Electrics and battery advisor", "title": "Campervan battery & solar calculator — Electrics advisor | Camperbouwtools", "description": "Work out in 4 steps which battery (Ah), how much solar (Wp) and which inverter your campervan needs. With sun hours per region and three complete kits." },
+  "scripts": ["/js/zonuren-data.js", "/js/elektra-advies.js", "/js/elektra.js"],
+  "faq": [
+    { "q": { "nl": "Hoeveel zonnepanelen heb ik nodig op mijn camper?", "en": "How much solar do I need on my campervan?" },
+      "a": { "nl": "Deel je dagverbruik in wattuur door de piekzonuren maal 0,7 (verliezen door vuil, warmte, regelaar en kabels). In Nederland is dat tussen april en september gemiddeld 4,2 zonuur: bij 600 Wh per dag kom je op ± 200 Wp. In de winter levert hetzelfde paneel maar een kwart daarvan.", "en": "Divide your daily use in watt-hours by peak sun hours times 0.7 (losses from dirt, heat, controller and cables). In the Netherlands that averages 4.2 sun hours from April to September: at 600 Wh a day you need about 200 Wp. In winter the same panel delivers about a quarter of that." } },
+    { "q": { "nl": "Hoe groot moet mijn LiFePO4-accu zijn?", "en": "How big should my LiFePO4 battery be?" },
+      "a": { "nl": "Reken: dagverbruik × (1 + bufferdagen) ÷ 0,9 ÷ 12,8 V. Een weekendkampeerder met koelkast, licht en telefoons (± 600 Wh per dag) en één bufferdag komt uit op 100 Ah. Wie thuiswerkt in de bus zit eerder op 150 tot 200 Ah.", "en": "Use: daily use × (1 + buffer days) ÷ 0.9 ÷ 12.8 V. A weekend camper with fridge, lights and phones (about 600 Wh a day) and one buffer day lands at 100 Ah. Working from the van usually means 150 to 200 Ah." } },
+    { "q": { "nl": "Heb ik een DC-DC-lader nodig?", "en": "Do I need a DC-DC charger?" },
+      "a": { "nl": "Bijna altijd. Moderne bussen hebben een slimme dynamo die de spanning laat zakken; zonder DC-DC-lader laadt je huishoudaccu dan slecht of niet. Een DC-DC-lader beschermt ook je startaccu en laadt een LiFePO4-accu met het juiste profiel.", "en": "Almost always. Modern vans have a smart alternator that lowers its voltage; without a DC-DC charger your leisure battery charges poorly or not at all. A DC-DC charger also protects your starter battery and charges LiFePO4 with the right profile." } }
+  ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Elektra- en accu-adviseur||Electrics and battery advisor}}</h1>
+          <p class="tool-lead">{{Vier korte vragen over hoe je reist. Ik reken uit welke accu, hoeveel zonnepanelen en welke omvormer je nodig hebt, en welke producten daarbij passen.||Four short questions about how you travel. I work out which battery, how much solar and which inverter you need, and which products fit.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--zon-4)"></span><span class="uitleg">{{Accu in ampère-uur||Battery in amp-hours}}</span><span class="waarde">Ah</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Zonnepanelen voor jouw bestemming||Solar for your destination}}</span><span class="waarde">Wp</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Omvormer en DC-DC-lader||Inverter and DC-DC charger}}</span><span class="waarde">VA</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Drie complete pakketten||Three complete kits}}</span><span class="waarde">€</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Adviseur||Advisor}}">
+      <div class="wizard-progress">
+        <ol class="wizard-stappen" id="wizard-stappen" style="--n:5">
+          <li><button type="button" class="stap-bolletje" data-stap="1">{{Profiel||Profile}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="2">{{Apparaten||Appliances}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="3">{{Reizen &amp; laden||Travel &amp; charging}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="4">Budget</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="5">{{Advies||Your plan}}</button></li>
+        </ol>
+        <p class="wizard-stap-tekst">{{Stap||Step}} <b id="stap-nummer">1</b> {{van||of}} 5: <b id="stap-naam">{{Jouw profiel||Your profile}}</b></p>
+      </div>
+
+      <div class="tool-paneel tool-inputs kader">
+        <div class="wizard-stap" id="stap-1" data-naam="{{Jouw profiel||Your profile}}">
+          <h2 class="wizard-stap-titel">{{Wat voor camperaar ben je?||What kind of camper are you?}}</h2>
+          <p class="wizard-stap-uitleg">{{Kies het profiel dat het best past. Ik vul een realistische apparatenlijst en reisinstellingen in; alles kun je daarna aanpassen.||Pick the profile that fits best. I fill in a realistic list of appliances and travel settings; you can change everything afterwards.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="profiel" value="weekend">
+              <span class="keuze-titel">{{Weekendkampeerder||Weekend camper}}</span>
+              <p class="keuze-desc">{{Weekendjes en vakanties, vaak op campings en af en toe vrijstaan.||Weekends and holidays, mostly campsites, sometimes wild camping.}}</p>
+              <span class="keuze-meta" data-profiel-meta="weekend">{{± 0,6 kWh per dag||± 0.6 kWh per day}}</span>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="profiel" value="nomad">
+              <span class="keuze-titel">Digital nomad</span>
+              <p class="keuze-desc">{{Werken onderweg: laptop, scherm en internet moeten altijd kunnen.||Working on the road: laptop, screen and internet always on.}}</p>
+              <span class="keuze-meta" data-profiel-meta="nomad">{{± 0,9 kWh per dag||± 0.9 kWh per day}}</span>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="profiel" value="fulltime">
+              <span class="keuze-titel">{{Fulltimer off-grid||Full-time off-grid}}</span>
+              <p class="keuze-desc">{{Dagenlang vrijstaan zonder aansluiting, ook koken op stroom.||Days off-grid without hook-up, cooking on electricity too.}}</p>
+              <span class="keuze-meta" data-profiel-meta="fulltime">{{± 1,6 kWh per dag||± 1.6 kWh per day}}</span>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="profiel" value="zelf">
+              <span class="keuze-titel">{{Ik stel zelf samen||I'll build my own}}</span>
+              <p class="keuze-desc">{{Begin met een lege lijst en vul precies in wat jij meeneemt.||Start with an empty list and enter exactly what you bring.}}</p>
+              <span class="keuze-meta">{{Volledig zelf in te vullen||Fully custom}}</span>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+          <div class="foutmelding" id="fout-1" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-2" data-naam="{{Apparaten||Appliances}}" hidden>
+          <h2 class="wizard-stap-titel">{{Welke apparaten gebruik je?||Which appliances do you use?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je dagelijkse verbruikslijst. Pas wattages en uren aan, verwijder wat je niet meeneemt of voeg apparaten toe. Het wattage staat meestal op het typeplaatje.||Your daily consumption list. Adjust watts and hours, remove what you don't bring or add appliances. The wattage is usually on the rating plate.}}</p>
+          <label for="preset-select"><span class="label-tekst">{{Snel toevoegen uit de lijst||Quick add from the list}}</span></label>
+          <select id="preset-select"><option value="">{{Kies een apparaat…||Choose an appliance…}}</option></select>
+          <div class="kolomkoppen kolomkoppen--elektra" aria-hidden="true"><span>{{Apparaat||Appliance}}</span><span>{{Watt||Watts}}</span><span>{{Uur per dag||Hours/day}}</span><span>{{Spanning||Voltage}}</span><span></span></div>
+          <div class="rij-lijst" id="apparaat-lijst"></div>
+          <button type="button" class="btn-toevoegen" id="btn-eigen-apparaat">+ {{Eigen apparaat toevoegen||Add your own appliance}}</button>
+          <div class="foutmelding" id="fout-2" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-3" data-naam="{{Reizen &amp; laden||Travel &amp; charging}}" hidden>
+          <h2 class="wizard-stap-titel">{{Hoe en waar reis je?||How and where do you travel?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je reisregio bepaalt hoeveel zon je panelen vangen; accutype en buffer bepalen hoe groot de accu wordt.||Your travel region decides how much sun your panels catch; battery type and buffer decide how big the battery gets.}}</p>
+          <label for="regio-select"><span class="label-tekst">{{Reisregio||Travel region}}</span></label>
+          <select id="regio-select" aria-describedby="regio-hint"></select>
+          <span class="veld-hint" id="regio-hint">{{Gemeten piekzonuren op een plat dak per bestemming (PVGIS, 2015–2020). Dezelfde data als de kaart op de homepage.||Measured peak sun hours on a flat roof per destination (PVGIS, 2015–2020). The same data as the map on the homepage.}}</span>
+          <div class="veld-groep">
+            <span class="label-tekst" id="seizoen-label">{{Wanneer reis je?||When do you travel?}}</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="seizoen-label">
+              <input type="radio" name="seizoen" id="seizoen-zomer" value="zomer" checked><label for="seizoen-zomer">{{Zomerhalfjaar||Summer half}}</label>
+              <input type="radio" name="seizoen" id="seizoen-jaarrond" value="jaarrond"><label for="seizoen-jaarrond">{{Jaarrond||Year-round}}</label>
+              <input type="radio" name="seizoen" id="seizoen-winter" value="winter"><label for="seizoen-winter">{{Winterhalfjaar||Winter half}}</label>
+            </div>
+            <span class="veld-hint">{{Ik dimensioneer de zonnepanelen op dit seizoen; voor de winter krijg je een aparte waarschuwing.||I size the solar for this season; you get a separate winter warning.}}</span>
+          </div>
+          <div class="veld-groep">
+            <span class="label-tekst" id="accutype-label">{{Accutype||Battery type}}</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="accutype-label">
+              <input type="radio" name="accutype" id="accu-lithium" value="lithium" checked><label for="accu-lithium">{{Lithium (LiFePO4)||Lithium (LiFePO4)}}</label>
+              <input type="radio" name="accutype" id="accu-agm" value="agm"><label for="accu-agm">AGM</label>
+              <input type="radio" name="accutype" id="accu-loodzuur" value="loodzuur"><label for="accu-loodzuur">{{Loodzuur||Lead-acid}}</label>
+            </div>
+            <span class="veld-hint">{{LiFePO4 mag je tot 90% ontladen, AGM en loodzuur tot 50%.||LiFePO4 can be discharged to 90%, AGM and lead-acid to 50%.}}</span>
+          </div>
+          <div class="veld-groep">
+            <span class="label-tekst" id="buffer-label">{{Dagen zonder zon als buffer||Days without sun as buffer}}</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="buffer-label">
+              <input type="radio" name="buffer" id="buffer-0" value="0" checked><label for="buffer-0">0</label>
+              <input type="radio" name="buffer" id="buffer-1" value="1"><label for="buffer-1">1</label>
+              <input type="radio" name="buffer" id="buffer-2" value="2"><label for="buffer-2">2</label>
+              <input type="radio" name="buffer" id="buffer-3" value="3"><label for="buffer-3">3</label>
+            </div>
+          </div>
+          <div class="veld-groep">
+            <label class="toggle"><input type="checkbox" id="opladen-rijden" aria-describedby="rijden-hint"><span class="track"></span><span class="label-tekst">{{Opladen tijdens het rijden||Charge while driving}}</span></label>
+            <span class="veld-hint" id="rijden-hint">{{Met een DC-DC-lader (B2B) vanaf je startaccu. Ik neem de lader mee in het advies.||With a DC-DC (B2B) charger from your starter battery. I include the charger in the plan.}}</span>
+          </div>
+        </div>
+
+        <div class="wizard-stap" id="stap-4" data-naam="Budget" hidden>
+          <h2 class="wizard-stap-titel">{{Wat is je budgetvoorkeur?||What is your budget preference?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je krijgt drie complete systemen te zien: Goed, Beter en Best. Hiermee bepaal je welke ik je aanraad.||You will see three complete systems: Good, Better and Best. This decides which one I recommend.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="budget" value="prijs">
+              <span class="keuze-titel">{{Scherpe prijs||Sharp price}}</span>
+              <p class="keuze-desc">{{Zo voordelig mogelijk een werkend systeem met degelijke budgetmerken.||A working system as cheaply as possible, with decent budget brands.}}</p>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="balans" checked>
+              <span class="keuze-titel">{{Beste balans||Best balance}}</span>
+              <p class="keuze-desc">{{Bewezen kwaliteit voor een eerlijke prijs: de keuze van de meeste zelfbouwers.||Proven quality for a fair price: what most self-builders choose.}}</p>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="kwaliteit">
+              <span class="keuze-titel">{{Topkwaliteit||Top quality}}</span>
+              <p class="keuze-desc">{{Maximale garantie, monitoring en levensduur.||Maximum warranty, monitoring and lifespan.}}</p>
+              <svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+        </div>
+
+        <div class="wizard-stap" id="stap-5" data-naam="{{Jouw advies||Your plan}}" hidden>
+          <h2 class="wizard-stap-titel">{{Jouw elektra-advies||Your electrics plan}}</h2>
+          <p class="wizard-stap-uitleg" id="advies-intro"></p>
+          <div class="spec-rij" id="spec-rij"></div>
+          <div id="advies-meldingen"></div>
+          <section class="advies-sectie">
+            <h3>{{Drie complete systemen||Three complete systems}}</h3>
+            <div class="tier-grid" id="tier-grid"></div>
+            <p class="prijs-disclaimer">{{Prijzen zijn indicatief (prijspeil 2026) en kunnen afwijken van de actuele winkelprijs. Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices are indicative (2026 level) and may differ from current shop prices. Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+          </section>
+          <section class="advies-sectie">
+            <h3>{{Waarom deze onderdelen?||Why these parts?}}</h3>
+            <ul class="waarom-lijst" id="waarom-lijst"></ul>
+          </section>
+          <div class="resultaat-acties">
+            <button type="button" class="btn-secundair" id="btn-opnieuw">{{Opnieuw beginnen||Start over}}</button>
+            <span><button type="button" class="btn-primary" id="btn-kopieer">{{Kopieer als lijstje||Copy as a list}}</button><span class="kopieer-status" id="kopieer-status" role="status" hidden></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav" id="wizard-nav">
+        <button type="button" class="btn-secundair btn-terug" id="btn-terug" hidden>{{Vorige||Back}}</button>
+        <button type="button" class="btn-primary" id="btn-verder">{{Volgende||Next}}</button>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo reken ik||How I calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Dagverbruik||Daily use}}</h3>
+          <p class="formule">{{Wh per dag = Σ (watt × uren) × 1,10 voor 230V-apparaten||Wh per day = Σ (watts × hours) × 1.10 for 230 V appliances}}</p>
+          <p>{{Een installatie dimensioneer je van achteren naar voren: eerst wat je per dag verbruikt, daarna accu, zonnepanelen en omvormer. Apparaten op 230 volt lopen via een omvormer die ongeveer tien procent verliest. Een compressorkoelkast van 45 watt slaat niet de hele dag aan maar ongeveer 40 procent van de tijd: zo'n 400 wattuur per etmaal.||You size an installation backwards: first what you use per day, then battery, solar and inverter. 230 V appliances run through an inverter that loses about ten percent. A 45 W compressor fridge doesn't run all day but roughly 40 percent of the time: about 400 watt-hours per day.}}</p>
+          <h3>{{Accu||Battery}}</h3>
+          <p class="formule">{{Ah = Wh per dag × (1 + bufferdagen) ÷ ontlaaddiepte ÷ nominale spanning||Ah = Wh per day × (1 + buffer days) ÷ depth of discharge ÷ nominal voltage}}</p>
+          <p>{{Een LiFePO4-accu ontlaad je veilig tot 90% bij 12,8 volt; AGM en loodzuur maar tot 50% bij 12 volt. Daarom is een loodaccu voor hetzelfde verbruik bijna twee keer zo groot en ruim drie keer zo zwaar.||A LiFePO4 battery can safely go down to 90% at 12.8 volts; AGM and lead-acid only to 50% at 12 volts. That is why a lead battery for the same use is almost twice as big and more than three times as heavy.}}</p>
+          <h3>{{Zonnepanelen||Solar}}</h3>
+          <p class="formule">{{Wp = Wh per dag ÷ (piekzonuren × 0,70)||Wp = Wh per day ÷ (peak sun hours × 0.70)}}</p>
+          <p>{{Piekzonuren zijn de kilowattuur zonlicht per vierkante meter per dag op een plat dak. Volgens PVGIS krijgt Utrecht van april tot september gemiddeld 4,7 en van oktober tot maart 1,3; de Algarve 6,9 en 3,4; de Lofoten 4,1 en 0,5. De factor 0,70 dekt vuil, warmte, gedeeltelijke schaduw en verlies in regelaar en kabels. Ik dimensioneer op het zomerhalfjaar en waarschuwen apart voor de winter.||Peak sun hours are the kilowatt-hours of sunlight per square metre per day on a flat roof. According to PVGIS, Utrecht gets 4.7 on average from April to September and 1.3 from October to March; the Algarve 6.9 and 3.4; the Lofoten 4.1 and 0.5. The 0.70 factor covers dirt, heat, partial shade and losses in controller and cables. I size for the summer half-year and warn separately about winter.}}</p>
+          <h3>{{Omvormer||Inverter}}</h3>
+          <p class="formule">{{VA ≥ zwaarste 230V-apparaat × 1,25||VA ≥ heaviest 230 V appliance × 1.25}}</p>
+          <p>{{De extra kwart vangt de aanloopstroom van motoren en compressoren op. Gebruik je zware apparaten tegelijk, tel ze dan op.||The extra quarter covers the start-up current of motors and compressors. If you run heavy appliances at the same time, add them up.}}</p>
+          <h3>{{Bronnen||Sources}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{KNMI, globale straling De Bilt 1991–2020 (daggemiddelde juni ± 200 W/m², december ± 20 W/m²).||KNMI, global radiation De Bilt 1991–2020 (daily mean June ± 200 W/m², December ± 20 W/m²).}}</li>
+            <li>{{PVGIS, EU Joint Research Centre: maandelijkse instraling op een horizontaal vlak per locatie.||PVGIS, EU Joint Research Centre: monthly irradiation on a horizontal plane per location.}}</li>
+            <li>{{Victron Energy, datasheets SmartSolar MPPT, Phoenix en Orion-Tr Smart.||Victron Energy, datasheets for SmartSolar MPPT, Phoenix and Orion-Tr Smart.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-faq faq wrap" aria-labelledby="tfaq-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="tfaq-kop">{{Veelgestelde vragen||Frequently asked}}</h2></div>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>

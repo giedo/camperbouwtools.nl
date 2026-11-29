@@ -1,19 +1,31 @@
 # Netlify-configuratie — camperbouwtools.nl
-# Pure statische site: geen build-stap, publiceer de projectmap zelf.
+# De site wordt gebouwd uit src/ (NL + EN) naar dist/. Alleen dist/ is publiek,
+# dus ontwerpbestanden, notities en .claude/ komen niet online.
 
 [build]
-  publish = "."
+  command = "node build.mjs"
+  publish = "dist"
 
-# Beveiligingsheaders voor alle pagina's.
+[build.environment]
+  NODE_VERSION = "22"
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# HTML niet lang cachen, zodat updates meteen zichtbaar zijn.
 [[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Engelse bezoekers die een oude NL-URL delen, komen gewoon op de NL-pagina;
+# geen automatische taalredirect (dat breekt indexering door Google).

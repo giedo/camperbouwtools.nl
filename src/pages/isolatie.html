@@ -1,0 +1,159 @@
+<!--meta
+{
+  "id": "isolatie",
+  "type": "tool",
+  "nl": { "path": "/isolatie/", "h1": "Isolatie- en R-waardeadviseur", "title": "Camper isoleren — R-waarde berekenen voor wand, dak en vloer | Camperbouwtools", "description": "Bereken de R- en U-waarde van je camperwand, dak en vloer per laag (PIR, XPS, Armaflex, wol, luchtspouw) en zie of je het doel voor zomer, drie seizoenen of winter haalt." },
+  "en": { "path": "/en/insulation/", "h1": "Insulation and R-value advisor", "title": "Campervan insulation — R-value calculator for walls, roof and floor | Camperbouwtools", "description": "Work out the R and U value of your campervan walls, roof and floor layer by layer (PIR, XPS, Armaflex, wool, air gap) and see whether you reach the target for summer, three seasons or winter." },
+  "scripts": ["/js/isolatie.js"],
+  "faq": [
+    { "q": { "nl": "Wat is een goede R-waarde voor een camper?", "en": "What is a good R-value for a campervan?" },
+      "a": { "nl": "Voor zomerkamperen is R 1,0 genoeg, voor drie seizoenen R 1,5 en voor winterkamperen R 2,5 of meer. Met PIR (λ 0,022) haal je R 1,5 met 33 millimeter; met Armaflex heb je daar 51 millimeter voor nodig.", "en": "For summer camping R 1.0 is enough, for three seasons R 1.5 and for winter camping R 2.5 or more. With PIR (λ 0.022) you reach R 1.5 with 33 millimetres; Armaflex needs 51 millimetres for the same." } },
+    { "q": { "nl": "Isoleert een luchtspouw?", "en": "Does an air gap insulate?" },
+      "a": { "nl": "Een beetje. Een stilstaande luchtlaag heeft volgens EN ISO 6946 een R-waarde van hoogstens ± 0,18, ook als hij dikker is dan 25 millimeter. Een spouw van 5 centimeter isoleert dus ongeveer zoveel als 4 millimeter PIR.", "en": "A little. According to EN ISO 6946 a still air layer has an R-value of at most about 0.18, even when it is thicker than 25 millimetres. So a 5 centimetre gap insulates about as much as 4 millimetres of PIR." } },
+    { "q": { "nl": "Hoe voorkom ik condens achter de isolatie?", "en": "How do I prevent condensation behind the insulation?" },
+      "a": { "nl": "Laat geen warme, vochtige lucht bij het koude metaal komen. Gebruik gesloten-cel-isolatie (PIR, XPS, Armaflex) waarvan je elke naad afplakt, of een dampremmende laag aan de warme kant. Plak ook de stalen ribben af: dat zijn koudebruggen.", "en": "Keep warm, moist air away from the cold metal. Use closed-cell insulation (PIR, XPS, Armaflex) with every seam taped, or a vapour barrier on the warm side. Cover the steel ribs too: they are thermal bridges." } }
+  ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Isolatie- en R&#8209;waardeadviseur||Insulation and R&#8209;value advisor}}</h1>
+          <p class="tool-lead">{{Bouw je wand, dak en vloer laag voor laag op en zie direct of je het doel voor jouw reisseizoen haalt, plus wat de juiste platen kosten.||Build up your walls, roof and floor layer by layer and see straight away whether you reach the target for your travel season, plus what the right boards cost.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--zon-1)"></span><span class="uitleg">{{R-waarde per bouwdeel||R-value per part}}</span><span class="waarde">R</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{U-waarde, warmteverlies||U-value, heat loss}}</span><span class="waarde">U</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Extra dikte tot je doel||Extra thickness to target}}</span><span class="waarde">mm</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Drie isolatiepakketten||Three insulation kits}}</span><span class="waarde">€</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Adviseur||Advisor}}">
+      <div class="wizard-progress">
+        <ol class="wizard-stappen" id="wizard-stappen" style="--n:5">
+          <li><button type="button" class="stap-bolletje" data-stap="1">{{Seizoen||Season}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="2">{{Busgrootte||Van size}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="3">{{Opbouw||Layers}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="4">Budget</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="5">{{Advies||Your plan}}</button></li>
+        </ol>
+        <p class="wizard-stap-tekst">{{Stap||Step}} <b id="stap-nummer">1</b> {{van||of}} 5: <b id="stap-naam">{{Seizoen||Season}}</b></p>
+      </div>
+
+      <div class="tool-paneel tool-inputs kader">
+        <div class="wizard-stap" id="stap-1" data-naam="{{Seizoen||Season}}">
+          <h2 class="wizard-stap-titel">{{Wanneer ga je op pad?||When do you travel?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je seizoen bepaalt je doel. Ik vul een passende opbouw in die je daarna kunt aanpassen.||Your season sets your target. I fill in a matching build-up you can change afterwards.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="seizoen" value="zomer"><span class="keuze-titel">{{Zomer||Summer}}</span><p class="keuze-desc">{{Mei tot september, vooral koel blijven.||May to September, mostly staying cool.}}</p><span class="keuze-meta">{{Doel R ≥ 1,0||Target R ≥ 1.0}}</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="seizoen" value="drieseizoenen"><span class="keuze-titel">{{Drie seizoenen||Three seasons}}</span><p class="keuze-desc">{{Lente tot herfst, af en toe een koude nacht.||Spring to autumn, the odd cold night.}}</p><span class="keuze-meta">{{Doel R ≥ 1,5||Target R ≥ 1.5}}</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="seizoen" value="winter"><span class="keuze-titel">{{Winter||Winter}}</span><p class="keuze-desc">{{Skiën en vorst: warm blijven met weinig brandstof.||Skiing and frost: staying warm on little fuel.}}</p><span class="keuze-meta">{{Doel R ≥ 2,5||Target R ≥ 2.5}}</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+          <div class="foutmelding" id="fout-1" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-2" data-naam="{{Busgrootte||Van size}}" hidden>
+          <h2 class="wizard-stap-titel">{{Hoe groot is je bus?||How big is your van?}}</h2>
+          <p class="wizard-stap-uitleg">{{Daarmee schat ik hoeveel vierkante meter wand, dak en vloer je isoleert.||I use it to estimate how many square metres of wall, roof and floor you insulate.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="busgrootte" value="compact"><span class="keuze-titel">{{Compact||Compact}}</span><p class="keuze-desc">L1H1</p><span class="keuze-meta">± 17 m²</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="busgrootte" value="middel"><span class="keuze-titel">{{Middelgroot||Mid-size}}</span><p class="keuze-desc">L2H2</p><span class="keuze-meta">± 25 m²</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="busgrootte" value="groot"><span class="keuze-titel">{{Groot||Large}}</span><p class="keuze-desc">L3H3</p><span class="keuze-meta">± 33 m²</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+          <div class="foutmelding" id="fout-2" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-3" data-naam="{{Opbouw||Layers}}" hidden>
+          <h2 class="wizard-stap-titel">{{Hoe bouw je wand, dak en vloer op?||How are your walls, roof and floor built up?}}</h2>
+          <p class="wizard-stap-uitleg">{{Voeg per deel de lagen toe van buiten naar binnen. De carrosserie zelf hoef je niet in te vullen.||Add the layers for each part from outside to inside. You don't need to enter the body panel itself.}}</p>
+          <div class="tabs" role="tablist" aria-label="{{Bouwdeel||Part}}">
+            <button type="button" class="tab-knop active" role="tab" data-tab="wand" aria-selected="true" aria-controls="paneel-wand" id="tab-wand">{{Wand||Wall}}</button>
+            <button type="button" class="tab-knop" role="tab" data-tab="dak" aria-selected="false" aria-controls="paneel-dak" id="tab-dak" tabindex="-1">{{Dak||Roof}}</button>
+            <button type="button" class="tab-knop" role="tab" data-tab="vloer" aria-selected="false" aria-controls="paneel-vloer" id="tab-vloer" tabindex="-1">{{Vloer||Floor}}</button>
+          </div>
+          <div class="tab-paneel" data-paneel="wand" id="paneel-wand" role="tabpanel" aria-labelledby="tab-wand">
+            <div class="kolomkoppen kolomkoppen--isolatie" aria-hidden="true"><span>{{Materiaal||Material}}</span><span>mm</span><span>λ</span><span></span></div>
+            <div class="rij-lijst" data-lijst="wand"></div><button type="button" class="btn-toevoegen" data-add="wand">+ {{Laag toevoegen||Add layer}}</button>
+          </div>
+          <div class="tab-paneel" data-paneel="dak" id="paneel-dak" role="tabpanel" aria-labelledby="tab-dak" hidden>
+            <div class="kolomkoppen kolomkoppen--isolatie" aria-hidden="true"><span>{{Materiaal||Material}}</span><span>mm</span><span>λ</span><span></span></div>
+            <div class="rij-lijst" data-lijst="dak"></div><button type="button" class="btn-toevoegen" data-add="dak">+ {{Laag toevoegen||Add layer}}</button>
+          </div>
+          <div class="tab-paneel" data-paneel="vloer" id="paneel-vloer" role="tabpanel" aria-labelledby="tab-vloer" hidden>
+            <div class="kolomkoppen kolomkoppen--isolatie" aria-hidden="true"><span>{{Materiaal||Material}}</span><span>mm</span><span>λ</span><span></span></div>
+            <div class="rij-lijst" data-lijst="vloer"></div><button type="button" class="btn-toevoegen" data-add="vloer">+ {{Laag toevoegen||Add layer}}</button>
+          </div>
+          <div class="foutmelding" id="fout-3" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-4" data-naam="Budget" hidden>
+          <h2 class="wizard-stap-titel">{{Wat is je budgetvoorkeur?||What is your budget preference?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je krijgt drie complete isolatiepakketten; hiermee bepaal je welke ik je aanraad.||You will get three complete insulation kits; this decides which one I recommend.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="budget" value="prijs"><span class="keuze-titel">{{Scherpe prijs||Sharp price}}</span><p class="keuze-desc">{{EPS en XPS: goedkoop, met een dampscherm.||EPS and XPS: cheap, with a vapour barrier.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="balans" checked><span class="keuze-titel">{{Beste balans||Best balance}}</span><p class="keuze-desc">{{PIR: de meeste isolatie per euro en per centimeter.||PIR: the most insulation per euro and per centimetre.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="kwaliteit"><span class="keuze-titel">{{Topkwaliteit||Top quality}}</span><p class="keuze-desc">{{Armaflex: volgt elke ronding en sluit zonder naden af.||Armaflex: follows every curve and closes without gaps.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+        </div>
+
+        <div class="wizard-stap" id="stap-5" data-naam="{{Jouw advies||Your plan}}" hidden>
+          <h2 class="wizard-stap-titel">{{Jouw isolatieadvies||Your insulation plan}}</h2>
+          <p class="wizard-stap-uitleg" id="advies-intro"></p>
+          <div class="spec-rij" id="spec-rij"></div>
+          <div class="resultaat-grid" id="deel-resultaten"></div>
+          <div id="advies-meldingen" style="margin-top:10px"></div>
+          <section class="advies-sectie">
+            <h3>{{Drie complete pakketten||Three complete kits}}</h3>
+            <div class="tier-grid" id="tier-grid"></div>
+            <p class="prijs-disclaimer">{{Prijzen zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+          </section>
+          <section class="advies-sectie">
+            <h3>{{Waarom deze materialen?||Why these materials?}}</h3>
+            <ul class="waarom-lijst" id="waarom-lijst"></ul>
+          </section>
+          <div class="resultaat-acties">
+            <button type="button" class="btn-secundair" id="btn-opnieuw">{{Opnieuw beginnen||Start over}}</button>
+            <span><button type="button" class="btn-primary" id="btn-kopieer">{{Kopieer als lijstje||Copy as a list}}</button><span class="kopieer-status" id="kopieer-status" role="status" hidden></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn-secundair btn-terug" id="btn-terug" hidden>{{Vorige||Back}}</button>
+        <button type="button" class="btn-primary" id="btn-verder">{{Volgende||Next}}</button>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo reken ik||How I calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{R-waarde per laag||R-value per layer}}</h3>
+          <p class="formule">{{R = dikte (m) ÷ λ; R totaal = som van de lagen||R = thickness (m) ÷ λ; total R = sum of the layers}}</p>
+          <p>{{Lambda (λ) is hoe goed een materiaal warmte geleidt: hoe lager, hoe beter het isoleert. 30 mm PIR (λ 0,022) geeft R 1,36; 30 mm steenwol (λ 0,035) maar R 0,86.||Lambda (λ) is how well a material conducts heat: the lower, the better it insulates. 30 mm of PIR (λ 0.022) gives R 1.36; 30 mm of rock wool (λ 0.035) only R 0.86.}}</p>
+          <h3>{{Luchtspouw||Air gap}}</h3>
+          <p>{{Een stilstaande luchtlaag reken je niet met λ maar met een vaste waarde: 0,11 bij 5 mm, 0,15 bij 10 mm en hoogstens 0,18 vanaf 25 mm. Dikker helpt niet, want de lucht gaat dan circuleren.||A still air layer is not calculated with λ but with a fixed value: 0.11 at 5 mm, 0.15 at 10 mm and at most 0.18 from 25 mm. Thicker does not help, because the air starts to circulate.}}</p>
+          <h3>{{U-waarde||U-value}}</h3>
+          <p class="formule">{{U = 1 ÷ (Rsi + R + Rse)||U = 1 ÷ (Rsi + R + Rse)}}</p>
+          <p>{{De overgangsweerstanden binnen en buiten verschillen per richting: 0,14 voor het dak (warmte stijgt), 0,17 voor de wand en 0,21 voor de vloer. De U-waarde is het warmteverlies in watt per vierkante meter per graad verschil.||The inside and outside surface resistances differ by direction: 0.14 for the roof (heat rises), 0.17 for walls and 0.21 for the floor. The U-value is the heat loss in watts per square metre per degree of difference.}}</p>
+          <h3>{{Bronnen||Sources}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{EN ISO 6946: R- en U-waarde van bouwdelen, luchtlagen en overgangsweerstanden.||EN ISO 6946: R and U values of building elements, air layers and surface resistances.}}</li>
+            <li>{{Lambda-waarden uit fabrikantendatasheets (PIR, XPS, Armaflex AF/XG, minerale wol).||Lambda values from manufacturer datasheets (PIR, XPS, Armaflex AF/XG, mineral wool).}}</li>
+            <li>{{Besluit bouwwerken leefomgeving: nieuwbouwgevel Rc ≥ 4,7 (ter vergelijking).||Dutch building code (Bbl): new-build wall Rc ≥ 4.7 (for comparison).}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-faq faq wrap" aria-labelledby="tfaq-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="tfaq-kop">{{Veelgestelde vragen||Frequently asked}}</h2></div>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>
