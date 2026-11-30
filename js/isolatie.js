@@ -276,6 +276,8 @@ document.addEventListener("DOMContentLoaded", function () {
   wizard.init();
   activeerTab("wand");
   var gw = typeof bpData === "function" ? bpData("gewicht") : null;
+  var bb = typeof bpBus === "function" ? bpBus() : null;
+  if (bb && bb.klasse) gw = { voertuig: bb.klasse };
   if (gw && gw.voertuig && document.querySelector('input[name="busgrootte"][value="' + gw.voertuig + '"]')) document.querySelector('input[name="busgrootte"][value="' + gw.voertuig + '"]').checked = true;
   document.getElementById("btn-opnieuw").addEventListener("click", beginOpnieuw);
   koppelKopieerKnop("btn-kopieer", "kopieer-status", function () { return laatsteSamenvatting; });

@@ -55,7 +55,8 @@ var KH_KACHEL = {
   vragen: [
     { id: "bus", label: t("Busgrootte", "Van size"), standaard: function () {
         var i = typeof bpData === "function" && (bpData("isolatie") || {}).busgrootte; var g = typeof bpData === "function" && (bpData("gewicht") || {}).voertuig;
-        return i || (KACHEL.BUS[g] ? g : "middel"); },
+        var b = typeof bpBus === "function" && (bpBus() || {}).klasse;
+        return i || b || (KACHEL.BUS[g] ? g : "middel"); },
       opties: [{ waarde: "compact", label: "L1H1" }, { waarde: "middel", label: "L2H2" }, { waarde: "groot", label: "L3H3" }] },
     { id: "isolatie", label: t("Isolatie", "Insulation"), standaard: function () { return typeof bpData === "function" && bpData("isolatie") ? "plan" : "drieseizoenen"; },
       hint: t("'Uit mijn bouwplan' gebruikt de U-waarden die je in de isolatie-tool uitrekende.", "'From my build plan' uses the U-values you worked out in the insulation tool."),

@@ -4,7 +4,7 @@
   "type": "tool",
   "nl": { "path": "/gewicht/", "h1": "Gewicht- en laadvermogencalculator", "title": "Laadvermogen camper berekenen — blijf onder 3500 kg | Camperbouwtools", "description": "Bereken je bouwgewicht en hoeveel laadvermogen je camperbus overhoudt onder de maximale massa (MTM). Met typische bouwposten voor L1H1, L2H2 en L3H3 en bespaartips." },
   "en": { "path": "/en/weight/", "h1": "Weight and payload calculator", "title": "Campervan payload calculator — stay under 3,500 kg | Camperbouwtools", "description": "Work out your build weight and how much payload your campervan has left under its maximum mass. With typical build items for L1H1, L2H2 and L3H3 vans and weight-saving tips." },
-  "scripts": ["/js/gewicht.js"],
+  "scripts": ["/js/bussen.js", "/js/gewicht.js"],
   "faq": [
     { "q": { "nl": "Hoe bereken ik het laadvermogen van mijn bus?", "en": "How do I work out my van's payload?" },
       "a": { "nl": "Trek de massa rijklaar af van de maximaal toegestane massa (MTM). Beide staan op je kentekenbewijs en in de RDW-kentekencheck. De massa rijklaar is inclusief een bestuurder van 75 kg en een tank die voor 90% gevuld is.", "en": "Subtract the mass in running order from the maximum permitted mass. Both are on your registration document (fields G and F.2 in the EU). The mass in running order already includes a 75 kg driver and a 90% full fuel tank." } },
@@ -45,8 +45,9 @@
       <div class="tool-paneel tool-inputs kader">
         <div class="wizard-stap" id="stap-1" data-naam="{{Voertuig||Vehicle}}">
           <h2 class="wizard-stap-titel">{{Welke bus bouw je om?||Which van are you converting?}}</h2>
-          <p class="wizard-stap-uitleg">{{Kies de maat die het dichtst bij jouw bus komt. Ik vul typische waarden in; neem daarna de echte getallen over van je kentekenbewijs.||Pick the size closest to your van. I fill in typical values; then copy the real numbers from your registration document.}}</p>
-          <div class="keuze-grid">
+          <p class="wizard-stap-uitleg">{{Kies je merk en uitvoering, of haal je gegevens op met je kenteken. De maten gaan mee naar de indeling, het dak, de kachel en de aslast. Staat je bus er niet bij, kies dan hieronder de maat die het dichtst in de buurt komt.||Pick your make and version, or fetch your data with your number plate. The dimensions carry over to the layout, roof, heater and axle load. Van not listed? Pick the closest size below.}}</p>
+          <div id="buskiezer"></div>
+          <div class="keuze-grid" style="margin-top:18px">
             <label class="keuze-kaart"><input type="radio" name="voertuig" value="compact"><span class="keuze-titel">{{Compact||Compact}}</span><p class="keuze-desc">{{L1H1, zoals een Transporter of Vivaro.||L1H1, like a Transporter or Vivaro.}}</p><span class="keuze-meta">MTM 3000 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
             <label class="keuze-kaart"><input type="radio" name="voertuig" value="middel"><span class="keuze-titel">{{Middelgroot||Mid-size}}</span><p class="keuze-desc">{{L2H2, zoals een Ducato, Boxer of Transit.||L2H2, like a Ducato, Boxer or Transit.}}</p><span class="keuze-meta">MTM 3500 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
             <label class="keuze-kaart"><input type="radio" name="voertuig" value="groot"><span class="keuze-titel">{{Groot||Large}}</span><p class="keuze-desc">{{L3H3, zoals een Sprinter of Crafter.||L3H3, like a Sprinter or Crafter.}}</p><span class="keuze-meta">MTM 3500 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
@@ -130,6 +131,8 @@
           <p>{{Een L2H2-bus van 3500 kg weegt rijklaar al ± 2100 kg. Een volledige bouw kost 330 tot 400 kg, twee mensen met bagage nog eens ± 225 kg. Met gas, voorraad, gereedschap en een fietsendrager met twee e-bikes (± 60 kg) is de rest sneller op dan je denkt.||A 3,500 kg L2H2 van already weighs about 2,100 kg in running order. A full build costs 330 to 400 kg, two people with luggage another 225 kg or so. Add gas, food, tools and a bike rack with two e-bikes (about 60 kg) and the rest goes faster than you think.}}</p>
           <h3>{{Bronnen||Sources}}</h3>
           <ul class="bronnenlijst">
+            <li>{{Busmaten (laadruimte, breedte tussen de wielkasten, wielbasis): afmetingenoverzichten van regeljelease.nl, caromi.nl, tatevauto.nl, financialleaseconcurrent.nl, dutchvans.com en vanderwalvans.nl (nov 2026). Bronnen verschillen een paar centimeter; meet je eigen bus na.||Van dimensions (load space, width between wheel arches, wheelbase): Dutch dimension overviews from regeljelease.nl, caromi.nl, tatevauto.nl, financialleaseconcurrent.nl, dutchvans.com and vanderwalvans.nl (Nov 2026). Sources differ by a few centimetres; measure your own van.}}</li>
+            <li>{{Kentekencheck: RDW Open Data, datasets "Gekentekende voertuigen" en "Gekentekende voertuigen assen" (CC0).||Plate lookup: RDW Open Data, datasets "Registered vehicles" and "Registered vehicle axles" (CC0).}}</li>
             <li>{{RDW: massa rijklaar = massa ledig voertuig + 100 kg (bestuurder 75 kg en 90% brandstof).||Dutch vehicle authority RDW: mass in running order = empty mass + 100 kg (75 kg driver and 90% fuel).}}</li>
             <li>{{EU-rijbewijsrichtlijn: categorie B tot 3500 kg maximaal toegestane massa.||EU driving licence directive: category B up to 3,500 kg maximum permitted mass.}}</li>
             <li>{{Fabrieksopgaven van gangbare accu's, panelen, kachels en plaatmateriaal.||Manufacturer data for common batteries, panels, heaters and sheet materials.}}</li>

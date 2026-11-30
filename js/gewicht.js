@@ -165,17 +165,6 @@ function beginOpnieuw() {
   document.getElementById("materiaal-lijst").innerHTML = "";
   document.getElementById("pers-2").checked = true;
   document.getElementById("personen-payload").value = personenReservering(2);
-
-  /* Kilo's uit het bouwplan overnemen: wat je in andere tools koos, vervangt de schattingen. */
-  var posten = planPosten();
-  if (posten.length) {
-    bpOverneemKnop(document.getElementById("btn-eigen-materiaal").parentNode, t("Neem de kilo's uit mijn bouwplan over (", "Use the kilos from my build plan (") + posten.length + t(" posten)", " items)"), function () {
-      lijst.querySelectorAll(".rij").forEach(function (rij) {
-        if (/accu|battery|omvormer|inverter|zonnepaneel|solar|water|isolatie|insulation|kachel|heater/i.test(rij.querySelector(".rij-naam").value)) rij.remove();
-      });
-      posten.forEach(function (p) { lijst.appendChild(maakMateriaalRij({ naam: p.naam, kg: p.kg, aantal: 1 })); });
-    });
-  }
   ["fout-1", "fout-3"].forEach(function (id) { toonFout(document.getElementById(id), null); });
   laatstToegepastVoertuig = null; laatsteSamenvatting = "";
   wizard.ga(1);
@@ -197,6 +186,51 @@ document.addEventListener("DOMContentLoaded", function () {
     radio.addEventListener("change", function () { if (radio.checked) document.getElementById("personen-payload").value = personenReservering(Number(radio.value)); });
   });
   document.getElementById("personen-payload").value = personenReservering(2);
+
+  /* Buskiezer: model of RDW-kenteken vult klasse, MTM en massa rijklaar. */
+  var bk = document.getElementById("buskiezer");
+  if (bk && typeof busKiezerHtml === "function") {
+    var bus = typeof bpBus === "function" ? bpBus() : null;
+    bk.innerHTML = busKiezerHtml(bus && bus.id);
+    var hint = document.getElementById("bus-hint");
+    function zetWaarden(klasse, mtm, rijklaar) {
+      var r = document.querySelector('input[name="voertuig"][value="' + klasse + '"]');
+      if (r) { r.checked = true; if (laatstToegepastVoertuig !== klasse) pasVoertuigToe(klasse); }
+      if (mtm) document.getElementById("mtm").value = mtm;
+      if (rijklaar) document.getElementById("leeg").value = rijklaar;
+    }
+    if (bus) { zetWaarden(bus.klasse || "middel", bus.mtm, bus.rijklaar); }
+    document.getElementById("bus-model").addEventListener("change", function (e) {
+      var v = busVariant(e.target.value); if (!v) return;
+      var oud = bpBus() || {};
+      var nieuw = Object.assign(v, { bron: oud.bron === "rdw" ? "rdw" : "model" });
+      if (oud.bron === "rdw") { nieuw.mtm = oud.mtm || v.mtm; nieuw.rijklaar = oud.rijklaar || v.rijklaar; nieuw.wielbasis = oud.wielbasis || v.wielbasis; nieuw.assen = oud.assen; nieuw.kenteken = oud.kenteken; }
+      bpZetBus(nieuw);
+      zetWaarden(v.klasse, nieuw.mtm, nieuw.rijklaar);
+      hint.textContent = v.naam + ": " + t("laadruimte ", "load space ") + formatGetal(v.laad.l) + " × " + formatGetal(v.laad.b) + " × " + formatGetal(v.laad.h) + " mm, " + t("wielbasis ", "wheelbase ") + formatGetal(v.wielbasis) + " mm. " +
+        (oud.bron === "rdw" ? t("Gewichten blijven die van je kenteken.", "Weights stay those from your plate.") : t("MTM en massa rijklaar zijn een schatting: neem de echte getallen over van je kentekenbewijs, of haal ze op met je kenteken.", "Maximum mass and mass in running order are estimates: copy the real numbers from your registration document, or fetch them with your plate."));
+    });
+    document.getElementById("bus-rdw").addEventListener("click", function () {
+      var k = document.getElementById("bus-kenteken").value;
+      if (rdwKenteken(k).length < 6) { hint.textContent = t("Vul een volledig kenteken in.", "Enter a full number plate."); return; }
+      hint.textContent = t("Ophalen bij de RDW…", "Fetching from the RDW…");
+      rdwHaal(k).then(function (r) {
+        if (!r) { hint.textContent = t("Dit kenteken vond ik niet bij de RDW. Controleer het, of kies je model hierboven.", "I couldn't find this plate at the RDW. Check it, or pick your model above."); return; }
+        var oud = bpBus() || {};
+        var klasse = oud.klasse || (r.rijklaar && r.rijklaar < 2000 ? "compact" : "middel");
+        bpZetBus({ bron: "rdw", kenteken: rdwKenteken(k), mtm: r.mtm || oud.mtm, rijklaar: r.rijklaar || oud.rijklaar, wielbasis: r.wielbasis || oud.wielbasis, assen: r.assen, klasse: klasse, naam: oud.naam || (r.merk + " " + r.model).trim() });
+        zetWaarden(klasse, r.mtm, r.rijklaar);
+        var gevonden = [r.merk + " " + r.model];
+        if (r.mtm) gevonden.push("MTM " + formatGetal(r.mtm) + " kg");
+        if (r.rijklaar) gevonden.push(t("rijklaar ", "running order ") + formatGetal(r.rijklaar) + " kg");
+        if (r.wielbasis) gevonden.push(t("wielbasis ", "wheelbase ") + formatGetal(r.wielbasis) + " mm");
+        r.assen.forEach(function (a) { if (a.max) gevonden.push(t("as ", "axle ") + a.nr + " max " + formatGetal(a.max) + " kg"); });
+        hint.textContent = t("Van de RDW: ", "From the RDW: ") + gevonden.join(" · ") + "." + (!r.mtm || !r.rijklaar ? t(" Niet alles kwam mee: vul wat ontbreekt zelf in.", " Not everything came through: fill in what's missing yourself.") : "") +
+          (oud.laad ? "" : t(" Kies ook je model hierboven, dan weet ik de binnenmaten.", " Also pick your model above so I know the interior dimensions."));
+      }, function () { hint.textContent = t("De RDW is nu niet bereikbaar. Probeer het later, of vul de waarden van je kentekenbewijs zelf in.", "The RDW can't be reached right now. Try later, or enter the values from your registration document."); });
+    });
+  }
+
 
   /* Kilo's uit het bouwplan overnemen: wat je in andere tools koos, vervangt de schattingen. */
   var posten = planPosten();

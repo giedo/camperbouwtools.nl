@@ -746,3 +746,29 @@ input[type="range"] { width: 100%; accent-color: var(--snelweg); height: 32px; }
 .dak-extra { border: 0; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
 .rij--aslast { grid-template-columns: minmax(0, 1fr) 90px minmax(0, 240px); }
 @media (max-width: 560px) { .veld-rij2 { grid-template-columns: 1fr; } .rij--aslast { grid-template-columns: 1fr 90px; } .rij--aslast select { grid-column: 1 / -1; } }
+
+/* indelingsplanner */
+.ind-palet { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.ind-palet .btn-toevoegen { margin-top: 0; min-height: 40px; font-size: .95rem; padding: 0 12px; }
+.ind-acties { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.ind-wrap { overflow-x: auto; outline: var(--kader) solid var(--inkt); outline-offset: calc(var(--kader) * -1); background: var(--zee); padding: 10px; }
+.ind { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--kop); touch-action: none; user-select: none; }
+.ind:focus-visible { outline: 3px solid var(--snelweg); }
+.ind-vloer { fill: var(--papier); stroke: var(--inkt); stroke-width: 1.5; }
+.ind-raster { stroke: var(--lijn); stroke-width: .5; }
+.ind-cabine { fill: var(--grens); }
+.ind-wielkast { fill: var(--papier-2); stroke: var(--grens); stroke-width: 1; stroke-dasharray: 4 3; }
+.ind-deur { fill: var(--middenstreep); stroke: var(--inkt); stroke-width: 1; }
+.ind-label { font-size: 11px; font-weight: 800; text-transform: uppercase; fill: var(--inkt); }
+.ind-blok { cursor: grab; }
+.ind-blok rect { fill: var(--zon-3); stroke: var(--inkt); stroke-width: 1.5; }
+.ind-blok text { font-weight: 800; text-transform: uppercase; fill: var(--inkt); pointer-events: none; }
+.ind-blok.is-let rect { fill: #f8e6c4; stroke: var(--waarschuw); }
+.ind-blok.is-fout rect { fill: #f8dad6; stroke: var(--fout); stroke-width: 2.5; }
+.ind-blok.is-gekozen rect { stroke: var(--eweg); stroke-width: 4; stroke-dasharray: 8 4; }
+.ind-velden { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.ind-velden label { display: grid; gap: 4px; font-size: var(--t-klein); }
+@media (max-width: 560px) { .ind-velden { grid-template-columns: 1fr 1fr; } }
+.kenteken-rij { display: flex; gap: 8px; }
+.kenteken-rij input { text-transform: uppercase; flex: 1; min-width: 0; }
+.kenteken-rij button { min-height: 44px; white-space: nowrap; }

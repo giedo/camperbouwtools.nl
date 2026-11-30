@@ -35,6 +35,10 @@ function bpZetTool(id, info) {
   if (info.items) p.lijst[id] = info.items.filter(function (i) { return i && i.naam && i.naam !== "—"; });
   bpBewaar(p);
 }
+/* De bus staat los van de tools: elke tool mag hem lezen.
+   { id, naam, wielbasis (mm), laad: { l, b, h, tussen } (mm), klasse, mtm, rijklaar, assen: [{nr, max}], bron: "model" | "rdw" } */
+function bpZetBus(bus) { var p = bpLees(); p.bus = Object.assign({}, p.bus || {}, bus); bpBewaar(p); }
+function bpBus() { return bpLees().bus || null; }
 function bpTool(id) { var p = bpLees(); return p.tools[id] || null; }
 function bpData(id) { var x = bpTool(id); return x ? x.data : null; }
 function bpWis() { try { localStorage.removeItem(BP_KEY); } catch (e) { /* niets */ } bpBewaar(BP_LEEG()); }

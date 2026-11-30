@@ -38,12 +38,15 @@ function dakStart() {
   var e = typeof bpData === "function" ? bpData("elektra") : null;
   var iso = typeof bpData === "function" ? (bpData("isolatie") || bpData("gewicht")) : null;
   var bus = iso && (iso.busgrootte || iso.voertuig);
+  var bb = typeof bpBus === "function" ? bpBus() : null;
+  var dakL = bb && bb.laad ? Math.round(bb.laad.l / 10) : (DAK_STANDAARD[bus] || 300);
+  var dakB = bb && bb.laad ? Math.round((bb.laad.b - 300) / 10) : 160;
   var paneel = e && e.panelen ? e.panelen : { n: 2, moduleWp: 175 };
   var pm = DAK_PANEEL[paneel.moduleWp] || DAK_PANEEL[200];
   vak.innerHTML =
-    '<div class="veld-rij2"><div class="veld-groep"><label for="dak-l"><span class="label-tekst">' + t("Bruikbare daklengte (cm)", "Usable roof length (cm)") + '</span></label><input type="number" id="dak-l" inputmode="numeric" value="' + (DAK_STANDAARD[bus] || 300) + '"></div>' +
-    '<div class="veld-groep"><label for="dak-b"><span class="label-tekst">' + t("Bruikbare dakbreedte (cm)", "Usable roof width (cm)") + '</span></label><input type="number" id="dak-b" inputmode="numeric" value="160"></div></div>' +
-    '<p class="veld-hint">' + t("Meet je eigen dak: het vlakke deel achter de cabine tot de achterrand, tussen de ribbels of dakdragers. De standaardwaarden zijn een grove schatting per busgrootte.", "Measure your own roof: the flat part from behind the cab to the rear edge, between the ribs or rails. The defaults are a rough guess per van size.") + "</p>" +
+    '<div class="veld-rij2"><div class="veld-groep"><label for="dak-l"><span class="label-tekst">' + t("Bruikbare daklengte (cm)", "Usable roof length (cm)") + '</span></label><input type="number" id="dak-l" inputmode="numeric" value="' + dakL + '"></div>' +
+    '<div class="veld-groep"><label for="dak-b"><span class="label-tekst">' + t("Bruikbare dakbreedte (cm)", "Usable roof width (cm)") + '</span></label><input type="number" id="dak-b" inputmode="numeric" value="' + dakB + '"></div></div>' +
+    '<p class="veld-hint">' + t((bb && bb.laad ? "Geschat uit de laadruimte van je " + bb.naam + " (lengte gelijk, breedte min 30 cm voor de rondingen). " : "") + "Meet je eigen dak: het vlakke deel achter de cabine tot de achterrand, tussen de ribbels of dakdragers.", (bb && bb.laad ? "Estimated from the load space of your " + bb.naam + " (same length, width minus 30 cm for the curves). " : "") + "Measure your own roof: the flat part from behind the cab to the rear edge, between the ribs or rails.") + "</p>" +
     '<div class="veld-groep"><span class="label-tekst" id="dak-p-l">' + t("Zonnepanelen", "Solar panels") + (e ? t(" (uit je elektra-advies)", " (from your electrics plan)") : "") + '</span>' +
     '<div class="veld-rij3"><label>' + t("Aantal", "Number") + ' <input type="number" id="dak-pn" min="0" value="' + paneel.n + '"></label><label>' + t("Lengte cm", "Length cm") + ' <input type="number" id="dak-pl" value="' + pm[0] + '"></label><label>' + t("Breedte cm", "Width cm") + ' <input type="number" id="dak-pb" value="' + pm[1] + '"></label></div>' +
     '<span class="veld-hint">' + paneel.moduleWp + " Wp " + t("per paneel. Maat 115 en 175 Wp: Victron BlueSolar mono; 200 Wp: aanname, check je paneel.", "per panel. Size 115 and 175 Wp: Victron BlueSolar mono; 200 Wp: assumption, check your panel.") + "</span></div>" +

@@ -1,37 +1,188 @@
 {
   "_uitleg": "De bouwroute: één bron voor de routebalk (build.mjs), de homepage en js/bouwplan.js. Volgorde = de volgorde waarin ik je de tools aanraad.",
   "etappes": [
-    { "id": "plan", "nl": "Plan & gewicht", "en": "Plan & weight", "tools": ["gewicht", "fietsendrager"],
-      "uitleg": { "nl": "Wat mag er nog bij? Je laadvermogen is je budget voor alles wat volgt.", "en": "How much can you add? Your payload is the budget for everything that follows." } },
-    { "id": "schil", "nl": "Isolatie & warmte", "en": "Insulation & heat", "tools": ["isolatie", "standkachel"],
-      "uitleg": { "nl": "Verdwijnt achter de panelen, dus kies het nu. Je isolatie bepaalt hoe groot je kachel wordt.", "en": "Disappears behind the panels, so decide now. Your insulation decides how big your heater gets." } },
-    { "id": "stroom", "nl": "Apparaten & stroom", "en": "Appliances & power", "tools": ["koelkast", "koken", "elektra"],
-      "uitleg": { "nl": "Eerst kies je koelkast en kooktoestel, daarna reken je de accu en de zonnepanelen uit.", "en": "First pick your fridge and cooker, then size the battery and solar." } },
-    { "id": "leidingen", "nl": "Kabels, gas & water", "en": "Cables, gas & water", "tools": ["kabels", "gas", "water"],
-      "uitleg": { "nl": "Liggen de stromen en verbruikers vast, dan reken je kabels, gasflessen en tanks uit, vóór de panelen dichtgaan.", "en": "Once currents and appliances are set, size cables, gas bottles and tanks before the panels go on." } },
-    { "id": "check", "nl": "Dak & eindcheck", "en": "Roof & final check", "tools": ["dakindeling", "aslast"],
-      "uitleg": { "nl": "Past alles op het dak, en blijft elke as onder zijn maximum? Daarna staat je boodschappenlijst klaar.", "en": "Does everything fit on the roof, and does each axle stay under its limit? Then your shopping list is ready." } }
+    {
+      "id": "plan",
+      "nl": "Plan & gewicht",
+      "en": "Plan & weight",
+      "tools": [
+        "gewicht",
+        "indeling",
+        "fietsendrager"
+      ],
+      "uitleg": {
+        "nl": "Kies je bus en kijk wat er mag bijkomen. Daarna de indeling: die bepaalt waar accu, tanks en kabels komen.",
+        "en": "Pick your van and see how much you can add. Then the layout: it decides where battery, tanks and cables go."
+      }
+    },
+    {
+      "id": "schil",
+      "nl": "Isolatie & warmte",
+      "en": "Insulation & heat",
+      "tools": [
+        "isolatie",
+        "standkachel"
+      ],
+      "uitleg": {
+        "nl": "Verdwijnt achter de panelen, dus kies het nu. Je isolatie bepaalt hoe groot je kachel wordt.",
+        "en": "Disappears behind the panels, so decide now. Your insulation decides how big your heater gets."
+      }
+    },
+    {
+      "id": "stroom",
+      "nl": "Apparaten & stroom",
+      "en": "Appliances & power",
+      "tools": [
+        "koelkast",
+        "koken",
+        "elektra"
+      ],
+      "uitleg": {
+        "nl": "Eerst kies je koelkast en kooktoestel, daarna reken je de accu en de zonnepanelen uit.",
+        "en": "First pick your fridge and cooker, then size the battery and solar."
+      }
+    },
+    {
+      "id": "leidingen",
+      "nl": "Kabels, gas & water",
+      "en": "Cables, gas & water",
+      "tools": [
+        "kabels",
+        "gas",
+        "water"
+      ],
+      "uitleg": {
+        "nl": "Liggen de stromen en verbruikers vast, dan reken je kabels, gasflessen en tanks uit, vóór de panelen dichtgaan.",
+        "en": "Once currents and appliances are set, size cables, gas bottles and tanks before the panels go on."
+      }
+    },
+    {
+      "id": "check",
+      "nl": "Dak & eindcheck",
+      "en": "Roof & final check",
+      "tools": [
+        "dakindeling",
+        "aslast"
+      ],
+      "uitleg": {
+        "nl": "Past alles op het dak, en blijft elke as onder zijn maximum? Daarna staat je boodschappenlijst klaar.",
+        "en": "Does everything fit on the roof, and does each axle stay under its limit? Then your shopping list is ready."
+      }
+    }
   ],
   "tools": {
-    "gewicht":       { "nl": "Gewicht", "en": "Weight" },
-    "fietsendrager": { "nl": "Fietsen", "en": "Bikes" },
-    "isolatie":      { "nl": "Isolatie", "en": "Insulation" },
-    "standkachel":   { "nl": "Standkachel", "en": "Heater" },
-    "koelkast":      { "nl": "Koelkast", "en": "Fridge" },
-    "koken":         { "nl": "Koken", "en": "Cooking" },
-    "elektra":       { "nl": "Elektra", "en": "Electrics" },
-    "kabels":        { "nl": "Kabels", "en": "Cables" },
-    "gas":           { "nl": "Gas", "en": "Gas" },
-    "water":         { "nl": "Water", "en": "Water" },
-    "dakindeling":   { "nl": "Dak", "en": "Roof" },
-    "aslast":        { "nl": "Aslast", "en": "Axle load" }
+    "gewicht": {
+      "nl": "Gewicht",
+      "en": "Weight"
+    },
+    "indeling": {
+      "nl": "Indeling",
+      "en": "Layout"
+    },
+    "fietsendrager": {
+      "nl": "Fietsen",
+      "en": "Bikes"
+    },
+    "isolatie": {
+      "nl": "Isolatie",
+      "en": "Insulation"
+    },
+    "standkachel": {
+      "nl": "Standkachel",
+      "en": "Heater"
+    },
+    "koelkast": {
+      "nl": "Koelkast",
+      "en": "Fridge"
+    },
+    "koken": {
+      "nl": "Koken",
+      "en": "Cooking"
+    },
+    "elektra": {
+      "nl": "Elektra",
+      "en": "Electrics"
+    },
+    "kabels": {
+      "nl": "Kabels",
+      "en": "Cables"
+    },
+    "gas": {
+      "nl": "Gas",
+      "en": "Gas"
+    },
+    "water": {
+      "nl": "Water",
+      "en": "Water"
+    },
+    "dakindeling": {
+      "nl": "Dak",
+      "en": "Roof"
+    },
+    "aslast": {
+      "nl": "Aslast",
+      "en": "Axle load"
+    }
   },
   "nodig": {
-    "standkachel": [{ "id": "isolatie", "nl": "je isolatie bepaalt hoeveel warmte er weglekt", "en": "your insulation decides how much heat leaks out" }],
-    "elektra": [{ "id": "koelkast", "nl": "je koelkast is meestal je grootste verbruiker", "en": "your fridge is usually your biggest load" }, { "id": "koken", "nl": "koken op inductie verandert je hele accu-advies", "en": "induction cooking changes your whole battery plan" }],
-    "kabels": [{ "id": "elektra", "nl": "de stromen van accu, omvormer en laders komen daaruit", "en": "the currents of battery, inverter and chargers come from there" }],
-    "gas": [{ "id": "koken", "nl": "daar kies je of je op gas kookt", "en": "that is where you decide whether you cook on gas" }],
-    "dakindeling": [{ "id": "elektra", "nl": "daar staat hoeveel Wp aan zonnepanelen je nodig hebt", "en": "that is where your solar wattage comes from" }],
-    "aslast": [{ "id": "gewicht", "nl": "je massa rijklaar en je bouwgewicht komen daaruit", "en": "your mass in running order and build weight come from there" }]
+    "standkachel": [
+      {
+        "id": "isolatie",
+        "nl": "je isolatie bepaalt hoeveel warmte er weglekt",
+        "en": "your insulation decides how much heat leaks out"
+      }
+    ],
+    "elektra": [
+      {
+        "id": "koelkast",
+        "nl": "je koelkast is meestal je grootste verbruiker",
+        "en": "your fridge is usually your biggest load"
+      },
+      {
+        "id": "koken",
+        "nl": "koken op inductie verandert je hele accu-advies",
+        "en": "induction cooking changes your whole battery plan"
+      }
+    ],
+    "kabels": [
+      {
+        "id": "elektra",
+        "nl": "de stromen van accu, omvormer en laders komen daaruit",
+        "en": "the currents of battery, inverter and chargers come from there"
+      }
+    ],
+    "gas": [
+      {
+        "id": "koken",
+        "nl": "daar kies je of je op gas kookt",
+        "en": "that is where you decide whether you cook on gas"
+      }
+    ],
+    "dakindeling": [
+      {
+        "id": "elektra",
+        "nl": "daar staat hoeveel Wp aan zonnepanelen je nodig hebt",
+        "en": "that is where your solar wattage comes from"
+      }
+    ],
+    "aslast": [
+      {
+        "id": "gewicht",
+        "nl": "je massa rijklaar en je bouwgewicht komen daaruit",
+        "en": "your mass in running order and build weight come from there"
+      },
+      {
+        "id": "indeling",
+        "nl": "daar staat waar alles in je bus komt",
+        "en": "that's where everything goes in your van"
+      }
+    ],
+    "indeling": [
+      {
+        "id": "gewicht",
+        "nl": "daar kies je je bus, en daarmee de maten van je laadruimte",
+        "en": "that's where you pick your van, and with it the size of your load space"
+      }
+    ]
   }
 }
