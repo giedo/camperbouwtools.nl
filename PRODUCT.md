@@ -18,12 +18,12 @@ Free, account-free calculators that turn a builder's own situation (appliances, 
 
 ## Positioning
 
-Built by a self-builder, for European builds: metric units, 230 V/12 V, European sun hours (KNMI, PVGIS), EU weight and licence rules (3,500 kg category B, "Masse in fahrbereitem Zustand"/massa rijklaar), European van models. The main competitors (Far Out Ride, VanPowerCalc, Mowgli Adventures) are American: imperial/AWG, 120 V, US rules. The tools also connect to each other (water litres and battery kilos land in the payload calculation), which a single-purpose calculator cannot copy.
+Built by a vanlifer, for European builds: metric units, 230 V/12 V, European sun hours (KNMI, PVGIS), EU weight and licence rules (3,500 kg category B, "Masse in fahrbereitem Zustand"/massa rijklaar), European van models. The main competitors (Far Out Ride, VanPowerCalc, Mowgli Adventures) are American: imperial/AWG, 120 V, US rules. The tools are meant to connect to each other (water litres and battery kilos into the payload calculation), which a single-purpose calculator cannot copy. Today only part of that exists: the water tool converts litres to kilos and links to the weight tool, but no values are handed over automatically yet.
 
 ## Operating Context
 
-- Five calculators: electrics & battery (5-step wizard), wire size & fuse (live calculator), water & tanks (wizard), weight & payload (wizard), insulation & R-value (wizard). Each ends in a copyable summary and Good/Better/Best product kits.
-- The homepage carries a quick off-grid check (people × days × power → water, battery, payload kilos).
+- Five calculators: electrics & battery (5-step wizard), wire size & fuse (live calculator), water & tanks (wizard), weight & payload (wizard), insulation & R-value (wizard). Electrics, water and insulation end in Good/Better/Best product kits; the cable tool ends in a product list and the weight tool in kilos of margin.
+- The homepage map legend is a quick check (from, to, season, people, days → sun hours, Wp, Ah, water, R-value) that hands off to the electrics tool.
 - Product links go to Bol.com (NL/BE) or Amazon marketplaces per visitor; affiliate IDs not active yet.
 - Visitors can say whether a tool was useful (Netlify Forms).
 
@@ -33,16 +33,22 @@ Built by a self-builder, for European builds: metric units, 230 V/12 V, European
 - Name: currently "camperbouwtools.nl". An international brand name is allowed (owner decision, Nov 2026); the .nl domain may stay as the Dutch entry. Any new name/domain is undecided and must be checked for availability by the owner.
 - Privacy: no tracking without consent, self-hosted fonts, inputs never leave the browser.
 - Results are indicative; disclaimer and non-liability clause are in place.
+- It is a side project run by one person. The bar is factually correct and useful to builders, not perfect (owner, 29 Nov 2026).
 
 ## Brand Commitments
 
-- The sender is the owner: a self-builder. A personal, first-person voice ("I built my own van") is allowed and preferred over an anonymous tool brand. Real photos of the owner's own van do not exist in the repo yet.
+- The sender is the owner, a vanlifer who started this project alone. The site speaks in their first person ("ik"/"I"), not as an anonymous tool brand.
+- The owner is not a full self-builder; never present them as having done a complete conversion. In 2016 they bought an already self-built Peugeot Boxer L1H2 ("The Oceantracker"), travelled seven months solo along Europe's coast in it, and built its electrics with an electrician friend. On their second van, a 2020 Peugeot Boxer L4H2, a converter did the windows, insulation and electrics, and the family built the interior themselves. (Owner interview, 29 Nov 2026.)
+- The owner's stance on kits: what you need depends on the trip, long stretches off-grid or short trips mostly on campsites; on campsites only, you don't really need solar. So no fixed tier is labelled "my pick" on the homepage; in the tools, the pick follows the visitor's own budget choice.
+- The owner's build advice: think the layout through before building anything, because the layout decides where the facilities go. (Owner interview, 29 Nov 2026.)
+- Sentence-level voice (register, cadence, word choice) is in VOICE.md.
+- Real photos of the owner's vans do not exist in the repo yet.
 - Rejected (Nov 2026): the yellow + sky-blue look ("feels like ANWB", the Dutch motoring club), and van-silhouette logos as too literal and uncreative.
 
 ## Evidence on Hand
 
 - Calculation sources: KNMI, PVGIS, RDW, EN ISO 6946, Victron manuals (documented on each tool page).
-- Photos: openly licensed Wikimedia Commons pictures in `assets/img/` (credited in the footer); none show the owner's own van.
+- Photos: none on the site since the map redesign. Earlier openly licensed Wikimedia Commons pictures are kept in `ontwerp/oude-fotos/` with credits in `ontwerp/foto-credits.json`; none show the owner's vans.
 - No testimonials, user counts, press or reviews exist. Do not fabricate them.
 
 ## Product Principles
@@ -50,8 +56,8 @@ Built by a self-builder, for European builds: metric units, 230 V/12 V, European
 1. Sizes you can order, not vague advice: every answer ends in a unit.
 2. Show the working: formula and source next to every result.
 3. Europe first: metric, 230 V, EU rules, European weather and vans.
-4. One build, many systems: the tools feed each other.
-5. A builder talking to a builder: honest, practical, first person.
+4. One build, many systems: the tools should feed each other (the automatic handoff into the weight tool is not built yet).
+5. A vanlifer talking to builders: honest, practical, first person.
 
 ## Accessibility & Inclusion
 

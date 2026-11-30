@@ -295,7 +295,7 @@ The calculator printed as a map legend: framed paper box, two framed selects (Fr
 - **Route:** shortest path over the road net, drawn as an ink casing (7.5) under a motorway red line (4.6) with a yellow dashed centre line (1.1, 6/7 dash). Ferry and tunnel legs are dashed red; on the base net they are dashed water blue, ordinary roads are white.
 - **Junctions:** named route junctions get a 7px white square with an ink stroke and a small label. They yield: a junction whose square touches a destination or a shield is removed entirely; one whose label touches is kept without its label.
 - **Shields:** E-road green road signs (76 by 34) with white border print the sun hours at start and destination, placed to the left of the point.
-- **Road classes as kit tiers:** Binnendoor (back road, double thin rule), Hoofdweg (yellow main road in an ink frame, the recommended kit), Snelweg (red motorway with yellow dashes).
+- **Road classes as kit tiers:** Binnendoor (back road, double thin rule), Hoofdweg (yellow main road in an ink frame), Snelweg (red motorway with yellow dashes). On the homepage the three tiers stand as equals, because the owner's advice depends on the trip. Inside a tool, the ink-filled recommended card follows the visitor's own budget choice.
 - **Stages:** a continuous red motorway strip with numbered exit squares above five columns.
 - **Arrow:** a single SVG symbol (`#pijl`) in currentColor for every forward affordance; no text arrows.
 
