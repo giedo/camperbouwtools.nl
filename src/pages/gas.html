@@ -1,0 +1,66 @@
+<!--meta
+{
+ "id": "gas",
+ "type": "tool",
+ "nl": {
+  "path": "/gas/",
+  "h1": "Gasflessenplanner",
+  "title": "Gasfles camper: hoe lang doe je met 5 of 11 kg propaan? | Camperbouwtools",
+  "description": "Reken uit hoeveel gram gas je per dag verbruikt, hoe lang een fles van 5 of 11 kg meegaat en of ruilflessen of een bijvulbare tankfles bij je reis passen."
+ },
+ "en": {
+  "path": "/en/gas/",
+  "h1": "Gas bottle planner",
+  "title": "Campervan gas bottle: how long does 5 or 11 kg of propane last? | Camperbouwtools",
+  "description": "Work out how many grams of gas you use per day, how long a 5 or 11 kg bottle lasts and whether exchange bottles or a refillable bottle suit your trip."
+ },
+ "scripts": [
+  "/js/keuzehulp.js",
+  "/js/gas.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Gasflessen&shy;planner||Gas bottle planner}}</h1>
+          <p class="tool-lead">{{Koken, kachel en koelkast op gas tel ik op tot grammen per dag. Daaruit volgt hoe lang een fles meegaat, en welk flessysteem past bij waar je heen gaat.||I add cooking, heating and fridge on gas up to grams per day. That tells you how long a bottle lasts, and which bottle system suits where you're going.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Gas per dag||Gas per day}}</span><span class="waarde">g</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Dagen per fles||Days per bottle}}</span><span class="waarde">d</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Welk flessysteem past||Which bottle system fits}}</span><span class="waarde">✓</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw situatie||Your situation}}</h2>
+        <p class="wizard-stap-uitleg">{{Beantwoord de vragen; de opties hieronder schuiven direct mee. Wat al in je bouwplan staat, heb ik vast ingevuld.||Answer the questions; the options below update straight away. What's already in your build plan is filled in for you.}}</p>
+        <div id="kh-vragen"><noscript><p>{{Deze keuzehulp werkt met JavaScript.||This choice guide needs JavaScript.}}</p></noscript></div>
+        <div id="kh-uitkomst" aria-live="polite"></div>
+        <section class="advies-sectie">
+          <h3>{{Je opties naast elkaar||Your options side by side}}</h3>
+          <div class="optie-grid" id="kh-opties"></div>
+          <p class="prijs-disclaimer">{{Prijzen en gewichten zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices and weights are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Verbruik||Consumption}}</h3>
+          <p class="formule">{{gram per dag = koken + koelkast + kachel||grams per day = cooking + fridge + heating}}</p><p>{{Koken neem ik uit de kook-keuzehulp, de gaskachel uit de standkachel-tool. Een fles van 11 kilo met ± 125 gram per dag gaat dus ruim twee maanden mee; zet je er een gaskachel bij, dan is dat in de winter een week of twee.||I take cooking from the cooking guide and the gas heater from the heater tool. An 11 kg bottle at about 125 grams a day lasts more than two months; add a gas heater and in winter that becomes a week or two.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Stookwaarde propaan ± 12,8 kWh/kg.||Calorific value of propane ± 12.8 kWh/kg.}}</li>
+            <li>{{30 mbar: Europese standaarddruk voor gastoestellen in campers en caravans.||30 mbar: the European standard pressure for gas appliances in motorhomes and caravans.}}</li>
+            <li>{{Bijvulbare gasflessen hebben een 80%-vulstop; vuladapters verschillen per land.||Refillable gas bottles have an 80% fill stop; filling adapters differ per country.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

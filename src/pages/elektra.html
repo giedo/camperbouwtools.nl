@@ -4,7 +4,7 @@
   "type": "tool",
   "nl": { "path": "/elektra/", "h1": "Elektra- en accu-adviseur", "title": "Camper accu & zonnepanelen berekenen — Elektra-adviseur | Camperbouwtools", "description": "Bereken in 4 stappen welke accu (Ah), hoeveel zonnepanelen (Wp) en welke omvormer je camper nodig heeft. Met zonuren per regio en drie complete pakketten." },
   "en": { "path": "/en/electrics/", "h1": "Electrics and battery advisor", "title": "Campervan battery & solar calculator — Electrics advisor | Camperbouwtools", "description": "Work out in 4 steps which battery (Ah), how much solar (Wp) and which inverter your campervan needs. With sun hours per region and three complete kits." },
-  "scripts": ["/js/zonuren-data.js", "/js/elektra-advies.js", "/js/elektra.js"],
+  "scripts": ["/js/zonuren-data.js", "/js/kabels.js", "/js/elektra-schema.js", "/js/elektra-advies.js", "/js/elektra.js"],
   "faq": [
     { "q": { "nl": "Hoeveel zonnepanelen heb ik nodig op mijn camper?", "en": "How much solar do I need on my campervan?" },
       "a": { "nl": "Deel je dagverbruik in wattuur door de piekzonuren maal 0,7 (verliezen door vuil, warmte, regelaar en kabels). In Nederland is dat tussen april en september gemiddeld 4,2 zonuur: bij 600 Wh per dag kom je op ± 200 Wp. In de winter levert hetzelfde paneel maar een kwart daarvan.", "en": "Divide your daily use in watt-hours by peak sun hours times 0.7 (losses from dirt, heat, controller and cables). In the Netherlands that averages 4.2 sun hours from April to September: at 600 Wh a day you need about 200 Wp. In winter the same panel delivers about a quarter of that." } },
@@ -18,7 +18,7 @@
     <header class="tool-kop">
       <div class="wrap">
         <div class="tool-kartouche kader">
-          <h1>{{Elektra- en accu-adviseur||Electrics and battery advisor}}</h1>
+          <h1>{{Elektra- en accu&shy;adviseur||Electrics and battery advisor}}</h1>
           <p class="tool-lead">{{Vier korte vragen over hoe je reist. Ik reken uit welke accu, hoeveel zonnepanelen en welke omvormer je nodig hebt, en welke producten daarbij passen.||Four short questions about how you travel. I work out which battery, how much solar and which inverter you need, and which products fit.}}</p>
         </div>
         <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
@@ -150,6 +150,11 @@
             <h3>{{Drie complete systemen||Three complete systems}}</h3>
             <div class="tier-grid" id="tier-grid"></div>
             <p class="prijs-disclaimer">{{Prijzen zijn indicatief (prijspeil 2026) en kunnen afwijken van de actuele winkelprijs. Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices are indicative (2026 level) and may differ from current shop prices. Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+          </section>
+          <section class="advies-sectie">
+            <h3>{{Zo hangt het aan elkaar||How it all connects}}</h3>
+            <p class="wizard-stap-uitleg">{{Het schema van jouw systeem: van zon en dynamo naar de accu, en van de accu naar je 12V- en 230V-verbruikers. Bij elke verbinding staat de kabeldikte en zekering, uitgerekend met dezelfde regels als de kabeltool (kabellengtes zijn aannames; reken je eigen lengtes na).||The diagram of your system: from sun and alternator into the battery, and from the battery to your 12 V and 230 V loads. Each connection shows the wire size and fuse, worked out with the same rules as the cable calculator (cable lengths are assumptions; check your own lengths).}}</p>
+            <div id="schema"></div>
           </section>
           <section class="advies-sectie">
             <h3>{{Waarom deze onderdelen?||Why these parts?}}</h3>

@@ -1,0 +1,59 @@
+<!--meta
+{
+ "id": "dakindeling",
+ "type": "tool",
+ "nl": {
+  "path": "/dakindeling/",
+  "h1": "Dakindelingplanner",
+  "title": "Dakindeling camper: passen zonnepanelen, dakluik en airco? | Camperbouwtools",
+  "description": "Zie op een bovenaanzicht of je zonnepanelen, dakluik, dakraam en airco op je dak passen, met de vrije ruimte en het gewicht op het dak."
+ },
+ "en": {
+  "path": "/en/roof-layout/",
+  "h1": "Roof layout planner",
+  "title": "Campervan roof layout: do solar, vent and air con fit? | Camperbouwtools",
+  "description": "See on a top view whether your solar panels, roof vent, roof window and air con fit on your roof, with the space left and the weight on the roof."
+ },
+ "scripts": [
+  "/js/dakindeling.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Dakindeling&shy;planner||Roof layout planner}}</h1>
+          <p class="tool-lead">{{Je zonnepanelen uit het elektra-advies, plus dakluik, dakraam en airco. Ik leg ze van voor naar achter op je dak en laat zien wat past.||Your solar panels from the electrics plan, plus roof vent, roof window and air con. I lay them out front to back on your roof and show what fits.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Bovenaanzicht van je dak||Top view of your roof}}</span><span class="waarde">▭</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Vrije daklengte||Free roof length}}</span><span class="waarde">cm</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Gewicht op het dak||Weight on the roof}}</span><span class="waarde">kg</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw dak||Your roof}}</h2>
+        <div id="dak-tool"><noscript><p>{{Deze planner werkt met JavaScript.||This planner needs JavaScript.}}</p></noscript></div>
+        <p class="prijs-disclaimer">{{Prijzen, maten en gewichten zijn indicatief. Productlinks zijn affiliate-links.||Prices, sizes and weights are indicative. Product links are affiliate links.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Zo leg ik het dak in||How I lay out the roof}}</h3>
+          <p>{{Ik vul het dak in rijen, van voor naar achter, en draai elk onderdeel zo dat het de minste lengte kost. Tussen de onderdelen en langs de rand houd ik 5 cm vrij, voor montage en afstroming van water. Het is een eerste check: leg het daarna met karton of tape echt uit op je dak.||I fill the roof in rows, front to back, and turn each part so it takes the least length. I keep 5 cm free between parts and along the edge, for mounting and water run-off. It's a first check: afterwards, lay it out for real on your roof with cardboard or tape.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{MaxxFan Deluxe: 585 × 417 mm, 6 kg, uitsparing 400 × 400 mm (bol.com-pagina, november 2026).||MaxxFan Deluxe: 585 × 417 mm, 6 kg, 400 × 400 mm cut-out (bol.com page, November 2026).}}</li>
+            <li>{{Victron BlueSolar mono: 115 Wp 1015 × 668 mm; 175 Wp 1485 × 668 mm (bol.com-pagina's).||Victron BlueSolar mono: 115 Wp 1015 × 668 mm; 175 Wp 1485 × 668 mm (bol.com pages).}}</li>
+            <li>{{Aannames: Midi Heki-maat op het dak 90 × 70 cm, airco 100 × 70 cm, imperiaal 35 kg, dakmaten per busgrootte.||Assumptions: Midi Heki footprint 90 × 70 cm, air con 100 × 70 cm, roof rack 35 kg, roof sizes per van size.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

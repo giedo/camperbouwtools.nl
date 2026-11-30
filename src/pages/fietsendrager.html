@@ -1,0 +1,66 @@
+<!--meta
+{
+ "id": "fietsendrager",
+ "type": "tool",
+ "nl": {
+  "path": "/fietsendrager/",
+  "h1": "Fietsendragerkeuzehulp",
+  "title": "Fietsendrager voor je camperbus kiezen: deur, trekhaak of binnen | Camperbouwtools",
+  "description": "Achterdeurdrager, trekhaakdrager, garage of dak: de voor- en nadelen voor gewone fietsen en e-bikes, met het gewicht voor je aslast."
+ },
+ "en": {
+  "path": "/en/bike-rack/",
+  "h1": "Bike rack choice guide",
+  "title": "Choosing a bike rack for your campervan: door, tow bar or inside | Camperbouwtools",
+  "description": "Rear-door rack, tow-bar rack, garage or roof: pros and cons for regular bikes and e-bikes, with the weight for your axle load."
+ },
+ "scripts": [
+  "/js/keuzehulp.js",
+  "/js/fietsendrager.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Fietsendrager&shy;keuzehulp||Bike rack choice guide}}</h1>
+          <p class="tool-lead">{{Op de deur, op de trekhaak of binnen? Fietsen hangen meestal achter de achteras, en daar tellen kilo's dubbel. Deze keuze gaat mee naar je gewicht en aslast.||On the door, on the tow bar or inside? Bikes usually hang behind the rear axle, where kilos count double. This choice goes into your weight and axle load.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Welke drager bij je past||Which rack suits you}}</span><span class="waarde">✓</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Gewicht fietsen en drager||Weight of bikes and rack}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Plek voor de aslast||Position for the axle load}}</span><span class="waarde">↔</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw situatie||Your situation}}</h2>
+        <p class="wizard-stap-uitleg">{{Beantwoord de vragen; de opties hieronder schuiven direct mee. Wat al in je bouwplan staat, heb ik vast ingevuld.||Answer the questions; the options below update straight away. What's already in your build plan is filled in for you.}}</p>
+        <div id="kh-vragen"><noscript><p>{{Deze keuzehulp werkt met JavaScript.||This choice guide needs JavaScript.}}</p></noscript></div>
+        <div id="kh-uitkomst" aria-live="polite"></div>
+        <section class="advies-sectie">
+          <h3>{{Je opties naast elkaar||Your options side by side}}</h3>
+          <div class="optie-grid" id="kh-opties"></div>
+          <p class="prijs-disclaimer">{{Prijzen en gewichten zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices and weights are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Waarom de plek ertoe doet||Why the position matters}}</h3>
+          <p>{{Gewicht achter de achteras werkt als een wip: de achteras krijgt er meer dan het gewicht zelf bij en de vooras wordt lichter. Bij voorwielaandrijving merk je dat aan grip en sturen. Daarom rekent de aslast-tool met de plek van je drager.||Weight behind the rear axle works like a seesaw: the rear axle gets more than the weight itself and the front axle gets lighter. With front-wheel drive you feel that in grip and steering. That's why the axle-load tool uses your rack's position.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Thule EasyFold XT 2: max. 60 kg, 30 kg per fiets (bol.com-pagina, november 2026).||Thule EasyFold XT 2: max 60 kg, 30 kg per bike (bol.com page, November 2026).}}</li>
+            <li>{{Fiamma Carry-Bike 200 DJ voor de Ducato vóór 2006: 9 kg, max. 35 kg (bol.com-pagina); check de belasting van de versie die je koopt.||Fiamma Carry-Bike 200 DJ for the pre-2006 Ducato: 9 kg, max 35 kg (bol.com page); check the load rating of the version you buy.}}</li>
+            <li>{{Fietsgewicht: aanname ± 14 kg gewoon, ± 25 kg e-bike.||Bike weight: assumption ± 14 kg regular, ± 25 kg e-bike.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

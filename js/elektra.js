@@ -203,6 +203,24 @@ function toonAdvies() {
   document.getElementById("tier-grid").innerHTML = rendeerPakketten(advies);
   vulWaaromLijst(document.getElementById("waarom-lijst"), advies.componenten);
 
+  /* Bouwplan: uitkomst en gekozen pakket bewaren; schema tekenen. */
+  var dcA = opladen ? kiesDcdc(advies.pakketAh).A : null;
+  var mpptKeuze = kiesMppt(zonZomer.aanbevolen);
+  var schemaData = { accuAh: advies.pakketAh, zonWp: advies.panelen.totaalWp, panelen: advies.panelen, mppt: mpptKeuze,
+    omvormerVa: omvormer ? kiesOmvormer(omvormer.piekvermogen).va : null, dcdcA: dcA };
+  if (typeof tekenElektraSchema === "function") tekenElektraSchema(document.getElementById("schema"), schemaData);
+  if (typeof bpKoppelPakketten === "function") {
+    bpKoppelPakketten("elektra", advies, {
+      kern: [{ label: t("Dagverbruik", "Daily use"), waarde: formatGetal(dag) + " Wh" }, { label: t("Accu", "Battery"), waarde: advies.pakketAh + " Ah" },
+             { label: t("Zon", "Solar"), waarde: advies.panelen.totaalWp + " Wp" }].concat(omvormer ? [{ label: t("Omvormer", "Inverter"), waarde: schemaData.omvormerVa + " VA" }] : []),
+      data: Object.assign({ dagWh: dag, regio: regio.naam }, schemaData),
+      kgVan: function (c) {
+        return { accu: Math.round(2 + advies.pakketAh * 0.1), panelen: Math.round(advies.panelen.totaalWp * 0.055), mppt: 1.3,
+                 omvormer: schemaData.omvormerVa ? Math.max(2, Math.round(schemaData.omvormerVa / 250)) : 0, dcdc: 1.4, monitor: 0.3 }[c.sleutel] || 0;
+      },
+    });
+  }
+
   var r = [t("CAMPER-ELEKTRA-ADVIES — camperbouwtools.nl", "CAMPER ELECTRICS PLAN — camperbouwtools.nl"), "", t("Apparaten:", "Appliances:")];
   apparaten.forEach(function (a) { r.push("  - " + a.naam + ": " + a.watt + " W × " + a.uren + t(" u (", " h (") + a.voltage + " V)"); });
   r.push("", t("Dagverbruik:   ", "Daily use:     ") + formatGetal(dag) + " Wh");
@@ -263,6 +281,14 @@ document.addEventListener("DOMContentLoaded", function () {
     lijst.appendChild(rij);
     rij.querySelector(".rij-naam").focus();
   });
+  /* Apparaten uit eerdere keuzes (koelkast, koken) aanbieden. */
+  var uitPlan = typeof bpData === "function" ? ["koelkast", "koken"].map(bpData).filter(function (d) { return d && d.apparaten && d.apparaten.length; }) : [];
+  if (uitPlan.length) {
+    var namen = uitPlan.reduce(function (a, d) { return a.concat(d.apparaten.map(function (x) { return x.naam; })); }, []);
+    bpOverneemKnop(document.getElementById("btn-eigen-apparaat").parentNode, t("Voeg toe uit mijn keuzes: ", "Add from my choices: ") + namen.join(", "), function () {
+      uitPlan.forEach(function (d) { d.apparaten.forEach(function (a) { lijst.appendChild(maakApparaatRij(a)); }); });
+    });
+  }
   document.querySelectorAll("[data-profiel-meta]").forEach(function (el) {
     el.textContent = "± " + formatGetal(profielKwh(el.getAttribute("data-profiel-meta")), 1) + t(" kWh per dag", " kWh per day");
   });

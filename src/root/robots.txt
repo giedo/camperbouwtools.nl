@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /beheer/
+Disallow: /en/admin/
+Disallow: /api/
 
 # AI-zoekmachines en assistenten zijn welkom: de inhoud is vrij te citeren met bronvermelding.
 User-agent: GPTBot

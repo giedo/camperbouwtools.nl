@@ -1,0 +1,69 @@
+<!--meta
+{
+ "id": "standkachel",
+ "type": "tool",
+ "nl": {
+  "path": "/standkachel/",
+  "h1": "Standkachelcalculator",
+  "title": "Standkachel camper berekenen: 2 of 4 kW en diesel per nacht | Camperbouwtools",
+  "description": "Bereken uit je isolatie hoeveel warmte je bus verliest, of een kachel van 2 kW genoeg is en hoeveel diesel of gas je per nacht verstookt."
+ },
+ "en": {
+  "path": "/en/heater/",
+  "h1": "Heater calculator",
+  "title": "Campervan heater calculator: 2 or 4 kW and diesel per night | Camperbouwtools",
+  "description": "Work out from your insulation how much heat your van loses, whether a 2 kW heater is enough and how much diesel or gas you burn per night."
+ },
+ "scripts": [
+  "/js/keuzehulp.js",
+  "/js/standkachel.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Standkachel&shy;calculator||Heater calculator}}</h1>
+          <p class="tool-lead">{{Je isolatie bepaalt hoeveel warmte er weglekt. Daaruit volgt het vermogen dat je nodig hebt, en wat je per nacht aan diesel of gas verstookt.||Your insulation decides how much heat leaks out. That gives the power you need, and how much diesel or gas you burn per night.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Warmteverlies van je bus||Heat loss of your van}}</span><span class="waarde">W/K</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Vermogen dat je nodig hebt||Power you need}}</span><span class="waarde">kW</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Diesel per nacht||Diesel per night}}</span><span class="waarde">L</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Welke kachel bij je past||Which heater suits you}}</span><span class="waarde">✓</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw situatie||Your situation}}</h2>
+        <p class="wizard-stap-uitleg">{{Beantwoord de vragen; de opties hieronder schuiven direct mee. Wat al in je bouwplan staat, heb ik vast ingevuld.||Answer the questions; the options below update straight away. What's already in your build plan is filled in for you.}}</p>
+        <div id="kh-vragen"><noscript><p>{{Deze keuzehulp werkt met JavaScript.||This choice guide needs JavaScript.}}</p></noscript></div>
+        <div id="kh-uitkomst" aria-live="polite"></div>
+        <section class="advies-sectie">
+          <h3>{{Je opties naast elkaar||Your options side by side}}</h3>
+          <div class="optie-grid" id="kh-opties"></div>
+          <p class="prijs-disclaimer">{{Prijzen en gewichten zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices and weights are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Warmteverlies||Heat loss}}</h3>
+          <p class="formule">{{W = (Σ U × A + U_glas × A_glas + 0,34 × n × V) × ΔT||W = (Σ U × A + U_glass × A_glass + 0.34 × n × V) × ΔT}}</p><p>{{Per deel (wand, dak, vloer) neem ik de U-waarde uit de isolatie-tool en het oppervlak van je busgrootte. Daarbij komt het glas van de cabine en de ventilatie: met een dakluik op een kier ververs je de lucht ongeveer één keer per uur.||For each part (wall, roof, floor) I take the U-value from the insulation tool and the area for your van size. Then I add the cab glass and ventilation: with a roof vent slightly open you replace the air about once an hour.}}</p>
+          <h3>{{Diesel en gas||Diesel and gas}}</h3>
+          <p class="formule">{{liter diesel = kWh ÷ 8      kilo propaan = kWh ÷ 12,8 ÷ 0,9||litres of diesel = kWh ÷ 8      kilos of propane = kWh ÷ 12.8 ÷ 0.9}}</p><p>{{De 8 kWh per liter volgt uit de datasheet van de Webasto Air Top 2000 STC: 2,0 kW warmte bij 0,24 liter per uur. 's Nachts reken ik met 17 °C binnen.||The 8 kWh per litre follows from the Webasto Air Top 2000 STC datasheet: 2.0 kW of heat at 0.24 litres per hour. At night I assume 17 °C inside.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{EN ISO 6946: overgangsweerstanden (zie de isolatie-tool).||EN ISO 6946: surface resistances (see the insulation tool).}}</li>
+            <li>{{Webasto Air Top 2000 STC, datasheet: 0,9–2,0 kW bij 0,12–0,24 l/u diesel.||Webasto Air Top 2000 STC, datasheet: 0.9–2.0 kW at 0.12–0.24 l/h diesel.}}</li>
+            <li>{{Aannames: ventilatie 1,0 wisseling per uur; binnenvolume 6/10/13 m³; cabineglas 2,0–2,4 m² met U 5,8 (met thermomatten 2,5).||Assumptions: ventilation 1.0 air change per hour; interior volume 6/10/13 m³; cab glass 2.0–2.4 m² at U 5.8 (with thermal screens 2.5).}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

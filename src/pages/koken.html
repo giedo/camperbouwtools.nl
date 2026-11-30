@@ -1,0 +1,69 @@
+<!--meta
+{
+ "id": "koken",
+ "type": "tool",
+ "nl": {
+  "path": "/koken/",
+  "h1": "Kookkeuzehulp",
+  "title": "Koken in je camper: gas, inductie of diesel? | Camperbouwtools",
+  "description": "Vaste gaskookplaat, gascassette, inductie op de accu of diesel: de voor- en nadelen naast elkaar, met gram gas en Wh per dag."
+ },
+ "en": {
+  "path": "/en/cooking/",
+  "h1": "Cooking choice guide",
+  "title": "Cooking in your campervan: gas, induction or diesel? | Camperbouwtools",
+  "description": "Fixed gas hob, cartridge stove, induction on the battery or diesel: the pros and cons side by side, with grams of gas and Wh per day."
+ },
+ "scripts": [
+  "/js/keuzehulp.js",
+  "/js/koken.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Kook&shy;keuzehulp||Cooking choice guide}}</h1>
+          <p class="tool-lead">{{Op gas, op je accu of op diesel? Je keuze bepaalt of je een gasbak nodig hebt, en hoe groot je accu en omvormer worden.||On gas, on your battery or on diesel? Your choice decides whether you need a gas locker, and how big your battery and inverter get.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Welk kooksysteem bij je past||Which cooking system suits you}}</span><span class="waarde">✓</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Gas per dag||Gas per day}}</span><span class="waarde">g</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Stroom per dag (inductie)||Power per day (induction)}}</span><span class="waarde">Wh</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Kooktijd||Cooking time}}</span><span class="waarde">min</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw situatie||Your situation}}</h2>
+        <p class="wizard-stap-uitleg">{{Beantwoord de vragen; de opties hieronder schuiven direct mee. Wat al in je bouwplan staat, heb ik vast ingevuld.||Answer the questions; the options below update straight away. What's already in your build plan is filled in for you.}}</p>
+        <div id="kh-vragen"><noscript><p>{{Deze keuzehulp werkt met JavaScript.||This choice guide needs JavaScript.}}</p></noscript></div>
+        <div id="kh-uitkomst" aria-live="polite"></div>
+        <section class="advies-sectie">
+          <h3>{{Je opties naast elkaar||Your options side by side}}</h3>
+          <div class="optie-grid" id="kh-opties"></div>
+          <p class="prijs-disclaimer">{{Prijzen en gewichten zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices and weights are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Gas||Gas}}</h3>
+          <p class="formule">{{gram per uur = kW × 1000 ÷ 12,8 kWh/kg||grams per hour = kW × 1000 ÷ 12.8 kWh/kg}}</p><p>{{Propaan levert ongeveer 12,8 kilowattuur per kilo. Een pit van 1,6 kW verbruikt dus ± 125 gram per uur.||Propane delivers about 12.8 kilowatt-hours per kilo. A 1.6 kW burner therefore uses about 125 grams per hour.}}</p>
+          <h3>{{Inductie||Induction}}</h3>
+          <p class="formule">{{Wh per dag = 1500 W × kooktijd ÷ 0,9||Wh per day = 1500 W × cooking time ÷ 0.9}}</p><p>{{Inductie loopt via de omvormer, die ongeveer tien procent verliest. Een half uur koken kost zo ± 830 Wh: meer dan een compressorkoelkast op een hele dag.||Induction runs through the inverter, which loses about ten percent. Half an hour of cooking costs about 830 Wh: more than a compressor fridge uses all day.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Stookwaarde propaan (onderwaarde ± 46 MJ/kg ≈ 12,8 kWh/kg).||Calorific value of propane (lower heating value ± 46 MJ/kg ≈ 12.8 kWh/kg).}}</li>
+            <li>{{Dometic CE00: 1,6 + 1,0 kW bij 30 mbar (bol.com-pagina, november 2026).||Dometic CE00: 1.6 + 1.0 kW at 30 mbar (bol.com page, November 2026).}}</li>
+            <li>{{Butaan kookt bij ± −0,5 °C: daaronder verdampt het nauwelijks.||Butane boils at about −0.5 °C: below that it barely vaporises.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

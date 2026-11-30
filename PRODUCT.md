@@ -18,14 +18,15 @@ Free, account-free calculators that turn a builder's own situation (appliances, 
 
 ## Positioning
 
-Built by a vanlifer, for European builds: metric units, 230 V/12 V, European sun hours (KNMI, PVGIS), EU weight and licence rules (3,500 kg category B, "Masse in fahrbereitem Zustand"/massa rijklaar), European van models. The main competitors (Far Out Ride, VanPowerCalc, Mowgli Adventures) are American: imperial/AWG, 120 V, US rules. The tools are meant to connect to each other (water litres and battery kilos into the payload calculation), which a single-purpose calculator cannot copy. Today only part of that exists: the water tool converts litres to kilos and links to the weight tool, but no values are handed over automatically yet.
+Built by a vanlifer, for European builds: metric units, 230 V/12 V, European sun hours (KNMI, PVGIS), EU weight and licence rules (3,500 kg category B, "Masse in fahrbereitem Zustand"/massa rijklaar), European van models. The main competitors (Far Out Ride, VanPowerCalc, Mowgli Adventures) are American: imperial/AWG, 120 V, US rules. The tools are meant to connect to each other (water litres and battery kilos into the payload calculation), which a single-purpose calculator cannot copy. Since 30 Nov 2026 the tools hand values to each other through a build plan stored in the browser (js/bouwplan.js), and "Mijn bouw" collects one shopping list.
 
 ## Operating Context
 
 - Five calculators: electrics & battery (5-step wizard), wire size & fuse (live calculator), water & tanks (wizard), weight & payload (wizard), insulation & R-value (wizard). Electrics, water and insulation end in Good/Better/Best product kits; the cable tool ends in a product list and the weight tool in kilos of margin.
 - The homepage map legend is a quick check (from, to, season, people, days → sun hours, Wp, Ah, water, R-value) that hands off to the electrics tool.
 - Product links go to Bol.com (NL/BE) or Amazon marketplaces per visitor; affiliate IDs not active yet.
-- Visitors can say whether a tool was useful (Netlify Forms).
+- Visitors can say whether a tool was useful and write a review (Netlify Function + Netlify Blobs). Reviews only appear after the owner approves them on /beheer/ (password in env var BEHEER_WACHTWOORD) and only if the writer gave permission.
+- A five-stage build route (src/route.json) runs through twelve tools; new since 30 Nov 2026: bike rack, heater, fridge, cooking, gas, roof layout, axle load.
 
 ## Capabilities and Constraints
 
@@ -56,7 +57,7 @@ Built by a vanlifer, for European builds: metric units, 230 V/12 V, European sun
 1. Sizes you can order, not vague advice: every answer ends in a unit.
 2. Show the working: formula and source next to every result.
 3. Europe first: metric, 230 V, EU rules, European weather and vans.
-4. One build, many systems: the tools should feed each other (the automatic handoff into the weight tool is not built yet).
+4. One build, many systems: the tools feed each other through the build plan.
 5. A vanlifer talking to builders: honest, practical, first person.
 
 ## Accessibility & Inclusion

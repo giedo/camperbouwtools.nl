@@ -43,8 +43,8 @@ function bouwWaterAdvies(b) {
     sleutel: "grijswater", label: t("Grijswatertank", "Grey water tank"),
     waarom: t("± 80% van je drinkwater (", "About 80% of your fresh water (") + b.afvoerL + t(" L). Wat je drinkt komt er niet in, maar een te kleine afvoertank loopt vol vóór je drinkwater op is.", " L). What you drink doesn't end up there, but a grey tank that is too small fills up before your fresh water runs out."),
     tiers: {
-      goed: { naam: gjc + t("× opvouwbare afvalwatertank 20 L", "× collapsible 20 L waste tank"), spec: (gjc * 20) + t(" L totaal · opvouwbaar", " L total · collapsible"),
-              prijs: afrondPrijsW(gjc * 15), zoek: t("afvalwatertank opvouwbaar 20 liter", "collapsible waste water tank 20 litre") },
+      goed: { naam: gjc + t("× Fiamma Roll Tank 23 W (afvalwater)", "× Fiamma Roll Tank 23 W (waste water)"), spec: formatGetal(gjc * 22.5, 1) + t(" L totaal · verrijdbaar", " L total · on wheels"),
+              prijs: afrondPrijsW(gjc * 70), zoek: "Fiamma Roll Tank 23 W", sleutel: "fiamma-rolltank-23" },
       beter: { naam: t("Vaste grijswatertank ", "Fixed grey water tank ") + grijs + " L", spec: grijs + t(" L · met aftapkraan", " L · with drain valve"),
               prijs: afrondPrijsW(grijs * 1.4), zoek: t("grijswatertank camper ", "grey water tank campervan ") + grijs + "L" },
       best: { naam: t("Onderbouw-grijswatertank ", "Underslung grey tank ") + grijs + t(" L + niveaumeter", " L + level gauge"), spec: grijs + t(" L · onder de vloer · met sensor", " L · under the floor · with sensor"),
@@ -55,11 +55,11 @@ function bouwWaterAdvies(b) {
     sleutel: "pomp", label: t("Waterpomp", "Water pump"),
     waarom: t("Van een voetpomp zonder stroom tot een drukpomp die aanslaat zodra je de kraan opendraait.", "From a foot pump that needs no power to a pressure pump that starts as soon as you open the tap."),
     tiers: {
-      goed: { naam: t("Voetpomp of handpomp", "Foot or hand pump"), spec: t("mechanisch · geen stroom nodig", "mechanical · no power needed"), prijs: 30, zoek: t("voetpomp water camper", "foot pump water campervan") },
+      goed: { naam: "Whale Babyfoot GP4618", spec: t("voetpomp · mechanisch · geen stroom nodig", "foot pump · mechanical · no power needed"), prijs: 45, zoek: "Whale Babyfoot GP4618 voetpomp", sleutel: "whale-babyfoot" },
       beter: { naam: t("Shurflo-drukpomp 12 V", "Shurflo pressure pump 12 V"), spec: t("± 7 L/min · zelfaanzuigend · drukschakelaar", "± 7 L/min · self-priming · pressure switch"),
                prijs: prijsW("shurflo-12v", 95), zoek: "Shurflo 12V", sleutel: "shurflo-12v" },
-      best: { naam: t("Drukpomp 12 V + expansievat", "Pressure pump 12 V + accumulator"), spec: t("± 10 L/min · stiller · pomp slaat minder vaak aan", "± 10 L/min · quieter · cycles less"),
-              prijs: 150, zoek: t("drukpomp expansievat 12V camper", "pressure pump accumulator tank 12V") },
+      best: { naam: t("Shurflo-drukpomp + SeaFlo-druktank 0,75 L", "Shurflo pressure pump + SeaFlo 0.75 L accumulator"), spec: t("stiller · pomp slaat minder vaak aan (link: de druktank; de pomp staat bij Beter)", "quieter · pump cycles less (link: the accumulator; the pump is under Better)"),
+              prijs: prijsW("shurflo-12v", 95) + 45, zoek: "SeaFlo druktank 0,75 liter", sleutel: "seaflo-druktank" },
     },
   });
   if (b.douche) {
@@ -67,7 +67,7 @@ function bouwWaterAdvies(b) {
       sleutel: "warmwater", label: t("Warm water (douche)", "Hot water (shower)"),
       waarom: t("Je wilt aan boord douchen, dus ook warm water kunnen maken.", "You want to shower on board, so you also need to heat water."),
       tiers: {
-        goed: { naam: t("Zonnedouche 20 L", "Solar shower 20 L"), spec: t("opwarmen in de zon · ophangen", "heats in the sun · hang it up"), prijs: 25, zoek: t("zonnedouche 20 liter", "solar shower 20 litre") },
+        goed: { naam: "Easy Camp Solar Shower 20 L", spec: t("opwarmen in de zon · ophangen", "heats in the sun · hang it up"), prijs: 20, zoek: "Easy Camp Solar Shower 20L", sleutel: "easycamp-douche-20" },
         beter: { naam: t("Boiler 6 L (12 V/230 V)", "6 L water heater (12 V/230 V)"), spec: t("6 L · vast gemonteerd", "6 L · fixed install"), prijs: 230, zoek: t("boiler camper 12V 6 liter", "campervan water heater 6 litre") },
         best: { naam: "Truma Therme 2 (5 L)", spec: t("5 L · 230 V · geïntegreerd", "5 L · 230 V · integrated"), prijs: prijsW("truma-therme", 375), zoek: "Truma Therme", sleutel: "truma-therme" },
       },
@@ -130,6 +130,11 @@ function toonAdvies() {
   document.getElementById("advies-meldingen").innerHTML = m;
   document.getElementById("tier-grid").innerHTML = rendeerPakketten(advies);
   vulWaaromLijst(document.getElementById("waarom-lijst"), advies.componenten);
+  if (typeof bpKoppelPakketten === "function") bpKoppelPakketten("water", advies, {
+    kern: [{ label: t("Drinkwater", "Fresh water"), waarde: tank + " L" }, { label: t("Grijswater", "Grey water"), waarde: afvoer + " L" }, { label: t("Verbruik", "Use"), waarde: formatGetal(lpd, 1) + t(" L/dag", " L/day") }],
+    data: { versL: tank, grijsL: afvoer, personen: personen, douche: douche },
+    kgVan: function (c, it) { return { drinkwater: Math.round(tank * 0.06 + 2), grijswater: Math.round(afvoer * 0.06 + 2), pomp: 1.5, warmwater: it.prijs > 100 ? 8 : 0.5, filter: 1 }[c.sleutel] || 0; },
+  });
 
   laatsteSamenvatting = [t("CAMPER-WATERADVIES — camperbouwtools.nl", "CAMPER WATER PLAN — camperbouwtools.nl"), "",
     t("Personen:    ", "People:      ") + personen + (personen === 3 ? "+" : ""),

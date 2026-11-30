@@ -120,6 +120,12 @@ function toonUitslag() {
     '<div class="balk-wrap"><div class="balk" role="img" aria-label="' + formatGetal(pct) + t("% van het laadvermogen gebruikt", "% of payload used") + '"><div class="balk-vol ' + (status === "is-success" ? "" : status) + '" style="width:' + pct.toFixed(0) + '%"></div></div>' +
     '<div class="balk-labels"><span>' + formatGetal(b.gebruikt) + t(" kg gebruikt", " kg used") + "</span><span>" + formatGetal(b.beschikbaar) + t(" kg beschikbaar", " kg available") + "</span></div></div></div>";
 
+  if (typeof bpZetTool === "function") bpZetTool("gewicht", {
+    kern: [{ label: t("Speling", "Margin"), waarde: formatGetal(b.rest) + " kg" }, { label: t("Bouwgewicht", "Build weight"), waarde: formatGetal(b.bouw) + " kg" }, { label: "MTM", waarde: formatGetal(mtm) + " kg" }],
+    data: { voertuig: laatstToegepastVoertuig, mtm: mtm, rijklaar: rijklaar, bouwKg: b.bouw, personenKg: personen, rest: b.rest,
+            posten: posten.map(function (p) { return { naam: p.naam, kg: p.kg }; }) },
+  });
+
   var m = b.rest < 0
     ? melding("is-danger", "<strong>" + t("Te zwaar.", "Too heavy.") + "</strong> " + t("Je zit ", "You are ") + formatGetal(Math.abs(b.rest)) + t(" kg boven je laadvermogen. Kies lichtere materialen, schrap onderdelen of kijk naar een bus met een hogere MTM.", " kg over your payload. Choose lighter materials, drop items or look at a van with a higher maximum mass."))
     : b.rest < 75
@@ -159,6 +165,17 @@ function beginOpnieuw() {
   document.getElementById("materiaal-lijst").innerHTML = "";
   document.getElementById("pers-2").checked = true;
   document.getElementById("personen-payload").value = personenReservering(2);
+
+  /* Kilo's uit het bouwplan overnemen: wat je in andere tools koos, vervangt de schattingen. */
+  var posten = planPosten();
+  if (posten.length) {
+    bpOverneemKnop(document.getElementById("btn-eigen-materiaal").parentNode, t("Neem de kilo's uit mijn bouwplan over (", "Use the kilos from my build plan (") + posten.length + t(" posten)", " items)"), function () {
+      lijst.querySelectorAll(".rij").forEach(function (rij) {
+        if (/accu|battery|omvormer|inverter|zonnepaneel|solar|water|isolatie|insulation|kachel|heater/i.test(rij.querySelector(".rij-naam").value)) rij.remove();
+      });
+      posten.forEach(function (p) { lijst.appendChild(maakMateriaalRij({ naam: p.naam, kg: p.kg, aantal: 1 })); });
+    });
+  }
   ["fout-1", "fout-3"].forEach(function (id) { toonFout(document.getElementById(id), null); });
   laatstToegepastVoertuig = null; laatsteSamenvatting = "";
   wizard.ga(1);
@@ -180,6 +197,17 @@ document.addEventListener("DOMContentLoaded", function () {
     radio.addEventListener("change", function () { if (radio.checked) document.getElementById("personen-payload").value = personenReservering(Number(radio.value)); });
   });
   document.getElementById("personen-payload").value = personenReservering(2);
+
+  /* Kilo's uit het bouwplan overnemen: wat je in andere tools koos, vervangt de schattingen. */
+  var posten = planPosten();
+  if (posten.length) {
+    bpOverneemKnop(document.getElementById("btn-eigen-materiaal").parentNode, t("Neem de kilo's uit mijn bouwplan over (", "Use the kilos from my build plan (") + posten.length + t(" posten)", " items)"), function () {
+      lijst.querySelectorAll(".rij").forEach(function (rij) {
+        if (/accu|battery|omvormer|inverter|zonnepaneel|solar|water|isolatie|insulation|kachel|heater/i.test(rij.querySelector(".rij-naam").value)) rij.remove();
+      });
+      posten.forEach(function (p) { lijst.appendChild(maakMateriaalRij({ naam: p.naam, kg: p.kg, aantal: 1 })); });
+    });
+  }
 
   wizard = maakWizard({
     totaal: 4, laatsteKnop: t("Toon mijn uitslag", "Show my result"),
@@ -208,5 +236,16 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("btn-opnieuw").addEventListener("click", beginOpnieuw);
   koppelKopieerKnop("btn-kopieer", "kopieer-status", function () { return laatsteSamenvatting; });
 });
+
+/* Alle onderdelen met een gewicht uit het bouwplan, plus de vulling (water, gas, fietsen). */
+function planPosten() {
+  if (typeof bpAlleItems !== "function") return [];
+  var uit = bpAlleItems().filter(function (it) { return it.kg > 0 && it.tool !== "gewicht"; })
+    .map(function (it) { return { naam: it.naam + " (" + bpToolNaam(it.tool).toLowerCase() + ")", kg: Math.round(it.kg * 10) / 10 }; });
+  var w = bpData("water"); if (w && w.versL) uit.push({ naam: t("Drinkwater, volle tank (", "Fresh water, full tank (") + w.versL + " L)", kg: w.versL });
+  var g = bpData("gas"); if (g && g.vullingKg) uit.push({ naam: t("Gas: vulling flessen", "Gas: bottle contents"), kg: g.vullingKg });
+  var f = bpData("fietsendrager"); if (f && f.fietsenKg) uit.push({ naam: t("Fietsen", "Bikes"), kg: f.fietsenKg });
+  return uit;
+}
 
 if (typeof module !== "undefined" && module.exports) module.exports = { berekenBalans: berekenBalans, personenReservering: personenReservering, VOERTUIGEN: VOERTUIGEN };

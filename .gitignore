@@ -5,3 +5,4 @@ dist/
 .impeccable/review/
 .impeccable/*.log
 .impeccable/decision-*.json
+node_modules/
