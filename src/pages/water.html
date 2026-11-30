@@ -1,0 +1,151 @@
+<!--meta
+{
+  "id": "water",
+  "type": "tool",
+  "nl": { "path": "/water/", "h1": "Water- en tankadviseur", "title": "Watertank camper berekenen — hoeveel liter drinkwater en grijswater? | Camperbouwtools", "description": "Bereken hoeveel liter drinkwater en grijswater je camper nodig heeft, op basis van personen, douchen en dagen vrijstaan. Met tankmaten, pompen en filters in drie prijsklassen." },
+  "en": { "path": "/en/water/", "h1": "Water and tank advisor", "title": "Campervan water tank calculator — how many litres of fresh and grey water? | Camperbouwtools", "description": "Work out how many litres of fresh and grey water your campervan needs, from people, showers and days off-grid. With tank sizes, pumps and filters in three price ranges." },
+  "scripts": ["/js/water.js"],
+  "faq": [
+    { "q": { "nl": "Hoeveel water verbruik je per dag in een camper?", "en": "How much water do you use per day in a campervan?" },
+      "a": { "nl": "Zonder douche reken ik 8,5 liter per persoon per dag: 2 liter drinken, 1 koken, 3 afwassen, 2 handen wassen en een halve liter tandenpoetsen. Met een dagelijkse douche aan boord komt daar ± 10 liter bij.", "en": "Without a shower I use 8.5 litres per person per day: 2 drinking, 1 cooking, 3 washing up, 2 washing hands and half a litre for brushing teeth. A daily shower on board adds about 10 litres." } },
+    { "q": { "nl": "Hoe groot moet de grijswatertank zijn?", "en": "How big should the grey water tank be?" },
+      "a": { "nl": "Ongeveer 80% van je drinkwatertank. Wat je drinkt en kookt komt er niet in, maar is de grijswatertank te klein, dan moet je eerder lozen dan bijvullen.", "en": "About 80% of your fresh water tank. What you drink and cook with doesn't go in, but if the grey tank is too small you have to empty it before you need to refill." } },
+    { "q": { "nl": "Mag ik met een volle watertank rijden?", "en": "Can I drive with a full water tank?" },
+      "a": { "nl": "Ja, maar het telt mee voor je gewicht: 100 liter is 100 kilo. Zit je dicht bij je maximale massa, rijd dan met een halfvolle tank en vul bij op je bestemming.", "en": "Yes, but it counts towards your weight: 100 litres is 100 kilos. If you are close to your maximum mass, drive with a half-full tank and refill at your destination." } }
+  ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Water- en tankadviseur||Water and tank advisor}}</h1>
+          <p class="tool-lead">{{Hoeveel liter drinkwater en grijswater heb je nodig voor jouw manier van reizen? Je krijgt tankmaten, een pomp en een filter in drie prijsklassen.||How many litres of fresh and grey water do you need for the way you travel? You get tank sizes, a pump and a filter in three price ranges.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--water-tekst)"></span><span class="uitleg">{{Drinkwatertank||Fresh water tank}}</span><span class="waarde">L</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-1)"></span><span class="uitleg">{{Grijswatertank||Grey water tank}}</span><span class="waarde">L</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Gewicht van je water||Weight of your water}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Pomp, boiler en filter||Pump, heater and filter}}</span><span class="waarde">€</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Adviseur||Advisor}}">
+      <div class="wizard-progress">
+        <ol class="wizard-stappen" id="wizard-stappen" style="--n:5">
+          <li><button type="button" class="stap-bolletje" data-stap="1">{{Gezelschap||Party}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="2">{{Verbruik||Use}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="3">{{Autonomie||Autonomy}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="4">Budget</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="5">{{Advies||Your plan}}</button></li>
+        </ol>
+        <p class="wizard-stap-tekst">{{Stap||Step}} <b id="stap-nummer">1</b> {{van||of}} 5: <b id="stap-naam">{{Gezelschap||Party}}</b></p>
+      </div>
+
+      <div class="tool-paneel tool-inputs kader">
+        <div class="wizard-stap" id="stap-1" data-naam="{{Gezelschap||Party}}">
+          <h2 class="wizard-stap-titel">{{Met hoeveel personen reis je?||How many people travel?}}</h2>
+          <p class="wizard-stap-uitleg">{{Het meeste water gaat per persoon: drinken, koken, wassen.||Most water goes per person: drinking, cooking, washing.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="gezelschap" value="1"><span class="keuze-titel">{{Solo||Solo}}</span><p class="keuze-desc">{{Alleen op pad.||Travelling alone.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="gezelschap" value="2"><span class="keuze-titel">{{Met z'n tweeën||Two of you}}</span><p class="keuze-desc">{{Het meest gekozen.||The most common choice.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="gezelschap" value="3"><span class="keuze-titel">{{Gezin (3+)||Family (3+)}}</span><p class="keuze-desc">{{Met kinderen of vrienden.||With children or friends.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+          <label class="toggle" style="margin-top:22px"><input type="checkbox" id="huisdier"><span class="track"></span><span class="label-tekst">{{Er reist een hond mee (± 1 L per dag)||A dog comes along (± 1 L per day)}}</span></label>
+          <div class="foutmelding" id="fout-1" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-2" data-naam="{{Verbruik||Use}}" hidden>
+          <h2 class="wizard-stap-titel">{{Waarvoor gebruik je water?||What do you use water for?}}</h2>
+          <p class="wizard-stap-uitleg">{{Vink aan wat je aan boord doet. Liters per persoon per dag.||Tick what you do on board. Litres per person per day.}}</p>
+          <div class="check-lijst">
+            <label class="check-item"><input type="checkbox" data-liter="2" data-perpersoon="true" checked> <span>{{Drinken||Drinking}} <span class="check-sub">(± 2 L)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-liter="1" data-perpersoon="true" checked> <span>{{Koken||Cooking}} <span class="check-sub">(± 1 L)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-liter="3" data-perpersoon="true" checked> <span>{{Afwassen||Washing up}} <span class="check-sub">(± 3 L)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-liter="2" data-perpersoon="true" checked> <span>{{Handen wassen||Washing hands}} <span class="check-sub">(± 2 L)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-liter="0.5" data-perpersoon="true" checked> <span>{{Tandenpoetsen||Brushing teeth}} <span class="check-sub">(± 0,5 L)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-liter="10" data-perpersoon="true" id="check-douche"> <span>{{Douchen aan boord||Shower on board}} <span class="check-sub">{{(± 10 L per beurt, 1× per dag)||(± 10 L per shower, once a day)}}</span></span></label>
+          </div>
+          <div class="foutmelding" id="fout-2" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-3" data-naam="{{Autonomie||Autonomy}}" hidden>
+          <h2 class="wizard-stap-titel">{{Hoe lang wil je zonder bijvullen?||How long without refilling?}}</h2>
+          <p class="wizard-stap-uitleg">{{Kies je reispatroon of stel het aantal dagen zelf in.||Pick your travel pattern or set the number of days yourself.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="periode" value="dag"><span class="keuze-titel">{{Camping-hopper||Campsite hopper}}</span><p class="keuze-desc">{{Elke paar dagen op een camping.||A campsite every couple of days.}}</p><span class="keuze-meta">{{2 dagen||2 days}}</span></label>
+            <label class="keuze-kaart"><input type="radio" name="periode" value="weekend"><span class="keuze-titel">{{Weekend vrijstaan||Weekend off-grid}}</span><p class="keuze-desc">{{Vrijdag tot zondag zonder voorzieningen.||Friday to Sunday without facilities.}}</p><span class="keuze-meta">{{3 dagen||3 days}}</span></label>
+            <label class="keuze-kaart"><input type="radio" name="periode" value="weken"><span class="keuze-titel">{{Rondreis||Road trip}}</span><p class="keuze-desc">{{Afwisselend vrijstaan en campings.||Mixing wild spots and campsites.}}</p><span class="keuze-meta">{{5 dagen||5 days}}</span></label>
+            <label class="keuze-kaart"><input type="radio" name="periode" value="fulltime"><span class="keuze-titel">{{Off-grid||Off-grid}}</span><p class="keuze-desc">{{Zo lang mogelijk onafhankelijk.||Independent as long as possible.}}</p><span class="keuze-meta">{{7 dagen||7 days}}</span></label>
+          </div>
+          <div class="veld-groep" style="margin-top:26px">
+            <label for="autonomie" class="label-tekst">{{Dagen zonder bijvullen||Days without refilling}}: <span class="slider-waarde" id="autonomie-waarde">3</span></label>
+            <input type="range" id="autonomie" min="0" max="3" step="1" value="1">
+          </div>
+        </div>
+
+        <div class="wizard-stap" id="stap-4" data-naam="Budget" hidden>
+          <h2 class="wizard-stap-titel">{{Wat is je budgetvoorkeur?||What is your budget preference?}}</h2>
+          <p class="wizard-stap-uitleg">{{Je krijgt drie complete watersystemen te zien; hiermee bepaal je welke ik je aanraad.||You will see three complete water systems; this decides which one I recommend.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="budget" value="prijs"><span class="keuze-titel">{{Scherpe prijs||Sharp price}}</span><p class="keuze-desc">{{Jerrycans en een voetpomp: simpel en licht.||Jerrycans and a foot pump: simple and light.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="balans" checked><span class="keuze-titel">{{Beste balans||Best balance}}</span><p class="keuze-desc">{{Vaste tanks met een drukpomp.||Fixed tanks with a pressure pump.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="budget" value="kwaliteit"><span class="keuze-titel">{{Topkwaliteit||Top quality}}</span><p class="keuze-desc">{{Onderbouwtanks, sensoren en filter.||Underslung tanks, sensors and filter.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+        </div>
+
+        <div class="wizard-stap" id="stap-5" data-naam="{{Jouw advies||Your plan}}" hidden>
+          <h2 class="wizard-stap-titel">{{Jouw waterplan||Your water plan}}</h2>
+          <p class="wizard-stap-uitleg" id="advies-intro"></p>
+          <div class="spec-rij" id="spec-rij"></div>
+          <div id="advies-meldingen"></div>
+          <section class="advies-sectie">
+            <h3>{{Drie complete systemen||Three complete systems}}</h3>
+            <div class="tier-grid" id="tier-grid"></div>
+            <p class="prijs-disclaimer">{{Prijzen zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+          </section>
+          <section class="advies-sectie">
+            <h3>{{Waarom deze onderdelen?||Why these parts?}}</h3>
+            <ul class="waarom-lijst" id="waarom-lijst"></ul>
+          </section>
+          <div class="resultaat-acties">
+            <button type="button" class="btn-secundair" id="btn-opnieuw">{{Opnieuw beginnen||Start over}}</button>
+            <span><button type="button" class="btn-primary" id="btn-kopieer">{{Kopieer als lijstje||Copy as a list}}</button><span class="kopieer-status" id="kopieer-status" role="status" hidden></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn-secundair btn-terug" id="btn-terug" hidden>{{Vorige||Back}}</button>
+        <button type="button" class="btn-primary" id="btn-verder">{{Volgende||Next}}</button>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo reken ik||How I calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Verbruik per dag||Daily use}}</h3>
+          <p class="formule">{{Liter per dag = personen × (drinken + koken + afwas + handen + tanden [+ douche])||Litres per day = people × (drinking + cooking + washing up + hands + teeth [+ shower])}}</p>
+          <p>{{Wie zuinig leeft, komt zonder douche uit op ± 8,5 liter per persoon per dag. Twee liter daarvan is drinkwater: neem je flessen mee, vink drinken dan uit.||Living frugally without a shower comes to about 8.5 litres per person per day. Two litres of that is drinking water: if you bring bottles, untick drinking.}}</p>
+          <h3>{{Tankgrootte||Tank size}}</h3>
+          <p class="formule">{{Tank = liter per dag × dagen × 1,10, afgerond op 10 L; grijswater = 80% daarvan||Tank = litres per day × days × 1.10, rounded to 10 L; grey water = 80% of that}}</p>
+          <p>{{De marge van 10% dekt de restjes die een pomp niet meer aanzuigt. Elke liter weegt een kilo: daarom is de kleinste tank die past de beste.||The 10% margin covers what a pump can no longer draw. Every litre weighs a kilo, so the smallest tank that works is the best one.}}</p>
+          <h3>{{Bronnen||Sources}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Richtwaarden voor zuinig kamperen, naar boven afgerond. Tip: lees na een weekend je eigen tank af en pas de liters aan.||Guide values for frugal camping, rounded up. Tip: check your own tank after a weekend and adjust the litres.}}</li>
+            <li>{{Waterdichtheid: 1 liter ≈ 1 kilogram.||Density of water: 1 litre ≈ 1 kilogram.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-faq faq wrap" aria-labelledby="tfaq-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="tfaq-kop">{{Veelgestelde vragen||Frequently asked}}</h2></div>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>

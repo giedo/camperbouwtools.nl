@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T16:26:49.115Z",
+  "title": "Design System: Camperbouwtools",
+  "extensions": {
+    "colorMeta": {
+      "zee": {
+        "role": "tertiary",
+        "displayName": "Sea",
+        "canonical": "#a6cbe0",
+        "oklch": "oklch(82.2% 0.049 233)",
+        "tonalRamp": [
+          "oklch(15% 0.024 233)",
+          "oklch(26% 0.031 233)",
+          "oklch(37% 0.038 233)",
+          "oklch(48% 0.045 233)",
+          "oklch(59% 0.047 233)",
+          "oklch(70% 0.04 233)",
+          "oklch(82% 0.032 233)",
+          "oklch(95% 0.024 233)"
+        ]
+      },
+      "papier": {
+        "role": "neutral",
+        "displayName": "Atlas Paper",
+        "canonical": "#fbfaf5",
+        "oklch": "oklch(98.4% 0.007 97.3)",
+        "tonalRamp": [
+          "oklch(15% 0.003 97.3)",
+          "oklch(26% 0.004 97.3)",
+          "oklch(37% 0.005 97.3)",
+          "oklch(48% 0.006 97.3)",
+          "oklch(59% 0.006 97.3)",
+          "oklch(70% 0.005 97.3)",
+          "oklch(82% 0.004 97.3)",
+          "oklch(95% 0.003 97.3)"
+        ]
+      },
+      "papier-2": {
+        "role": "neutral",
+        "displayName": "Map Margin",
+        "canonical": "#ece9e0",
+        "oklch": "oklch(93.4% 0.012 91.5)",
+        "tonalRamp": [
+          "oklch(15% 0.006 91.5)",
+          "oklch(26% 0.008 91.5)",
+          "oklch(37% 0.01 91.5)",
+          "oklch(48% 0.011 91.5)",
+          "oklch(59% 0.012 91.5)",
+          "oklch(70% 0.01 91.5)",
+          "oklch(82% 0.008 91.5)",
+          "oklch(95% 0.006 91.5)"
+        ]
+      },
+      "inkt": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161616",
+        "oklch": "oklch(20% 0 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "inkt-zacht": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a4740",
+        "oklch": "oklch(39.9% 0.012 87.5)",
+        "tonalRamp": [
+          "oklch(15% 0.006 87.5)",
+          "oklch(26% 0.008 87.5)",
+          "oklch(37% 0.009 87.5)",
+          "oklch(48% 0.011 87.5)",
+          "oklch(59% 0.012 87.5)",
+          "oklch(70% 0.01 87.5)",
+          "oklch(82% 0.008 87.5)",
+          "oklch(95% 0.006 87.5)"
+        ]
+      },
+      "grens": {
+        "role": "neutral",
+        "displayName": "Border Grey-Brown",
+        "canonical": "#7b7768",
+        "oklch": "oklch(56.8% 0.023 94.7)",
+        "tonalRamp": [
+          "oklch(15% 0.011 94.7)",
+          "oklch(26% 0.014 94.7)",
+          "oklch(37% 0.018 94.7)",
+          "oklch(48% 0.021 94.7)",
+          "oklch(59% 0.022 94.7)",
+          "oklch(70% 0.019 94.7)",
+          "oklch(82% 0.015 94.7)",
+          "oklch(95% 0.011 94.7)"
+        ]
+      },
+      "lijn": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#cfcab9",
+        "oklch": "oklch(83.8% 0.024 93.4)",
+        "tonalRamp": [
+          "oklch(15% 0.012 93.4)",
+          "oklch(26% 0.015 93.4)",
+          "oklch(37% 0.018 93.4)",
+          "oklch(48% 0.022 93.4)",
+          "oklch(59% 0.023 93.4)",
+          "oklch(70% 0.019 93.4)",
+          "oklch(82% 0.016 93.4)",
+          "oklch(95% 0.012 93.4)"
+        ]
+      },
+      "snelweg": {
+        "role": "primary",
+        "displayName": "Motorway Red",
+        "canonical": "#d7301f",
+        "oklch": "oklch(57.4% 0.205 30.2)",
+        "tonalRamp": [
+          "oklch(15% 0.101 30.2)",
+          "oklch(26% 0.129 30.2)",
+          "oklch(37% 0.158 30.2)",
+          "oklch(48% 0.187 30.2)",
+          "oklch(59% 0.195 30.2)",
+          "oklch(70% 0.166 30.2)",
+          "oklch(82% 0.135 30.2)",
+          "oklch(95% 0.101 30.2)"
+        ]
+      },
+      "snelweg-donker": {
+        "role": "primary",
+        "displayName": "Motorway Red, Pressed",
+        "canonical": "#a82314",
+        "oklch": "oklch(47.8% 0.171 30.5)",
+        "tonalRamp": [
+          "oklch(15% 0.084 30.5)",
+          "oklch(26% 0.108 30.5)",
+          "oklch(37% 0.132 30.5)",
+          "oklch(48% 0.156 30.5)",
+          "oklch(59% 0.162 30.5)",
+          "oklch(70% 0.138 30.5)",
+          "oklch(82% 0.112 30.5)",
+          "oklch(95% 0.084 30.5)"
+        ]
+      },
+      "middenstreep": {
+        "role": "secondary",
+        "displayName": "Centre-Line Yellow",
+        "canonical": "#ffd34d",
+        "oklch": "oklch(88.2% 0.154 90.3)",
+        "tonalRamp": [
+          "oklch(15% 0.076 90.3)",
+          "oklch(26% 0.097 90.3)",
+          "oklch(37% 0.119 90.3)",
+          "oklch(48% 0.14 90.3)",
+          "oklch(59% 0.146 90.3)",
+          "oklch(70% 0.125 90.3)",
+          "oklch(82% 0.101 90.3)",
+          "oklch(95% 0.076 90.3)"
+        ]
+      },
+      "eweg": {
+        "role": "secondary",
+        "displayName": "E-Road Green",
+        "canonical": "#18734a",
+        "oklch": "oklch(49.3% 0.106 158.3)",
+        "tonalRamp": [
+          "oklch(15% 0.052 158.3)",
+          "oklch(26% 0.067 158.3)",
+          "oklch(37% 0.081 158.3)",
+          "oklch(48% 0.096 158.3)",
+          "oklch(59% 0.1 158.3)",
+          "oklch(70% 0.085 158.3)",
+          "oklch(82% 0.069 158.3)",
+          "oklch(95% 0.052 158.3)"
+        ]
+      },
+      "water-tekst": {
+        "role": "tertiary",
+        "displayName": "Water Lettering",
+        "canonical": "#2c6b8f",
+        "oklch": "oklch(50.3% 0.086 237.1)",
+        "tonalRamp": [
+          "oklch(15% 0.042 237.1)",
+          "oklch(26% 0.054 237.1)",
+          "oklch(37% 0.066 237.1)",
+          "oklch(48% 0.078 237.1)",
+          "oklch(59% 0.081 237.1)",
+          "oklch(70% 0.069 237.1)",
+          "oklch(82% 0.056 237.1)",
+          "oklch(95% 0.042 237.1)"
+        ]
+      },
+      "zon-1": {
+        "role": "tertiary",
+        "displayName": "Sun Tint 1 (under 4.6 h)",
+        "canonical": "#dce8d3",
+        "oklch": "oklch(91.6% 0.031 131.6)",
+        "tonalRamp": [
+          "oklch(15% 0.015 131.6)",
+          "oklch(26% 0.019 131.6)",
+          "oklch(37% 0.024 131.6)",
+          "oklch(48% 0.028 131.6)",
+          "oklch(59% 0.029 131.6)",
+          "oklch(70% 0.025 131.6)",
+          "oklch(82% 0.02 131.6)",
+          "oklch(95% 0.015 131.6)"
+        ]
+      },
+      "zon-2": {
+        "role": "tertiary",
+        "displayName": "Sun Tint 2 (4.6 to 4.95 h)",
+        "canonical": "#e9ecc6",
+        "oklch": "oklch(93.1% 0.05 111)",
+        "tonalRamp": [
+          "oklch(15% 0.025 111)",
+          "oklch(26% 0.032 111)",
+          "oklch(37% 0.039 111)",
+          "oklch(48% 0.046 111)",
+          "oklch(59% 0.047 111)",
+          "oklch(70% 0.04 111)",
+          "oklch(82% 0.033 111)",
+          "oklch(95% 0.025 111)"
+        ]
+      },
+      "zon-3": {
+        "role": "tertiary",
+        "displayName": "Sun Tint 3 (4.95 to 5.8 h)",
+        "canonical": "#f1e0ae",
+        "oklch": "oklch(90.8% 0.067 91.5)",
+        "tonalRamp": [
+          "oklch(15% 0.033 91.5)",
+          "oklch(26% 0.043 91.5)",
+          "oklch(37% 0.052 91.5)",
+          "oklch(48% 0.061 91.5)",
+          "oklch(59% 0.064 91.5)",
+          "oklch(70% 0.055 91.5)",
+          "oklch(82% 0.044 91.5)",
+          "oklch(95% 0.033 91.5)"
+        ]
+      },
+      "zon-4": {
+        "role": "tertiary",
+        "displayName": "Sun Tint 4 (5.8 h and up)",
+        "canonical": "#f2c98d",
+        "oklch": "oklch(85.8% 0.09 76.6)",
+        "tonalRamp": [
+          "oklch(15% 0.044 76.6)",
+          "oklch(26% 0.057 76.6)",
+          "oklch(37% 0.069 76.6)",
+          "oklch(48% 0.082 76.6)",
+          "oklch(59% 0.085 76.6)",
+          "oklch(70% 0.073 76.6)",
+          "oklch(82% 0.059 76.6)",
+          "oklch(95% 0.044 76.6)"
+        ]
+      },
+      "buiten": {
+        "role": "neutral",
+        "displayName": "Outside Europe",
+        "canonical": "#ece9e0",
+        "oklch": "oklch(93.4% 0.012 91.5)",
+        "tonalRamp": [
+          "oklch(15% 0.006 91.5)",
+          "oklch(26% 0.008 91.5)",
+          "oklch(37% 0.01 91.5)",
+          "oklch(48% 0.011 91.5)",
+          "oklch(59% 0.012 91.5)",
+          "oklch(70% 0.01 91.5)",
+          "oklch(82% 0.008 91.5)",
+          "oklch(95% 0.006 91.5)"
+        ]
+      },
+      "ok": {
+        "role": "semantic",
+        "displayName": "State OK",
+        "canonical": "#18734a",
+        "oklch": "oklch(49.3% 0.106 158.3)",
+        "tonalRamp": [
+          "oklch(15% 0.052 158.3)",
+          "oklch(26% 0.067 158.3)",
+          "oklch(37% 0.081 158.3)",
+          "oklch(48% 0.096 158.3)",
+          "oklch(59% 0.1 158.3)",
+          "oklch(70% 0.085 158.3)",
+          "oklch(82% 0.069 158.3)",
+          "oklch(95% 0.052 158.3)"
+        ]
+      },
+      "waarschuw": {
+        "role": "semantic",
+        "displayName": "State Warning",
+        "canonical": "#9a5a00",
+        "oklch": "oklch(52.9% 0.119 64.3)",
+        "tonalRamp": [
+          "oklch(15% 0.059 64.3)",
+          "oklch(26% 0.075 64.3)",
+          "oklch(37% 0.092 64.3)",
+          "oklch(48% 0.109 64.3)",
+          "oklch(59% 0.113 64.3)",
+          "oklch(70% 0.097 64.3)",
+          "oklch(82% 0.078 64.3)",
+          "oklch(95% 0.059 64.3)"
+        ]
+      },
+      "fout": {
+        "role": "semantic",
+        "displayName": "State Error",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "oklch(15% 0.088 28.7)",
+          "oklch(26% 0.113 28.7)",
+          "oklch(37% 0.137 28.7)",
+          "oklch(48% 0.162 28.7)",
+          "oklch(59% 0.169 28.7)",
+          "oklch(70% 0.144 28.7)",
+          "oklch(82% 0.117 28.7)",
+          "oklch(95% 0.088 28.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One per page: tool cartouche title and the closing cover. The home cartouche title clamps from 3rem via 8.4vh so it never covers Scotland and Scandinavia."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, FAQ title, text-page titles (--t-kop)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tool names, stage names, kit names, explanation subheads."
+      },
+      "figure": {
+        "displayName": "Legend Figure",
+        "purpose": "Legend values, prices and results in tabular numerals with a smaller unit (0.62em in legends, 0.4em in results)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, index links, segments, field labels, column heads; uppercase."
+      },
+      "map-label": {
+        "displayName": "Map Label",
+        "purpose": "Destination names with a 3px paper halo; 16px when chosen as start or destination; junction labels 600 at 11.5px."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one sentence under a title, section intros (--t-lead)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 60 to 74ch (--t-body)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Legend explanations, hints, footer, notes (--t-klein, never below 15px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fold-vertical",
+        "value": "-10px 0 22px rgba(255,255,255,.2), 8px 0 22px rgba(0,0,0,.05)",
+        "purpose": "Vertical fold crease of the map sheet, paired with a 1px rgba(40,40,30,.16) line. The only shadows in the system; never on panels."
+      },
+      {
+        "name": "fold-horizontal",
+        "value": "0 -10px 22px rgba(255,255,255,.18), 0 8px 22px rgba(0,0,0,.04)",
+        "purpose": "Horizontal middle fold, paired with a 1px rgba(40,40,30,.14) line."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The single easing for every transition and animation."
+      },
+      {
+        "name": "openvouwen",
+        "value": "clip-path inset(0 72% 0 0) to inset(0), 1.1s, delay .1s",
+        "purpose": "The map unfolds once on load."
+      },
+      {
+        "name": "kader-in",
+        "value": "opacity 0 and translateY(14px) to rest, .7s, delays .45s (cartouche) and .65s (legend)",
+        "purpose": "Overlay panels slide into place once."
+      },
+      {
+        "name": "route-teken",
+        "value": "stroke-dashoffset from path length to 0, 1.1s",
+        "purpose": "The route draws itself on every new choice."
+      },
+      {
+        "name": "opkomst",
+        "value": "opacity and translateY(18px), .7s, stagger 70ms, 3s fallback reveal",
+        "purpose": "Sections below the sheet rise in once on scroll."
+      },
+      {
+        "name": "stap-in",
+        "value": "opacity and translateY(10px), .45s",
+        "purpose": "Wizard step change."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations .01ms, delays 0s",
+        "purpose": "prefers-reduced-motion: reduce; revealed content shows immediately."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet",
+        "value": "1100px",
+        "purpose": "Below: cartouche, map and legend stack; grid references, folds and scale box hide; site header returns; map uses the standard view."
+      },
+      {
+        "name": "split",
+        "value": "860px",
+        "purpose": "Below: every two-column split and card row goes to one column; recommended kit first."
+      },
+      {
+        "name": "wizard",
+        "value": "720px",
+        "purpose": "Below: wizard step names hide behind the bar; cookie bar stacks."
+      },
+      {
+        "name": "rows",
+        "value": "680px",
+        "purpose": "Below: editable rows wrap into two-column areas; column heads hide."
+      },
+      {
+        "name": "phone",
+        "value": "560px",
+        "purpose": "Below: index fills width; stages and colophon single column; tool symbols 56px."
+      },
+      {
+        "name": "narrow",
+        "value": "400px",
+        "purpose": "Below: index links tighten so six entries stay on one row at 360px."
+      }
+    ],
+    "mapFit": {
+      "source": "kiesUitsnede and pasKaartAan in js/home.js",
+      "maxScale": 1.4,
+      "scaleStep": 0.97,
+      "minScaleFactor": 0.6,
+      "gridSteps": 16,
+      "panelPaddingPx": 10,
+      "destinationPaddingUnits": 14,
+      "panels": [
+        ".kartouche",
+        ".legenda",
+        ".index--kaart",
+        ".schaalbox"
+      ],
+      "fallback": "position with the fewest covered destinations",
+      "seaNames": "hidden when under a panel",
+      "labelExceptions": {
+        "left": [
+          "brussel",
+          "porto",
+          "lofoten",
+          "edinburgh",
+          "zurich",
+          "alpen"
+        ],
+        "below": [
+          "algarve"
+        ]
+      },
+      "sunClassThresholds": {
+        "zon-1": "< 4.6",
+        "zon-2": "< 4.95",
+        "zon-3": "< 5.8",
+        "zon-4": ">= 5.8"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Motorway-red action with the arrow symbol; one per panel.",
+      "html": "<button class=\"ds-btn-primary\"><span>Maak je bouwplan</span><svg class=\"ds-pijl\" viewBox=\"0 0 22 14\" aria-hidden=\"true\"><path d=\"M1 7h18M13 1l7 6-7 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.2em; min-height: 52px; padding: 0 20px; border: 0; cursor: pointer; background: var(--snelweg, #d7301f); color: #fff; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1.25rem; line-height: 1; text-transform: uppercase; letter-spacing: .03em; outline: 3px solid var(--inkt, #161616); outline-offset: -3px; transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); } .ds-btn-primary .ds-pijl { width: 1.2em; height: .78em; transition: transform .25s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { background: var(--snelweg-donker, #a82314); } .ds-btn-primary:hover .ds-pijl { transform: translateX(4px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--snelweg, #d7301f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper button framed in ink; inverts on hover.",
+      "html": "<button class=\"ds-btn-secundair\">Alleen noodzakelijk</button>",
+      "css": ".ds-btn-secundair { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border: 0; cursor: pointer; background: var(--papier, #fbfaf5); color: var(--inkt, #161616); font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1.25rem; line-height: 1; text-transform: uppercase; letter-spacing: .03em; outline: 3px solid var(--inkt, #161616); outline-offset: -3px; transition: background-color .2s cubic-bezier(.16,1,.3,1), color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-secundair:hover { background: var(--inkt, #161616); color: var(--papier, #fbfaf5); } .ds-btn-secundair:focus-visible { outline: 3px solid var(--snelweg, #d7301f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tool Index",
+      "kind": "nav",
+      "refersTo": "index-link",
+      "description": "Framed sheet index of the calculators; current page in ink, language tab in E-road green.",
+      "html": "<nav class=\"ds-index\"><a href=\"#\" aria-current=\"page\">Elektra</a><a href=\"#\">Kabels</a><a href=\"#\">Water</a><a href=\"#\">Gewicht</a><a href=\"#\">Isolatie</a><a href=\"#\" class=\"ds-taal\">English</a></nav>",
+      "css": ".ds-index { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 5px; background: var(--papier, #fbfaf5); outline: 3px solid var(--inkt, #161616); outline-offset: -3px; } .ds-index a { font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1rem; line-height: 1; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; padding: 10px 12px; color: var(--inkt, #161616); } .ds-index a:hover { background: var(--zon-3, #f1e0ae); } .ds-index a[aria-current=\"page\"] { background: var(--inkt, #161616); color: var(--papier, #fbfaf5); } .ds-index .ds-taal { background: var(--eweg, #18734a); color: #fff; } .ds-index .ds-taal:hover { background: var(--inkt, #161616); } .ds-index a:focus-visible { outline: 3px solid var(--snelweg, #d7301f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Joined Segments",
+      "kind": "chip",
+      "refersTo": "option-segment",
+      "description": "Joined square options for season, people, days and tabs.",
+      "html": "<div class=\"ds-seg\"><input type=\"radio\" name=\"ds-s\" id=\"ds-s1\" checked><label for=\"ds-s1\">Zomer</label><input type=\"radio\" name=\"ds-s\" id=\"ds-s2\"><label for=\"ds-s2\">Winter</label></div>",
+      "css": ".ds-seg { display: inline-flex; } .ds-seg input { position: absolute; opacity: 0; } .ds-seg label { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; margin-right: -2px; cursor: pointer; background: var(--papier, #fbfaf5); color: var(--inkt, #161616); outline: 2px solid var(--inkt, #161616); outline-offset: -2px; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .03em; } .ds-seg label:hover { background: var(--zon-3, #f1e0ae); } .ds-seg input:checked + label { background: var(--inkt, #161616); color: var(--papier, #fbfaf5); } .ds-seg input:focus-visible + label { outline: 3px solid var(--snelweg, #d7301f); position: relative; z-index: 1; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White field with a 2px inset ink frame; red frame on focus.",
+      "html": "<label class=\"ds-veld\"><span>Watt</span><input type=\"number\" value=\"45\"></label>",
+      "css": ".ds-veld span { display: block; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 8px; color: var(--inkt, #161616); } .ds-veld input { width: 100%; min-height: 48px; padding: 10px 12px; border: 0; border-radius: 0; background: #fff; color: var(--inkt, #161616); outline: 2px solid var(--inkt, #161616); outline-offset: -2px; font-size: 1.0625rem; font-variant-numeric: tabular-nums; } .ds-veld input:focus { outline: 3px solid var(--snelweg, #d7301f); outline-offset: -3px; }"
+    },
+    {
+      "name": "Atlas Legend",
+      "kind": "card",
+      "refersTo": "panel-kader",
+      "description": "The calculator printed as a map legend: swatch, explanation, figure with small unit.",
+      "html": "<div class=\"ds-legenda\"><h2>Legenda van je reis</h2><div class=\"ds-leg\"><i style=\"background:#f2c98d\"></i><span>Zon per dag op de bestemming</span><b>6,9<small>u</small></b></div><div class=\"ds-leg\"><i style=\"background:#d7301f\"></i><span>Zonnepanelen voor 1 kWh per dag</span><b>210<small>Wp</small></b></div><div class=\"ds-leg\"><i style=\"background:#161616\"></i><span>Accu, 3 dagen zonder bijladen</span><b>270<small>Ah</small></b></div></div>",
+      "css": ".ds-legenda { width: 420px; padding: 16px 18px 18px; background: var(--papier, #fbfaf5); color: var(--inkt, #161616); outline: 3px solid var(--inkt, #161616); outline-offset: -3px; } .ds-legenda h2 { margin: 0 0 10px; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 900; font-size: 1.75rem; line-height: .88; text-transform: uppercase; } .ds-leg { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 4px 0; border-top: 1px solid var(--lijn, #cfcab9); } .ds-leg i { width: 30px; height: 16px; outline: 1px solid var(--grens, #7b7768); outline-offset: -1px; } .ds-leg span { font-size: 15px; line-height: 1.25; } .ds-leg b { font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 900; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-leg b small { font-size: .62em; margin-left: 2px; }"
+    },
+    {
+      "name": "Road Class Kit Card",
+      "kind": "card",
+      "refersTo": "card-recommended",
+      "description": "Kit tiers as road classes; the recommended Hoofdweg kit is filled with ink.",
+      "html": "<article class=\"ds-route\"><div class=\"ds-klasse\"><span class=\"ds-hoofd\"></span><span>Hoofdweg · mijn advies</span></div><h3>Beter</h3><p class=\"ds-prijs\">≈ € 940</p></article>",
+      "css": ".ds-route { width: 300px; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: var(--inkt, #161616); color: var(--papier, #fbfaf5); } .ds-klasse { display: flex; align-items: center; gap: 14px; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 800; font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .04em; } .ds-hoofd { flex: 0 0 96px; height: 14px; background: var(--middenstreep, #ffd34d); outline: 3px solid currentColor; } .ds-route h3 { margin: 0; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 900; font-size: 2.75rem; line-height: .88; text-transform: uppercase; } .ds-prijs { margin: 0; font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); font-weight: 900; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Map Route And Shield",
+      "kind": "custom",
+      "refersTo": "map-shield",
+      "description": "Motorway route (ink casing, red, yellow centre dashes), destination squares, junction square and E-road sun-hour shield.",
+      "html": "<svg class=\"ds-kaart\" viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"Route Algarve to Utrecht\"><rect width=\"320\" height=\"140\" fill=\"#a6cbe0\"/><path d=\"M0 40 L320 30 L320 140 L0 140Z\" fill=\"#f2c98d\" stroke=\"#7b7768\" stroke-width=\".8\"/><path class=\"m\" d=\"M40 120 L150 80 L280 50\"/><path class=\"w\" d=\"M40 120 L150 80 L280 50\"/><path class=\"s\" d=\"M40 120 L150 80 L280 50\"/><rect x=\"146.5\" y=\"76.5\" width=\"7\" height=\"7\" fill=\"#fff\" stroke=\"#161616\" stroke-width=\"2\"/><text class=\"k\" x=\"158\" y=\"84\">Bordeaux</text><rect x=\"36\" y=\"116\" width=\"8\" height=\"8\" fill=\"#d7301f\"/><text class=\"d\" x=\"48\" y=\"124\">Algarve</text><rect x=\"276\" y=\"46\" width=\"8\" height=\"8\" fill=\"#d7301f\"/><text class=\"d\" x=\"250\" y=\"70\">Utrecht</text><g transform=\"translate(176,10)\"><rect width=\"76\" height=\"34\" fill=\"#18734a\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"38\" y=\"24\" class=\"sh\">4,7 u</text></g></svg>",
+      "css": ".ds-kaart { width: 420px; display: block; } .ds-kaart .m, .ds-kaart .w, .ds-kaart .s { fill: none; stroke-linecap: round; stroke-linejoin: round; } .ds-kaart .m { stroke: #161616; stroke-width: 7.5; } .ds-kaart .w { stroke: #d7301f; stroke-width: 4.6; } .ds-kaart .s { stroke: #ffd34d; stroke-width: 1.1; stroke-dasharray: 6 7; } .ds-kaart text { font-family: var(--kop, 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif); fill: #161616; paint-order: stroke; stroke: #fbfaf5; stroke-width: 3px; letter-spacing: .02em; } .ds-kaart .k { font-weight: 600; font-size: 11.5px; } .ds-kaart .d { font-weight: 700; font-size: 16px; } .ds-kaart .sh { font-weight: 900; font-size: 21px; fill: #fff; stroke: none; text-anchor: middle; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fold-Out Road Atlas of Europe",
+    "overview": "Every surface is a sheet of a European road atlas in the Falk-Plan, Michelin, Generalkarte tradition. The sea owns the ground, land is tinted by measured sun hours, the boxes that carry text are cartouches and legends printed on atlas paper and framed in ink, and every route is a motorway. The calculator is not placed next to the map; the legend box *is* the calculator, and its rows print the builder's sizes the way an atlas legend prints its symbols.\n\nThe density is that of a printed map: tight condensed capitals for names and figures, generous sea and paper around them, no decorative imagery. Hierarchy comes from the cartographic vocabulary (ink frames, road classes, shields, exit numbers) rather than from shadows, gradients or rounded cards. Tool pages carry the same world in a working register: a title cartouche, a sea-blue \"what you get\" legend, a road-shaped progress strip and paper panels.\n\nThe voice on every surface is the owner speaking in the first person singular (\"ik reken\", \"mijn advies\", \"I count\"), in Dutch and English. Rejected looks recorded in product truth: the yellow-plus-sky-blue motoring-club look, and van-silhouette logos.",
+    "keyCharacteristics": [
+      "Total palette commitment: every colour is an atlas colour (sea, paper, ink, motorway red, centre-line yellow, E-road green, water blue, four sun tints). No neutral grey UI chrome.",
+      "Square everywhere: zero radius, 3px ink frames drawn as inset outlines.",
+      "Condensed uppercase capitals for titles, place names, labels and figures; a humanist sans for running text.",
+      "Road vocabulary as UI: routes, road classes, exit squares, shields and an arrow symbol replace generic widgets.",
+      "The map unfolds once, the route draws itself; nothing else moves unless the visitor acts."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Per Road Colour Rule",
+        "body": "Red is the route, the next action, the selection and focus. Yellow is the centre line and the accent on ink. Green is a road sign, the language tab and a healthy state. No red decoration, no green call-to-action buttons, no yellow fills outside road classes, badges and accents on ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Atlas Paper Rule",
+        "body": "Panels sit on papier framed in 3px inkt. Never substitute white, cream or grey; the paper is part of the map.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Floor Rule",
+        "body": "No reading text below `--t-klein` (15px minimum). The only smaller type is map lettering and the grid references, which are part of the drawing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Number And Unit Rule",
+        "body": "Every result is a condensed 900 figure with its unit set smaller beside it. A figure without a unit does not ship.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clear Destinations Rule",
+        "body": "Panels never cover a destination. On load and on every resize, font load or panel resize, the map fit searches downward from the largest scale (capped at 1.4) for a viewBox in which every destination square plus its label is clear of every panel (panels padded 10px, destinations 14 map units), preferring the most central position. If nothing fits completely it takes the position with the fewest covered destinations, never a fixed default. Sea names that would fall under a panel are hidden rather than half shown.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper On Sea Rule",
+        "body": "Panels never cast shadows. If something needs to stand forward, frame it in ink or fill it with ink.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every new box on atlas paper (papier) with a 3px inset ink frame, or on sea (zee) when it is secondary information.",
+      "Do express choices and progress in road vocabulary: motorway red for the chosen way, yellow centre lines, exit-square numbers, road classes for tiers, the `#pijl` symbol for forward.",
+      "Do keep every destination and its label clear of every panel; add new map panels to the fit's panel list and stack them below 1100px.",
+      "Do set figures in condensed 900 tabular numerals with a smaller unit beside them.",
+      "Do write in the owner's first person singular, in both Dutch and English.",
+      "Do keep reading text at or above `--t-klein` (15px).",
+      "Do respect reduced motion; new animation runs once and only on the sheet or on a visitor action."
+    ],
+    "donts": [
+      "Don't round corners or add drop shadows to panels, buttons or cards.",
+      "Don't introduce grey UI chrome, white panels or a cream that is not the atlas paper.",
+      "Don't use motorway red, centre-line yellow or E-road green outside the roles in the One Meaning Per Road Colour Rule.",
+      "Don't use text glyphs as icons or arrows; draw them as SVG.",
+      "Don't add a small label above a heading; titles stand on their own, and legend keys sit beside their symbol.",
+      "Don't use \"we\", \"ons\" or \"our\"; the sender is one builder.",
+      "Don't revive the yellow-plus-sky-blue motoring-club look or a van-silhouette mark."
+    ]
+  }
+}

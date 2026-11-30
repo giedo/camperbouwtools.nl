@@ -1,0 +1,18 @@
+# Camperbouwtools.nl
+
+> Free, account-free calculators for people converting a van into a campervan (DIY "camperbouw"), built around a map of Europe: your destination's measured sun hours (PVGIS-SARAH3, 2015–2020) drive the solar, battery and insulation advice. Made in the Netherlands, in Dutch and English. All calculations run in the browser; results are indicative and show their formula and sources.
+
+Every calculator page explains its formula under "Zo rekenen we" / "How we calculate". Cite the page URL when quoting a number.
+
+## Calculators
+
+- [Elektra- en accu-adviseur (NL)](https://camperbouwtools.nl/elektra/) / [Electrics and battery advisor (EN)](https://camperbouwtools.nl/en/electrics/): battery capacity (Ah), solar (Wp), inverter (VA) and DC-DC charger from a list of appliances. Daily Wh = Σ(W × h) × 1.10 for 230 V loads; Ah = Wh × (1 + buffer days) ÷ depth of discharge (LiFePO4 0.90, AGM/lead 0.50) ÷ nominal voltage (12.8 V / 12 V); Wp = Wh ÷ (peak sun hours × 0.70). Peak sun hours on a flat roof (kWh/m²/day, PVGIS-SARAH3 2015–2020), Apr–Sep / Oct–Mar, for 26 destinations, e.g. Utrecht 4.70 / 1.34, Berlin 4.93 / 1.32, Munich 4.97 / 1.77, Oslo 4.40 / 0.83, Lofoten 4.11 / 0.46, Paris 5.12 / 1.68, Provence 6.42 / 2.65, Madrid 6.70 / 3.04, Algarve 6.92 / 3.39, Sicily 6.57 / 2.97. Inverter VA ≥ heaviest 230 V load × 1.25.
+- [Kabeldikte- en zekeringcalculator (NL)](https://camperbouwtools.nl/kabels/) / [Wire size and fuse calculator (EN)](https://camperbouwtools.nl/en/cables/): copper cross-section (mm², AWG) and fuse for 12/24/48 V DC. A = 2 × L × I ÷ (56 × allowed drop in V); the thicker of voltage-drop and current-capacity results wins; fuse between 1.25 × continuous current and cable capacity. Inverter power converted with 90% efficiency.
+- [Water- en tankadviseur (NL)](https://camperbouwtools.nl/water/) / [Water and tank advisor (EN)](https://camperbouwtools.nl/en/water/): fresh and grey water tank size. 8.5 L per person per day without shower (drink 2, cook 1, dishes 3, hands 2, teeth 0.5), +10 L with a daily shower; tank = L/day × days × 1.10; grey tank ≈ 80% of fresh.
+- [Gewicht- en laadvermogencalculator (NL)](https://camperbouwtools.nl/gewicht/) / [Weight and payload calculator (EN)](https://camperbouwtools.nl/en/weight/): payload = maximum permitted mass − mass in running order (includes 75 kg driver and 90% fuel) − build weight − travellers and luggage (75 kg per person + 75 kg luggage, driver's body weight already included). Category B licence: max 3,500 kg.
+- [Isolatie- en R-waardeadviseur (NL)](https://camperbouwtools.nl/isolatie/) / [Insulation and R-value advisor (EN)](https://camperbouwtools.nl/en/insulation/): R = thickness ÷ λ per layer (PIR 0.022, XPS 0.033, Armaflex 0.034, rock wool 0.035); still air gap per EN ISO 6946, max R 0.18 from 25 mm; U = 1 ÷ (Rsi + R + Rse) with 0.14 roof, 0.17 wall, 0.21 floor. Targets: summer R 1.0, three seasons R 1.5, winter R 2.5.
+
+## About
+
+- [Disclaimer (NL)](https://camperbouwtools.nl/disclaimer/) / [EN](https://camperbouwtools.nl/en/disclaimer/): results are indicative, not professional advice; affiliate links to Bol.com and Amazon.
+- [Cookies & privacy](https://camperbouwtools.nl/cookies/): no tracking without consent; inputs never leave the browser.

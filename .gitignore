@@ -1,0 +1,7 @@
+dist/
+.taste-skill/
+.draw-options.txt
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/*.log
+.impeccable/decision-*.json

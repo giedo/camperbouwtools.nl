@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo-keuze — kaartwereld</title>
+<style>
+  @font-face { font-family: SX; src: url("../assets/fonts/sofia-sans-xcond-latin.woff2"); font-weight: 600 900; }
+  @font-face { font-family: SS; src: url("../assets/fonts/sofia-sans-latin.woff2"); font-weight: 400 700; }
+  :root { --zee:#a6cbe0; --papier:#fbfaf5; --inkt:#161616; --rood:#d7301f; --groen:#18734a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--inkt); font: 18px/1.5 SS, sans-serif; }
+  header, .optie, .namen { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+  header { padding-top: 48px; padding-bottom: 24px; }
+  h1 { font: 900 88px/.85 SX, sans-serif; text-transform: uppercase; margin: 0; }
+  header p { max-width: 64ch; margin-top: 16px; }
+  .optie { margin-top: 40px; }
+  .optie h2 { font: 900 44px/.9 SX, sans-serif; text-transform: uppercase; margin: 0 0 6px; }
+  .optie > p { max-width: 72ch; margin: 0 0 16px; }
+  .rij { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.1fr; gap: 12px; }
+  .vak { outline: 3px solid var(--inkt); outline-offset: -3px; padding: 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .vak small { font: 800 15px SX, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+  .papier { background: var(--papier); } .zee { background: var(--zee); } .inkt { background: var(--inkt); color: var(--papier); }
+  .lock { display: flex; align-items: center; gap: 16px; font: 900 44px/1 SX, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  .lock svg { height: 64px; width: auto; flex: none; }
+  .groot svg { width: 100%; max-width: 240px; height: auto; }
+  .fav { display: flex; gap: 20px; align-items: end; }
+  .fav svg.f64 { width: 64px; height: 64px; } .fav svg.f32 { width: 32px; height: 32px; } .fav svg.f16 { width: 16px; height: 16px; }
+  .namen { margin: 56px auto 72px; }
+  .namen h2 { font: 900 44px/.9 SX, sans-serif; text-transform: uppercase; margin: 0 0 16px; }
+  .namen table { border-collapse: collapse; width: 100%; max-width: 1000px; }
+  .namen td, .namen th { text-align: left; padding: 12px 14px; border-top: 1px solid #cfcab9; vertical-align: top; }
+  .namen th { font: 800 16px SX, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+  .namen b { font: 900 30px/1 SX, sans-serif; text-transform: uppercase; }
+  @media (max-width: 960px) { .rij { grid-template-columns: 1fr 1fr; } h1 { font-size: 60px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Drie logo's voor de kaart</h1>
+  <p>Alle drie komen uit de wegenkaart zelf: het groene E-wegschild, de zigzagvouw van een uitvouwkaart, en de rode snelweg. Geen buscontouren meer als hoofdidee. Hieronder elk logo in de navigatie, op de zee, in het donker en op favicon-formaat, plus naamvoorstellen.</p>
+</header>
+
+<section class="optie">
+  <h2>1 · Het E12V-schild</h2>
+  <p>Een Europees E-wegschild met "E12V": het leest als een snelwegnummer én als 12 volt. Werkt op 16 pixels, is meteen Europees, en kan later zelf de merknaam worden.</p>
+  <div class="rij">
+    <div class="vak papier"><small>Navigatie</small><div class="lock"><svg viewBox="0 0 120 72"><use href="#schild"/></svg>camperbouwtools</div></div>
+    <div class="vak zee groot"><small>Op zee</small><svg viewBox="0 0 120 72"><use href="#schild"/></svg></div>
+    <div class="vak inkt groot"><small>Donker</small><svg viewBox="0 0 120 72"><use href="#schild"/></svg></div>
+    <div class="vak papier"><small>Favicon 64 · 32 · 16</small><div class="fav"><svg class="f64" viewBox="0 0 64 64"><use href="#schild-fav"/></svg><svg class="f32" viewBox="0 0 64 64"><use href="#schild-fav"/></svg><svg class="f16" viewBox="0 0 64 64"><use href="#schild-fav"/></svg></div></div>
+  </div>
+</section>
+
+<section class="optie">
+  <h2>2 · De vouw</h2>
+  <p>Een kaart in drie zigzagpanelen; de rode route breekt op elke vouw een stukje door, zoals op een echte uitvouwkaart. Speels en eigen, past bij een naam als "Vanatlas". Op 16 pixels blijft vooral de zigzag over.</p>
+  <div class="rij">
+    <div class="vak papier"><small>Navigatie</small><div class="lock"><svg viewBox="0 0 120 80"><use href="#vouw"/></svg>camperbouwtools</div></div>
+    <div class="vak zee groot"><small>Op zee</small><svg viewBox="0 0 120 80"><use href="#vouw"/></svg></div>
+    <div class="vak inkt groot"><small>Donker</small><svg viewBox="0 0 120 80"><use href="#vouw"/></svg></div>
+    <div class="vak papier"><small>Favicon 64 · 32 · 16</small><div class="fav"><svg class="f64" viewBox="0 0 120 80"><use href="#vouw"/></svg><svg class="f32" viewBox="0 0 120 80"><use href="#vouw"/></svg><svg class="f16" viewBox="0 0 120 80"><use href="#vouw"/></svg></div></div>
+  </div>
+</section>
+
+<section class="optie">
+  <h2>3 · De routebus</h2>
+  <p>De bus getekend als één snelweglijn: van startpunt (zwart blokje) via voorruit en dak naar de bestemming (groen schild). Je bouw ís de route. Het meest verhalend; vraagt wat formaat.</p>
+  <div class="rij">
+    <div class="vak papier"><small>Navigatie</small><div class="lock"><svg viewBox="0 0 124 76"><use href="#routebus"/></svg>camperbouwtools</div></div>
+    <div class="vak zee groot"><small>Op zee</small><svg viewBox="0 0 124 76"><use href="#routebus"/></svg></div>
+    <div class="vak inkt groot"><small>Donker</small><svg viewBox="0 0 124 76"><use href="#routebus-donker"/></svg></div>
+    <div class="vak papier"><small>Favicon 64 · 32 · 16</small><div class="fav"><svg class="f64" viewBox="0 0 124 76"><use href="#routebus"/></svg><svg class="f32" viewBox="0 0 124 76"><use href="#routebus"/></svg><svg class="f16" viewBox="0 0 124 76"><use href="#routebus"/></svg></div></div>
+  </div>
+</section>
+
+<section class="namen">
+  <h2>Naamvoorstellen</h2>
+  <table>
+    <tr><th>Naam</th><th>Waarom</th><th>Let op</th></tr>
+    <tr><td><b>E12V</b></td><td>Snelwegnummer + 12 volt. Kort, Europees, in elke taal uit te spreken; het schild-logo is dan meteen het merk.</td><td>Domein (bijv. e12v.eu) en merkregister zelf checken.</td></tr>
+    <tr><td><b>Vanatlas</b></td><td>Een atlas voor busbouwers; "atlas" begrijpt iedereen in NL, DE, EN en Scandinavië. Past bij logo 2.</td><td>Zoekresultaten delen met kaart- en reisboeken.</td></tr>
+    <tr><td><b>Camperbouwtools</b></td><td>Blijft de Nederlandse ingang (.nl) en is goed vindbaar op "camper bouw".</td><td>Lastig uit te spreken voor Duitsers en Scandinaviërs.</td></tr>
+  </table>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="schild">
+      <rect x="2" y="2" width="116" height="68" rx="11" fill="#18734a" stroke="#161616" stroke-width="3"/>
+      <rect x="8" y="8" width="104" height="56" rx="7" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <text x="60" y="51" text-anchor="middle" font-family="SX" font-weight="900" font-size="44" fill="#fff">E12V</text>
+    </g>
+    <g id="schild-fav">
+      <rect x="2" y="2" width="60" height="60" rx="10" fill="#18734a"/>
+      <rect x="6" y="6" width="52" height="52" rx="7" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="32" y="44" text-anchor="middle" font-family="SX" font-weight="900" font-size="30" fill="#fff">E12</text>
+    </g>
+    <g id="vouw" stroke="#161616" stroke-width="3" stroke-linejoin="round">
+      <path d="M4 16 42 6V66L4 76Z" fill="#e9ecc6"/>
+      <path d="M42 6 80 16V76L42 66Z" fill="#cfd8b6"/>
+      <path d="M80 16 116 6V66L80 76Z" fill="#a6cbe0"/>
+      <path d="M80 16 116 6V40L80 50Z" fill="#f1e0ae"/>
+      <path d="M12 62 38 40M44 44 76 48M84 50 104 26" fill="none" stroke="#161616" stroke-width="9" stroke-linecap="round"/>
+      <path d="M12 62 38 40M44 44 76 48M84 50 104 26" fill="none" stroke="#d7301f" stroke-width="5" stroke-linecap="round"/>
+      <rect x="98" y="16" width="14" height="12" rx="2" fill="#18734a" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g id="routebus">
+      <circle cx="34" cy="60" r="11" fill="#161616"/><circle cx="34" cy="60" r="4" fill="#fbfaf5"/>
+      <circle cx="90" cy="60" r="11" fill="#161616"/><circle cx="90" cy="60" r="4" fill="#fbfaf5"/>
+      <path d="M12 58V38L32 16H108V56" fill="none" stroke="#161616" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M12 58V38L32 16H108V56" fill="none" stroke="#d7301f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M40 16H104" fill="none" stroke="#ffd34d" stroke-width="1.6" stroke-dasharray="5 6"/>
+      <rect x="5" y="54" width="14" height="14" fill="#161616"/>
+      <rect x="99" y="52" width="20" height="18" rx="3" fill="#18734a" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <g id="routebus-donker">
+      <circle cx="34" cy="60" r="11" fill="#fbfaf5"/><circle cx="34" cy="60" r="4" fill="#161616"/>
+      <circle cx="90" cy="60" r="11" fill="#fbfaf5"/><circle cx="90" cy="60" r="4" fill="#161616"/>
+      <path d="M12 58V38L32 16H108V56" fill="none" stroke="#fbfaf5" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M12 58V38L32 16H108V56" fill="none" stroke="#d7301f" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="5" y="54" width="14" height="14" fill="#fbfaf5"/>
+      <rect x="99" y="52" width="20" height="18" rx="3" fill="#18734a" stroke="#fff" stroke-width="2.5"/>
+    </g>
+  </defs>
+</svg>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 52" role="img" aria-label="Camperbouwtools">
+  <!-- B · Meetlat: de bus als lijntekening, het dak is een duimstok. "Eerst meten, dan zagen." -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M2 44V31L21 10H86V44"/>
+    <path d="M2 44H11M31 44H57M77 44H86"/>
+    <circle cx="21" cy="44" r="8"/>
+    <circle cx="67" cy="44" r="8"/>
+  </g>
+  <g stroke="#b0298f" stroke-width="3" stroke-linecap="butt">
+    <path d="M30 12v6M37 12v4M44 12v8M51 12v4M58 12v6M65 12v4M72 12v8M79 12v4"/>
+  </g>
+</svg>

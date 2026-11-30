@@ -1,0 +1,148 @@
+<!--meta
+{
+  "id": "gewicht",
+  "type": "tool",
+  "nl": { "path": "/gewicht/", "h1": "Gewicht- en laadvermogencalculator", "title": "Laadvermogen camper berekenen — blijf onder 3500 kg | Camperbouwtools", "description": "Bereken je bouwgewicht en hoeveel laadvermogen je camperbus overhoudt onder de maximale massa (MTM). Met typische bouwposten voor L1H1, L2H2 en L3H3 en bespaartips." },
+  "en": { "path": "/en/weight/", "h1": "Weight and payload calculator", "title": "Campervan payload calculator — stay under 3,500 kg | Camperbouwtools", "description": "Work out your build weight and how much payload your campervan has left under its maximum mass. With typical build items for L1H1, L2H2 and L3H3 vans and weight-saving tips." },
+  "scripts": ["/js/gewicht.js"],
+  "faq": [
+    { "q": { "nl": "Hoe bereken ik het laadvermogen van mijn bus?", "en": "How do I work out my van's payload?" },
+      "a": { "nl": "Trek de massa rijklaar af van de maximaal toegestane massa (MTM). Beide staan op je kentekenbewijs en in de RDW-kentekencheck. De massa rijklaar is inclusief een bestuurder van 75 kg en een tank die voor 90% gevuld is.", "en": "Subtract the mass in running order from the maximum permitted mass. Both are on your registration document (fields G and F.2 in the EU). The mass in running order already includes a 75 kg driver and a 90% full fuel tank." } },
+    { "q": { "nl": "Hoeveel weegt een gemiddelde camperbouw?", "en": "How much does a typical van conversion weigh?" },
+      "a": { "nl": "Een complete bouw in een L2H2-bus met vloer, isolatie, bed, keuken, 200 Ah-accu, 80 liter water en een standkachel weegt al snel 330 tot 400 kilo. Daarna moeten passagiers en bagage er nog bij.", "en": "A complete build in an L2H2 van with floor, insulation, bed, kitchen, 200 Ah battery, 80 litres of water and a heater easily weighs 330 to 400 kilos. Passengers and luggage still come on top." } },
+    { "q": { "nl": "Wat als mijn camper te zwaar is?", "en": "What if my camper is too heavy?" },
+      "a": { "nl": "Rijden boven de MTM levert boetes op, kan je verzekering laten vervallen en is onveilig bij remmen. Bespaar op de zwaarste posten (water, hout, accu's) of laat de MTM verhogen als je bus dat technisch toestaat; daarvoor heb je dan wel een rijbewijs C1 nodig boven 3500 kg.", "en": "Driving over the maximum mass leads to fines, can void your insurance and is unsafe when braking. Save on the heaviest items (water, wood, batteries) or have the maximum mass raised if the van allows it; above 3,500 kg you then need a C1 licence." } }
+  ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Gewicht- en laadvermogencalculator||Weight and payload calculator}}</h1>
+          <p class="tool-lead">{{Blijf onder je maximale massa. Je ziet je bouwgewicht, wat er overblijft voor reizigers en bagage, en waar je het makkelijkst kilo's wint.||Stay under your maximum mass. See your build weight, what is left for travellers and luggage, and where kilos are easiest to save.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Gewicht van je bouw||Weight of your build}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Laadvermogen tot je MTM||Payload up to your max. mass}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Speling die overblijft||Margin left over}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Je drie zwaarste posten||Your three heaviest items}}</span><span class="waarde">{{tips||tips}}</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="Calculator">
+      <div class="wizard-progress">
+        <ol class="wizard-stappen" id="wizard-stappen" style="--n:4">
+          <li><button type="button" class="stap-bolletje" data-stap="1">{{Voertuig||Vehicle}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="2">{{Opbouw||Build}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="3">{{Reizigers||Travellers}}</button></li>
+          <li><button type="button" class="stap-bolletje" data-stap="4">{{Uitslag||Result}}</button></li>
+        </ol>
+        <p class="wizard-stap-tekst">{{Stap||Step}} <b id="stap-nummer">1</b> {{van||of}} 4: <b id="stap-naam">{{Voertuig||Vehicle}}</b></p>
+      </div>
+
+      <div class="tool-paneel tool-inputs kader">
+        <div class="wizard-stap" id="stap-1" data-naam="{{Voertuig||Vehicle}}">
+          <h2 class="wizard-stap-titel">{{Welke bus bouw je om?||Which van are you converting?}}</h2>
+          <p class="wizard-stap-uitleg">{{Kies de maat die het dichtst bij jouw bus komt. Ik vul typische waarden in; neem daarna de echte getallen over van je kentekenbewijs.||Pick the size closest to your van. I fill in typical values; then copy the real numbers from your registration document.}}</p>
+          <div class="keuze-grid">
+            <label class="keuze-kaart"><input type="radio" name="voertuig" value="compact"><span class="keuze-titel">{{Compact||Compact}}</span><p class="keuze-desc">{{L1H1, zoals een Transporter of Vivaro.||L1H1, like a Transporter or Vivaro.}}</p><span class="keuze-meta">MTM 3000 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="voertuig" value="middel"><span class="keuze-titel">{{Middelgroot||Mid-size}}</span><p class="keuze-desc">{{L2H2, zoals een Ducato, Boxer of Transit.||L2H2, like a Ducato, Boxer or Transit.}}</p><span class="keuze-meta">MTM 3500 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="voertuig" value="groot"><span class="keuze-titel">{{Groot||Large}}</span><p class="keuze-desc">{{L3H3, zoals een Sprinter of Crafter.||L3H3, like a Sprinter or Crafter.}}</p><span class="keuze-meta">MTM 3500 kg</span><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+            <label class="keuze-kaart"><input type="radio" name="voertuig" value="anders"><span class="keuze-titel">{{Anders||Other}}</span><p class="keuze-desc">{{Vul alles zelf in.||Enter everything yourself.}}</p><svg class="keuze-vink" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label>
+          </div>
+          <div class="grid12" style="margin-top:26px; row-gap:18px">
+            <div style="grid-column: span 6">
+              <label for="mtm"><span class="label-tekst">{{Maximaal toegestane massa (MTM, kg)||Maximum permitted mass (kg)}}</span></label>
+              <input type="number" id="mtm" min="0" step="10" inputmode="numeric" aria-describedby="mtm-hint">
+              <span class="veld-hint" id="mtm-hint">{{Kentekenbewijs veld F.2, of de RDW-kentekencheck.||Registration document field F.2.}}</span>
+            </div>
+            <div style="grid-column: span 6">
+              <label for="leeg"><span class="label-tekst">{{Massa rijklaar (kg)||Mass in running order (kg)}}</span></label>
+              <input type="number" id="leeg" min="0" step="10" inputmode="numeric" aria-describedby="leeg-hint">
+              <span class="veld-hint" id="leeg-hint">{{Kentekenbewijs veld G: inclusief 75 kg bestuurder en 90% brandstof.||Registration document field G: includes a 75 kg driver and 90% fuel.}}</span>
+            </div>
+          </div>
+          <div class="foutmelding" id="fout-1" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-2" data-naam="{{Opbouw||Build}}" hidden>
+          <h2 class="wizard-stap-titel">{{Wat bouw je in?||What are you building in?}}</h2>
+          <p class="wizard-stap-uitleg">{{Een typische bouwlijst voor jouw bus. Pas gewichten en aantallen aan; bij vloer, wand en isolatie is het aantal in vierkante meters.||A typical build list for your van. Adjust weights and quantities; for floor, walls and insulation the quantity is in square metres.}}</p>
+          <label for="preset-select"><span class="label-tekst">{{Snel toevoegen||Quick add}}</span></label>
+          <select id="preset-select"><option value="">{{Kies een onderdeel…||Choose an item…}}</option></select>
+          <div class="kolomkoppen kolomkoppen--gewicht" aria-hidden="true"><span>{{Onderdeel||Item}}</span><span>{{kg per stuk||kg each}}</span><span>{{Aantal||Qty}}</span><span>{{Subtotaal||Subtotal}}</span><span></span></div>
+          <div class="rij-lijst" id="materiaal-lijst"></div>
+          <button type="button" class="btn-toevoegen" id="btn-eigen-materiaal">+ {{Eigen onderdeel toevoegen||Add your own item}}</button>
+        </div>
+
+        <div class="wizard-stap" id="stap-3" data-naam="{{Reizigers||Travellers}}" hidden>
+          <h2 class="wizard-stap-titel">{{Wie en wat gaat er mee?||Who and what comes along?}}</h2>
+          <p class="wizard-stap-uitleg">{{Ik reken 75 kg per persoon plus 75 kg bagage. De bestuurder zit al in de massa rijklaar, dus daar tel ik alleen de bagage voor.||I count 75 kg per person plus 75 kg of luggage. The driver is already in the mass in running order, so only their luggage is added.}}</p>
+          <div class="veld-groep">
+            <span class="label-tekst" id="pers-label">{{Aantal personen||Number of people}}</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="pers-label">
+              <input type="radio" name="personen" id="pers-1" value="1"><label for="pers-1">1</label>
+              <input type="radio" name="personen" id="pers-2" value="2" checked><label for="pers-2">2</label>
+              <input type="radio" name="personen" id="pers-3" value="3"><label for="pers-3">3</label>
+              <input type="radio" name="personen" id="pers-4" value="4"><label for="pers-4">4</label>
+            </div>
+          </div>
+          <div class="veld-groep">
+            <label for="personen-payload"><span class="label-tekst">{{Reservering voor reizigers en bagage (kg)||Reserve for travellers and luggage (kg)}}</span></label>
+            <input type="number" id="personen-payload" min="0" step="10" value="225" inputmode="numeric" style="max-width:220px">
+          </div>
+          <div class="foutmelding" id="fout-3" role="alert" hidden></div>
+        </div>
+
+        <div class="wizard-stap" id="stap-4" data-naam="{{Uitslag||Result}}" hidden>
+          <h2 class="wizard-stap-titel">{{Jouw gewichtsbalans||Your weight balance}}</h2>
+          <p class="wizard-stap-uitleg" id="advies-intro"></p>
+          <div class="spec-rij" id="spec-rij"></div>
+          <div id="uitslag-blok"></div>
+          <div id="advies-meldingen"></div>
+          <section class="advies-sectie" id="zwaarste-sectie" hidden>
+            <h3>{{Je drie zwaarste posten||Your three heaviest items}}</h3>
+            <ul class="waarom-lijst" id="zwaarste-lijst"></ul>
+          </section>
+          <div class="resultaat-acties">
+            <button type="button" class="btn-secundair" id="btn-opnieuw">{{Opnieuw beginnen||Start over}}</button>
+            <span><button type="button" class="btn-primary" id="btn-kopieer">{{Kopieer als lijstje||Copy as a list}}</button><span class="kopieer-status" id="kopieer-status" role="status" hidden></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn-secundair btn-terug" id="btn-terug" hidden>{{Vorige||Back}}</button>
+        <button type="button" class="btn-primary" id="btn-verder">{{Volgende||Next}}</button>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo reken ik||How I calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Laadvermogen||Payload}}</h3>
+          <p class="formule">{{Speling = MTM − massa rijklaar − bouwgewicht − reizigers en bagage||Margin = maximum mass − mass in running order − build weight − travellers and luggage}}</p>
+          <p>{{De massa rijklaar is wat je bus weegt met een bestuurder van 75 kg en een tank die voor 90% vol is. Wat overblijft tot de maximale massa is je laadvermogen: daar moeten je hele bouw, je passagiers, je water en je bagage in passen.||The mass in running order is what your van weighs with a 75 kg driver and a 90% full fuel tank. What remains up to the maximum mass is your payload: your whole build, passengers, water and luggage must fit in it.}}</p>
+          <h3>{{Waarom het krap wordt||Why it gets tight}}</h3>
+          <p>{{Een L2H2-bus van 3500 kg weegt rijklaar al ± 2100 kg. Een volledige bouw kost 330 tot 400 kg, twee mensen met bagage nog eens ± 225 kg. Met gas, voorraad, gereedschap en een fietsendrager met twee e-bikes (± 60 kg) is de rest sneller op dan je denkt.||A 3,500 kg L2H2 van already weighs about 2,100 kg in running order. A full build costs 330 to 400 kg, two people with luggage another 225 kg or so. Add gas, food, tools and a bike rack with two e-bikes (about 60 kg) and the rest goes faster than you think.}}</p>
+          <h3>{{Bronnen||Sources}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{RDW: massa rijklaar = massa ledig voertuig + 100 kg (bestuurder 75 kg en 90% brandstof).||Dutch vehicle authority RDW: mass in running order = empty mass + 100 kg (75 kg driver and 90% fuel).}}</li>
+            <li>{{EU-rijbewijsrichtlijn: categorie B tot 3500 kg maximaal toegestane massa.||EU driving licence directive: category B up to 3,500 kg maximum permitted mass.}}</li>
+            <li>{{Fabrieksopgaven van gangbare accu's, panelen, kachels en plaatmateriaal.||Manufacturer data for common batteries, panels, heaters and sheet materials.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-faq faq wrap" aria-labelledby="tfaq-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="tfaq-kop">{{Veelgestelde vragen||Frequently asked}}</h2></div>
+        <div class="faq-lijst">
+{{faq}}
+        </div>
+      </div>
+    </section>

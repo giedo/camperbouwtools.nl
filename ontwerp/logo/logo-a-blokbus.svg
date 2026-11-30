@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 52" role="img" aria-label="Camperbouwtools">
+  <!-- A · Blokbus: het busprofiel als één massief blok; voorruit = de afgeschuinde hoek.
+       Wielen en zijraam zijn uitgespaard met 3,5 px lucht, zoals de blokbouw in de footer. -->
+  <defs>
+    <mask id="a-uit">
+      <rect width="88" height="52" fill="#fff"/>
+      <circle cx="21" cy="44" r="9.5" fill="#000"/>
+      <circle cx="67" cy="44" r="9.5" fill="#000"/>
+      <path d="M13 26 24 14H38V26Z" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M0 44V30L20 8H88V44Z" fill="currentColor" mask="url(#a-uit)"/>
+  <circle cx="21" cy="44" r="6" fill="currentColor"/>
+  <circle cx="67" cy="44" r="6" fill="currentColor"/>
+</svg>
