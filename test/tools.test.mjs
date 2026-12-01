@@ -20,7 +20,8 @@ test("busvariant: Ducato L2H2", () => {
 
 test("RDW-record verwerken, ook met ontbrekende velden", () => {
   const r = rdwVerwerk([{ kenteken: "AB123C", merk: "FIAT", handelsbenaming: "DUCATO", massa_rijklaar: "2120", toegestane_maximum_massa_voertuig: "3500", wielbasis: "345" }],
-    [{ as_nummer: "2", technisch_toegestane_maximum_aslast: "2000" }, { as_nummer: "1", technisch_toegestane_maximum_aslast: "1850" }]);
+    /* Vorm zoals de RDW hem levert (gecontroleerd 1 dec 2026). */
+    [{ as_nummer: "2", plaatscode_as: "A", wettelijk_toegestane_maximum_aslast: "2000", technisch_toegestane_maximum_aslast: "2100" }, { as_nummer: "1", plaatscode_as: "V", technisch_toegestane_maximum_aslast: "1850" }]);
   assert.equal(r.rijklaar, 2120); assert.equal(r.mtm, 3500); assert.equal(r.wielbasis, 3450);
   assert.deepEqual(r.assen.map((a) => a.max), [1850, 2000]);
   assert.equal(rdwVerwerk([], []), null);

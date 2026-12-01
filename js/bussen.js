@@ -26,6 +26,8 @@ var BUS_FAMILIES = [
 /* Schatting massa rijklaar per lengteklasse (zelfde als de gewichtstool sinds nov 2026). */
 var BUS_KLASSE_RIJKLAAR = { compact: 1950, middel: 2100, groot: 2350 };
 
+/* Klasse uit de wielbasis (mm), voor als alleen het kenteken bekend is. */
+function busKlasseUitWielbasis(wb) { return !wb ? "middel" : wb < 3200 ? "compact" : wb < 3800 ? "middel" : "groot"; }
 function busKlasse(l) { return l < 2900 ? "compact" : l < 3600 ? "middel" : "groot"; }
 function busVariant(id) {
   var d = String(id || "").split(":");
@@ -46,7 +48,9 @@ function busOpties(gekozen) {
 
 /* ---------- RDW open data ----------
    Twee datasets (CC0, opendata.rdw.nl): gekentekende voertuigen (m9d7-ebf2) en assen (3huj-srit).
-   Ik lees meerdere mogelijke veldnamen en laat zien wat er echt terugkwam. */
+   Veldnamen en CORS (Access-Control-Allow-Origin: *) gecontroleerd op 1 dec 2026. Kenteken zonder
+   streepjes, in hoofdletters; een onbekend kenteken geeft een lege lijst. Als as-maximum gebruik ik
+   de wettelijk toegestane aslast, anders de technische. */
 function rdwKenteken(k) { return String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 function rdwGetal(rec, namen) {
   for (var i = 0; i < namen.length; i++) { var w = rec && rec[namen[i]]; if (w !== undefined && w !== null && w !== "" && !isNaN(Number(w))) return Number(w); }
@@ -64,11 +68,11 @@ function rdwVerwerk(voertuig, assen) {
     assen: [],
   };
   (assen || []).slice().sort(function (a, b) { return rdwGetal(a, ["as_nummer"]) - rdwGetal(b, ["as_nummer"]); }).forEach(function (a) {
-    uit.assen.push({ nr: rdwGetal(a, ["as_nummer"]), max: rdwGetal(a, ["technisch_toegestane_maximum_aslast", "wettelijk_toegestane_maximum_aslast"]) });
+    uit.assen.push({ nr: rdwGetal(a, ["as_nummer"]), max: rdwGetal(a, ["wettelijk_toegestane_maximum_aslast", "technisch_toegestane_maximum_aslast"]) });
   });
   return uit;
 }
-/* De eenheid van "wielbasis" heb ik niet kunnen controleren. Een bus heeft 2500–5000 mm: een getal onder 1000 lees ik als cm. */
+/* De RDW geeft de wielbasis in cm (gecontroleerd 1 dec 2026: een Ducato gaf "412"). Voor de zekerheid: een getal boven 1000 is al mm. */
 function rdwWielbasisMm(w) { return w === null ? null : w > 1000 ? w : w * 10; }
 function rdwHaal(kenteken) {
   var k = rdwKenteken(kenteken);

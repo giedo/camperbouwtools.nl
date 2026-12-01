@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
       rdwHaal(k).then(function (r) {
         if (!r) { hint.textContent = t("Dit kenteken vond ik niet bij de RDW. Controleer het, of kies je model hierboven.", "I couldn't find this plate at the RDW. Check it, or pick your model above."); return; }
         var oud = bpBus() || {};
-        var klasse = oud.klasse || (r.rijklaar && r.rijklaar < 2000 ? "compact" : "middel");
+        var klasse = oud.klasse || busKlasseUitWielbasis(r.wielbasis);
         bpZetBus({ bron: "rdw", kenteken: rdwKenteken(k), mtm: r.mtm || oud.mtm, rijklaar: r.rijklaar || oud.rijklaar, wielbasis: r.wielbasis || oud.wielbasis, assen: r.assen, klasse: klasse, naam: oud.naam || (r.merk + " " + r.model).trim() });
         zetWaarden(klasse, r.mtm, r.rijklaar);
         var gevonden = [r.merk + " " + r.model];
