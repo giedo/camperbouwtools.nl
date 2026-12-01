@@ -2,10 +2,9 @@
       <div class="feedback-kaart opkomst">
         <div>
           <h2 id="fb-kop">{{Was deze tool nuttig?||Was this tool useful?}}</h2>
-          <p>{{Eén klik is genoeg. Het is anoniem en helpt mij kiezen wat ik als eerste verbeter of toevoeg.||One click is enough. It is anonymous and helps me decide what to improve or add first.}}</p>
+          <p>{{Eén klik is genoeg; dat is anoniem en helpt mij kiezen wat ik als eerste verbeter of toevoeg. Wil je meer kwijt, schrijf dan een korte review. Met je toestemming zet ik die, nadat ik hem gelezen heb, op de site.||One click is enough; it's anonymous and helps me decide what to improve or add first. Got more to say? Write a short review. With your permission I'll put it on the site after I've read it.}}</p>
         </div>
-        <form name="feedback" method="POST" action="{{=canonical}}" data-netlify="true" netlify-honeypot="bot-field" class="js-feedback">
-          <input type="hidden" name="form-name" value="feedback">
+        <form name="feedback" method="POST" action="/api/feedback" class="js-feedback">
           <input type="hidden" name="tool" value="{{=page_id}}">
           <input type="hidden" name="taal" value="{{=lang}}">
           <input type="hidden" name="nuttig" value="">
@@ -15,9 +14,12 @@
             <button type="button" class="btn-primary btn--licht" data-nuttig="nee" aria-pressed="false">{{Niet echt||Not really}}</button>
           </div>
           <div class="veld-groep" data-feedback-meer hidden>
-            <label for="fb-opmerking"><span class="label-tekst">{{Wat kan beter, of welke tool mis je? (optioneel)||What could be better, or which tool are you missing? (optional)}}</span></label>
+            <label for="fb-opmerking"><span class="label-tekst">{{Je review, of wat kan beter? (optioneel)||Your review, or what could be better? (optional)}}</span></label>
             <textarea id="fb-opmerking" name="opmerking" maxlength="1000" aria-describedby="fb-hint"></textarea>
-            <span class="veld-hint" id="fb-hint">{{Laat geen persoonsgegevens achter; ik kan niet terugschrijven.||Please leave no personal details; I cannot reply.}}</span>
+            <label for="fb-naam" style="margin-top:12px;display:block"><span class="label-tekst">{{Voornaam of bijnaam (optioneel)||First name or nickname (optional)}}</span></label>
+            <input type="text" id="fb-naam" name="naam" maxlength="40" autocomplete="off">
+            <label class="toggle" style="margin-top:12px"><input type="checkbox" name="toestemming" value="ja"><span class="track"></span><span class="label-tekst">{{Mag op de site als review, na goedkeuring||May appear on the site as a review, after approval}}</span></label>
+            <span class="veld-hint" id="fb-hint">{{Geen e-mailadres of andere persoonsgegevens; ik kan niet terugschrijven.||No email address or other personal details; I cannot reply.}}</span>
             <p style="margin-top:14px"><button type="submit" class="btn-primary">{{Verstuur||Send}}</button></p>
           </div>
           <p class="feedback-dank" data-feedback-dank role="status" hidden>{{Dank je wel, genoteerd.||Thank you, noted.}}</p>

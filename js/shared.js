@@ -145,6 +145,37 @@ var PRODUCTEN = {
   "truma-therme":       { url: "https://www.bol.com/nl/nl/p/therme-2-truma-boiler/9300000043692019/", prijs: 374 },
   "aqualogic-inline":   { url: "https://www.bol.com/nl/nl/p/aqua-logic-inline-c-ultra-5-inch-camper-caravan-boot/9300000110655111/", prijs: 110 },
   "armaflex-19-rol":    { url: "https://www.bol.com/nl/nl/p/armaflex-19mm-plaat-op-rol-zelfklevend/9200000129136025/", prijs: 118 },
+  /* Toegevoegd 30 nov 2026 (gevonden via bol.com-zoekresultaten; prijzen wisselen per verkoper). */
+  "accu-victron-100":   { url: "https://www.bol.com/nl/nl/p/victron-lithium-accu-12-8v-100ah-smart/9200000105706769/", prijs: 1250 },
+  "accu-budget-200":    { url: "https://www.bol.com/nl/nl/p/lifepo4-accu-12v-200ah/9300000179757923/" },
+  "accu-beter-200":     { url: "https://www.bol.com/nl/nl/p/humsienk-lifepo4-accu-draagbare-energieopslagaccu-buitenlaadstation-12v-200ah-200bms-2560wh-voor-camper-busje-trollen-kamperen-maritiem-vissen-boot-enz-vervanging-van-loodzuuraccu/9300000231734582/" },
+  "bluesolar-75/15":    { url: "https://www.bol.com/nl/nl/p/victron-bluesolar-mppt-75-15/9200000061661091/", prijs: 50 },
+  "bluesolar-100/30":   { url: "https://www.bol.com/nl/nl/p/victron-bluesolar-mppt-100-30/9200000086587533/" },
+  "bluesolar-100/50":   { url: "https://www.bol.com/nl/nl/p/victron-bluesolar-mppt-100-50/9200000086583449/", prijs: 179 },
+  "paneel-victron-115": { url: "https://www.bol.com/nl/nl/p/victron-bluesolar-115wp-mono/9200000112729790/" },
+  "paneel-victron-175": { url: "https://www.bol.com/nl/nl/p/victron-zonnepaneel-12v-monocrystallijn-12-volt-175-watt/9200000112729788/" },
+  "edecoa-1000":        { url: "https://www.bol.com/nl/nl/p/edecoa-12v-230v-zuivere-sinus-omvormer-1000w-2000w-controller-usb-poort/9300000024305118/", prijs: 190 },
+  "bmv-712":            { url: "https://www.bol.com/nl/nl/p/victron-batterij-monitor-bmv-712-smart-zwart/9200000130678626/" },
+  "fiamma-rolltank-23": { url: "https://www.bol.com/nl/nl/p/fiamma-afvalwatertank-afvalwatertanks-grijs/9200000110953959/" },
+  "whale-babyfoot":     { url: "https://www.bol.com/nl/nl/p/whale-voetpomp-babyfoot-galley-gp4618/9300000038403365/" },
+  "seaflo-druktank":    { url: "https://www.bol.com/nl/nl/p/seaflo-druktank-accumulatortank-0-75liter/9200000123477459/" },
+  "easycamp-douche-20": { url: "https://www.bol.com/nl/nl/p/easy-camp-solar-shower-campingdouche-20l-zwart/9200000026334038/" },
+  "armaflex-32":        { url: "https://www.bol.com/nl/nl/p/armacell-armaflex-microban-isolerende-panelen-zelfklevend-32-mm/9300000170758362/" },
+  "tesa-alutape-50":    { url: "https://www.bol.com/nl/nl/p/tesa-63652-aluminiumtape-premium-50mm-x-25m/9200000061998352/" },
+  /* Voor de keuzehulpen (30 nov 2026). */
+  "dometic-crx-50":     { url: "https://www.bol.com/nl/nl/p/dometic-coolmatic-crx-50-compressor-koelkast-50l/9200000105075071/", prijs: 949 },
+  "dometic-cfx3-45":    { url: "https://www.bol.com/nl/nl/p/dometic-cfx3-45-compressor-koelbox/9300000038055224/", prijs: 849 },
+  "dometic-rm-5310":    { url: "https://www.bol.com/nl/nl/p/koelkast-5000-serie/9200000094695374/" },
+  "autoterm-2d":        { url: "https://www.bol.com/nl/nl/p/autoterm-2d-dieselkachel-scheepsverwarming-2kw/9200000105757055/" },
+  "webasto-at2000":     { url: "https://www.bol.com/nl/nl/p/webasto-air-top-2000-stc-diesel-12v-standverwarming/9300000010292842/" },
+  "webasto-at2000-kit": { url: "https://www.bol.com/nl/p/webasto-inbouwkit-standaard-airtop-2000-stc/9300000010303288/", prijs: 228 },
+  "webasto-multicontrol": { url: "https://www.bol.com/nl/p/multicontrol-hd-webasto-air-top-2000stc-air-top-evo-40-55/9300000010308242/", prijs: 120 },
+  "fiamma-200dj":       { url: "https://www.bol.com/nl/nl/p/fiamma-carry-bike-200-dj-ducato-2006-model-2020/9300000024724881/", prijs: 640 },
+  "thule-easyfold-xt2": { url: "https://www.bol.com/nl/nl/p/thule-easyfold-xt-2-933-black-fietsendrager-2-fietsen-13-polig/9200000127713449/", prijs: 599 },
+  "maxxfan-wit":        { url: "https://www.bol.com/nl/nl/p/maxxfan-deluxe-white/9300000070572569/", prijs: 375 },
+  "midi-heki":          { url: "https://www.bol.com/nl/nl/p/dometic-dakluik-midi-heki-style-700x500-mm-met-slinger-ventilatie/9300000024331903/", prijs: 909 },
+  "dometic-mo9722r":    { url: "https://www.bol.com/be/nl/p/dometic-2-pits-kookplaat-met-spoelbak-rechts-mo9722r/9300000039428489/", prijs: 564 },
+  "dometic-ce00":       { url: "https://www.bol.com/be/nl/p/dometic-2-pits-kookplaat-met-spoelbak-afdekplaat-ce00-mini-bo-30mb/9300000037170365/", prijs: 342 },
   "armaflex-tape":      { url: "https://www.bol.com/nl/nl/p/armaflex-ace-tape-50mm-zelfklevend/9200000091448606/" },
 };
 
@@ -205,7 +236,8 @@ function rendeerTierKaart(niveau, advies) {
       (item.prijs > 0 ? '<div class="product-prijs">≈ €&nbsp;' + formatGetal(item.prijs) + "</div>" : "") +
       (item.zoek ? productLink(item.zoek, item.sleutel) : "") + "</li>";
   });
-  return html + "</ul></div>";
+  html += '</ul><button type="button" class="btn-kies-tier" data-kies-tier="' + niveau + '" aria-pressed="false">' + t("Kies dit pakket", "Choose this kit") + "</button>";
+  return html + "</div>";
 }
 function rendeerPakketten(advies) {
   return rendeerTierKaart("goed", advies) + rendeerTierKaart("beter", advies) + rendeerTierKaart("best", advies);
@@ -326,13 +358,17 @@ function initFeedback() {
   var meer = form.querySelector("[data-feedback-meer]");
   var dank = form.querySelector("[data-feedback-dank]");
 
-  function verstuur() {
-    var body = new URLSearchParams(new FormData(form)).toString();
-    return fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+  /* Naar /api/feedback (Netlify Function). alleenStem: de knoppen sturen alleen de stem,
+     het formulier daarna alleen de tekst, zodat een stem niet dubbel telt. */
+  function verstuur(extra) {
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    Object.keys(extra || {}).forEach(function (k) { data[k] = extra[k]; });
+    return fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
-  function meld(ok) {
-    dank.textContent = ok ? t("Dank je wel, genoteerd.", "Thank you, noted.")
+  function meld(ok, tekst) {
+    dank.textContent = ok ? (tekst || t("Dank je wel, genoteerd.", "Thank you, noted."))
                           : t("Versturen lukte niet. Probeer het later nog eens.", "Sending failed. Please try again later.");
     dank.hidden = false;
   }
@@ -342,14 +378,35 @@ function initFeedback() {
       form.elements.nuttig.value = knop.getAttribute("data-nuttig");
       form.querySelectorAll("[data-nuttig]").forEach(function (k) { k.setAttribute("aria-pressed", String(k === knop)); });
       meer.hidden = false;
-      verstuur().then(function () { meld(true); }, function () { meld(false); });
+      verstuur({ opmerking: "" }).then(function () { meld(true); }, function () { meld(false); });
     });
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.elements.opmerking.value.trim()) { meer.hidden = true; return; }
-    verstuur().then(function () { meld(true); meer.hidden = true; }, function () { meld(false); });
+    verstuur({ alleenStem: "nee" }).then(function () {
+      meld(true, form.elements.toestemming.checked ? t("Dank je! Ik lees je review en zet hem daarna op de site.", "Thank you! I'll read your review and then put it on the site.") : t("Dank je wel, genoteerd.", "Thank you, noted."));
+      meer.hidden = true; form.reset();
+    }, function () { meld(false); });
   });
+}
+
+/* Goedgekeurde reviews onder een tool tonen (als ze er zijn). */
+function initReviews() {
+  var sectie = document.querySelector("[data-reviews]"), tool = document.body.getAttribute("data-tool");
+  if (!sectie || !tool || !window.fetch) return;
+  fetch("/api/reviews?tool=" + encodeURIComponent(tool)).then(function (r) { return r.ok ? r.json() : []; }).then(function (lijst) {
+    if (!lijst || !lijst.length) return;
+    var ul = sectie.querySelector("[data-reviews-lijst]");
+    lijst.forEach(function (rv) {
+      var li = document.createElement("li"); li.className = "rv-item";
+      var q = document.createElement("blockquote"); q.textContent = rv.tekst; q.lang = rv.taal;
+      var wie = document.createElement("p"); wie.className = "rv-wie";
+      wie.textContent = (rv.nuttig === "ja" ? "👍 " : "") + (rv.naam || t("Anonieme bouwer", "Anonymous builder")) + " · " + new Date(rv.datum).toLocaleDateString(LANG === "en" ? "en-GB" : "nl-NL", { month: "long", year: "numeric" });
+      li.appendChild(q); li.appendChild(wie); ul.appendChild(li);
+    });
+    sectie.hidden = false;
+  }).catch(function () { /* geen reviews: sectie blijft verborgen */ });
 }
 
 /* ============================================================
@@ -372,6 +429,7 @@ if (typeof document !== "undefined") {
     zetJaartal();
     initCookies();
     initFeedback();
+    initReviews();
     initOpkomst();
   });
 }

@@ -11,6 +11,10 @@ Every calculator page explains its formula under "Zo rekenen we" / "How we calcu
 - [Water- en tankadviseur (NL)](https://camperbouwtools.nl/water/) / [Water and tank advisor (EN)](https://camperbouwtools.nl/en/water/): fresh and grey water tank size. 8.5 L per person per day without shower (drink 2, cook 1, dishes 3, hands 2, teeth 0.5), +10 L with a daily shower; tank = L/day × days × 1.10; grey tank ≈ 80% of fresh.
 - [Gewicht- en laadvermogencalculator (NL)](https://camperbouwtools.nl/gewicht/) / [Weight and payload calculator (EN)](https://camperbouwtools.nl/en/weight/): payload = maximum permitted mass − mass in running order (includes 75 kg driver and 90% fuel) − build weight − travellers and luggage (75 kg per person + 75 kg luggage, driver's body weight already included). Category B licence: max 3,500 kg.
 - [Isolatie- en R-waardeadviseur (NL)](https://camperbouwtools.nl/isolatie/) / [Insulation and R-value advisor (EN)](https://camperbouwtools.nl/en/insulation/): R = thickness ÷ λ per layer (PIR 0.022, XPS 0.033, Armaflex 0.034, rock wool 0.035); still air gap per EN ISO 6946, max R 0.18 from 25 mm; U = 1 ÷ (Rsi + R + Rse) with 0.14 roof, 0.17 wall, 0.21 floor. Targets: summer R 1.0, three seasons R 1.5, winter R 2.5.
+- [Standkachel (NL)](https://camperbouwtools.nl/standkachel/) / [Heater (EN)](https://camperbouwtools.nl/en/heater/): heat loss W = (Σ U·A + glass + 0.34 × n × V) × ΔT; diesel 8 kWh heat per litre (Webasto Air Top 2000 STC datasheet); 2 or 4 kW.
+- [Gasflessen (NL)](https://camperbouwtools.nl/gas/) / [Gas bottles (EN)](https://camperbouwtools.nl/en/gas/): grams of propane per day (12.8 kWh/kg) and days per 5 or 11 kg bottle.
+- [Aslast (NL)](https://camperbouwtools.nl/aslast/) / [Axle load (EN)](https://camperbouwtools.nl/en/axle-load/): rear axle += m × x ÷ L, front axle += m × (1 − x ÷ L).
+- Choice guides with pros and cons: [fridge](https://camperbouwtools.nl/en/fridge/), [cooking](https://camperbouwtools.nl/en/cooking/), [bike rack](https://camperbouwtools.nl/en/bike-rack/), [roof layout](https://camperbouwtools.nl/en/roof-layout/).
 
 ## About
 

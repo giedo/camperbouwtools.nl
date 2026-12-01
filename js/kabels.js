@@ -172,8 +172,48 @@ function toonResultaat() {
     t("Zekering binnen ± 15 cm van de pluspool. Controleer de specificatie van je eigen kabel.", "Fuse within ~15 cm of the positive terminal. Check your own cable's specification."),
   ].join("\n");
 
+  laatsteCircuit = { inv: inv, a: a, label: huidigLabel() };
   var res = document.getElementById("resultaten");
   if (res.hidden) toonResultaten(res);
+}
+
+/* ---------- Bouwplan: circuits verzamelen ---------- */
+var laatsteCircuit = null;
+function huidigLabel() {
+  var sel = document.getElementById("preset-select");
+  return sel && sel.value && KABEL_PRESETS[sel.value] ? KABEL_PRESETS[sel.value].label : t("Eigen circuit", "Own circuit") + " " + (Object.keys(((typeof bpData === "function" && bpData("kabels")) || {}).circuits || {}).length + 1);
+}
+function kabelItems(label, a) {
+  var dik = a.kabel.mm2 >= 10;
+  var items = [{ naam: maatTekst(a.kabel.mm2) + t(" mm² kabel", " mm² cable") + (dik ? t(" (rood + zwart)", " (red + black)") : ""), spec: label,
+    zoek: dik ? t("accukabel ", "battery cable ") + maatTekst(a.kabel.mm2) + t(" mm2 vertind", " mm2 tinned") : t("montagekabel ", "automotive wire ") + maatTekst(a.kabel.mm2) + " mm2 12V" }];
+  if (a.zekering) items.push({ naam: a.zekering + t(" A zekering + houder", " A fuse + holder"), spec: label,
+    zoek: a.zekering >= 100 ? t("ANL zekering ", "ANL fuse ") + a.zekering + "A" : a.zekering >= 40 ? t("MEGA zekering ", "MEGA fuse ") + a.zekering + "A" : t("steekzekering houder ", "blade fuse holder ") + a.zekering + "A" });
+  return items;
+}
+function bewaarCircuits(nieuw) {
+  var oud = (typeof bpData === "function" && bpData("kabels")) || {};
+  var circuits = Object.assign({}, oud.circuits || {});
+  nieuw.forEach(function (c) { circuits[c.label] = { mm2: c.a.kabel.mm2, zekering: c.a.zekering, stroom: Math.round(c.a.stroom * 10) / 10 }; });
+  var items = [], kern = [];
+  var alle = Object.keys(circuits);
+  alle.forEach(function (label) {
+    var c = circuits[label];
+    kern.push({ label: label, waarde: maatTekst(c.mm2) + " mm² · " + (c.zekering || "–") + " A" });
+    items = items.concat(kabelItems(label, { kabel: { mm2: c.mm2 }, zekering: c.zekering }));
+  });
+  bpZetTool("kabels", { kern: kern, data: { circuits: circuits }, items: items });
+  var p = document.getElementById("circuits-bewaard");
+  if (p) { p.textContent = alle.length + t(" circuit(s) in je bouwplan: ", " circuit(s) in your build plan: ") + alle.join(", ") + "."; p.hidden = false; }
+}
+/* Circuits die uit het elektra-advies volgen (lengtes zijn aannames voor een middelgrote bus). */
+function elektraPresets(e) {
+  var p = {};
+  if (e.omvormerVa) p["el-omvormer"] = { label: t("Accu → omvormer ", "Battery → inverter ") + e.omvormerVa + " VA", voltage: 12, mode: "vermogen", waarde: e.omvormerVa, lengte: 1.5, drop: 3, omvormer: true };
+  if (e.mppt) p["el-mppt"] = { label: t("MPPT ", "MPPT ") + e.mppt.model + t(" → accu", " → battery"), voltage: 12, mode: "stroom", waarde: e.mppt.A, lengte: 1, drop: 3 };
+  if (e.zonWp) p["el-paneel"] = { label: t("Zonnepanelen → MPPT (", "Solar panels → MPPT (") + e.zonWp + " Wp)", voltage: 12, mode: "stroom", waarde: Math.ceil(e.zonWp / 18 * 10) / 10, lengte: 5, drop: 3 };
+  if (e.dcdcA) p["el-dcdc"] = { label: t("Startaccu → DC-DC ", "Starter battery → DC-DC ") + e.dcdcA + " A", voltage: 12, mode: "stroom", waarde: Math.ceil(e.dcdcA * 1.15), lengte: 5, drop: 3 };
+  return p;
 }
 
 function wisselInvoerVeld() {
@@ -207,10 +247,26 @@ function beginOpnieuw() {
 
 if (typeof document !== "undefined")
 document.addEventListener("DOMContentLoaded", function () {
+  if (!document.getElementById("in-lengte")) return; /* kabels.js draait ook mee op de elektra-pagina (schema) */
   var presetSelect = document.getElementById("preset-select");
+  var e = typeof bpData === "function" ? bpData("elektra") : null;
+  if (e) {
+    var eigen = elektraPresets(e);
+    var groep = document.createElement("optgroup"); groep.label = t("Uit jouw elektra-advies", "From your electrics plan");
+    Object.keys(eigen).forEach(function (k) { KABEL_PRESETS[k] = eigen[k]; var o = document.createElement("option"); o.value = k; o.textContent = eigen[k].label; groep.appendChild(o); });
+    presetSelect.appendChild(groep);
+    bpOverneemKnop(presetSelect.parentNode.insertBefore(document.createElement("div"), presetSelect.nextSibling),
+      t("Reken alle circuits uit mijn elektra-advies uit en bewaar ze", "Work out all circuits from my electrics plan and save them"), function () {
+        bewaarCircuits(Object.keys(eigen).map(function (k) { return { label: eigen[k].label, a: bouwKabelAdvies(eigen[k]) }; }));
+      });
+  }
+  var algemeen = document.createElement("optgroup"); algemeen.label = t("Voorbeelden", "Examples");
   Object.keys(KABEL_PRESETS).forEach(function (k) {
-    var o = document.createElement("option"); o.value = k; o.textContent = KABEL_PRESETS[k].label; presetSelect.appendChild(o);
+    if (/^el-/.test(k)) return;
+    var o = document.createElement("option"); o.value = k; o.textContent = KABEL_PRESETS[k].label; algemeen.appendChild(o);
   });
+  presetSelect.appendChild(algemeen);
+  document.getElementById("btn-bewaar-circuit").addEventListener("click", function () { if (laatsteCircuit) bewaarCircuits([laatsteCircuit]); });
   presetSelect.addEventListener("change", function () { if (presetSelect.value) { pasPresetToe(presetSelect.value); toonResultaat(); } });
   document.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener("change", wisselInvoerVeld); });
   document.getElementById("btn-bereken").addEventListener("click", toonResultaat);

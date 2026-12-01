@@ -1,0 +1,57 @@
+<!--meta
+{
+ "id": "aslast",
+ "type": "tool",
+ "nl": {
+  "path": "/aslast/",
+  "h1": "Aslastcheck",
+  "title": "Aslast camper berekenen: voor- en achteras onder het maximum | Camperbouwtools",
+  "description": "Reken uit hoe je bouw, water, fietsen en bagage zich over voor- en achteras verdelen, en of elke as onder zijn maximum blijft."
+ },
+ "en": {
+  "path": "/en/axle-load/",
+  "h1": "Axle load check",
+  "title": "Campervan axle load calculator: front and rear axle under the limit | Camperbouwtools",
+  "description": "Work out how your build, water, bikes and luggage split over the front and rear axle, and whether each axle stays under its limit."
+ },
+ "scripts": [
+  "/js/aslast.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Aslast&shy;check||Axle load check}}</h1>
+          <p class="tool-lead">{{Onder je MTM blijven is niet genoeg: elke as heeft zijn eigen maximum. Ik verdeel je bouwgewicht over de assen, met de plek waar alles zit.||Staying under your maximum mass isn't enough: each axle has its own limit. I split your build weight over the axles, using where everything sits.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Gewicht op de vooras||Weight on the front axle}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Gewicht op de achteras||Weight on the rear axle}}</span><span class="waarde">kg</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Speling per as||Margin per axle}}</span><span class="waarde">kg</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <div id="aslast-tool"><noscript><p>{{Deze check werkt met JavaScript.||This check needs JavaScript.}}</p></noscript></div>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{De hefboomregel||The lever rule}}</h3>
+          <p class="formule">{{achteras += m × x ÷ L      vooras += m × (1 − x ÷ L)||rear axle += m × x ÷ L      front axle += m × (1 − x ÷ L)}}</p><p>{{x is de afstand achter de vooras, L de wielbasis. Een fietsendrager een meter achter de achteras drukt dus meer dan zijn eigen gewicht op de achteras, en tilt de vooras een stukje op.||x is the distance behind the front axle, L the wheelbase. A bike rack a metre behind the rear axle therefore puts more than its own weight on the rear axle, and lifts the front axle a little.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Maximale aslasten: typeplaatje van de fabrikant.||Maximum axle loads: the manufacturer's type plate.}}</li>
+            <li>{{Fiat Ducato L2: wielbasis 3450 mm (voorbeeld; check je eigen bus).||Fiat Ducato L2: wheelbase 3,450 mm (example; check your own van).}}</li>
+            <li>{{Aannames: lege verdeling 57/43% als je niet gewogen hebt; plekken van de zones (cabine 0,4 m achter de vooras, enz.).||Assumptions: empty split 57/43% if you haven't weighed; zone positions (cab 0.4 m behind the front axle, etc.).}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

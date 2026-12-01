@@ -1,0 +1,27 @@
+<!--meta
+{
+  "id": "beheer",
+  "type": "page",
+  "noindex": true,
+  "nl": { "path": "/beheer/", "h1": "Beheer reviews", "title": "Beheer reviews | Camperbouwtools", "description": "Alleen voor de beheerder." },
+  "en": { "path": "/en/admin/", "h1": "Manage reviews", "title": "Manage reviews | Camperbouwtools", "description": "Admin only." },
+  "scripts": ["/js/beheer.js"]
+}
+-->
+    <section class="tekstpagina wrap" aria-labelledby="tp-kop">
+      <div class="grid12">
+        <div class="kop">
+          <h1 id="tp-kop">{{Reviews beheren||Manage reviews}}</h1>
+          <p style="margin-top:20px">{{Nieuwe reviews wachten hier tot jij ze goedkeurt. Alleen reviews waarvoor de schrijver toestemming gaf, komen na goedkeuring op de site.||New reviews wait here until you approve them. Only reviews whose writer gave permission go on the site after approval.}}</p>
+        </div>
+        <div>
+          <form id="beheer-login" class="veld-groep">
+            <label for="beheer-ww"><span class="label-tekst">{{Wachtwoord||Password}}</span></label>
+            <input type="password" id="beheer-ww" autocomplete="current-password" required>
+            <span class="veld-hint">{{Het wachtwoord stel je in Netlify in als omgevingsvariabele BEHEER_WACHTWOORD.||Set the password in Netlify as the environment variable BEHEER_WACHTWOORD.}}</span>
+            <p style="margin-top:14px"><button type="submit" class="btn-primary">{{Inloggen||Log in}}</button></p>
+          </form>
+          <div id="beheer" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>

@@ -21,9 +21,9 @@ function pakketAh(ah) {
 function kiesMppt(zonWp) {
   var stroomA = (zonWp * 0.85) / 13.2;
   var opties = [
-    { A: 15, model: "75/15", prijs: 64 },
-    { A: 30, model: "100/30", prijs: 128 },
-    { A: 50, model: "100/50", prijs: 179 },
+    { A: 15, model: "75/15", prijs: 64, blue: true },
+    { A: 30, model: "100/30", prijs: 128, blue: true },
+    { A: 50, model: "100/50", prijs: 179, blue: true },
     { A: 60, model: "150/60", prijs: 345 },
     { A: 85, model: "150/85", prijs: 462 },
     { A: 100, model: "150/100", prijs: 525 },
@@ -48,7 +48,7 @@ function kiesDcdc(pakAh) { return pakAh > 150 ? { A: 30, prijs: 231 } : { A: 18,
 
 /* Aantal zonnepanelen + modulegrootte. */
 function kiesPanelen(zonWp) {
-  if (zonWp <= 120) return { n: 1, moduleWp: 100, totaalWp: 100 };
+  if (zonWp <= 115) return { n: 1, moduleWp: 115, totaalWp: 115 };
   if (zonWp <= 175) return { n: 1, moduleWp: 175, totaalWp: 175 };
   var n = Math.ceil(zonWp / 200);
   return { n: n, moduleWp: 200, totaalWp: n * 200 };
@@ -85,8 +85,11 @@ function bouwAdvies(behoefte) {
               "An MPPT controller gets 10 to 30% more out of your panels than PWM, especially in cold weather and low sun. Chosen for about ") +
             mppt.A + t(" A laadstroom voor ", " A charge current for ") + pan.totaalWp + " Wp.",
     tiers: {
-      goed: { naam: t("Budget MPPT ", "Budget MPPT ") + mppt.A + " A", spec: "MPPT · " + mppt.A + " A · 12 V",
-              prijs: afrondPrijs(mppt.prijs * 0.55), zoek: t("MPPT laadregelaar ", "MPPT charge controller ") + mppt.A + "A" },
+      goed: mppt.blue
+        ? { naam: "Victron BlueSolar MPPT " + mppt.model, spec: "MPPT · " + mppt.A + t(" A · zonder Bluetooth", " A · no Bluetooth"),
+            prijs: winkelPrijs("bluesolar-" + mppt.model, afrondPrijs(mppt.prijs * 0.8)), zoek: "Victron BlueSolar MPPT " + mppt.model, sleutel: "bluesolar-" + mppt.model }
+        : { naam: t("Budget MPPT ", "Budget MPPT ") + mppt.A + " A", spec: "MPPT · " + mppt.A + " A · 12 V",
+            prijs: afrondPrijs(mppt.prijs * 0.55), zoek: t("MPPT laadregelaar ", "MPPT charge controller ") + mppt.A + "A" },
       beter: { naam: "Victron SmartSolar " + mppt.model, spec: "MPPT · " + mppt.A + " A · Bluetooth",
               prijs: winkelPrijs("mppt-" + mppt.model, mppt.prijs), zoek: "Victron SmartSolar MPPT " + mppt.model, sleutel: "mppt-" + mppt.model },
       best: { naam: "Victron SmartSolar " + mppt.model, spec: "MPPT · " + mppt.A + " A · Bluetooth",
@@ -99,8 +102,11 @@ function bouwAdvies(behoefte) {
     waarom: pan.n + "× " + pan.moduleWp + " Wp = " + pan.totaalWp + t(" Wp, op je dagbehoefte in het zonnige halfjaar. Rigide panelen met frame blijven koeler en gaan langer mee dan flexibele.",
             " Wp, sized for your daily need in the sunny half of the year. Rigid framed panels run cooler and last longer than flexible ones."),
     tiers: {
-      goed: { naam: pan.n + "× " + pan.moduleWp + t(" Wp monokristallijn (rigide)", " Wp monocrystalline (rigid)"), spec: pan.totaalWp + t(" Wp totaal", " Wp total"),
-              prijs: afrondPrijs(pan.totaalWp * 0.9), zoek: t("zonnepaneel ", "solar panel ") + pan.moduleWp + "W 12V mono" },
+      goed: pan.moduleWp === 200
+        ? { naam: pan.n + "× " + pan.moduleWp + t(" Wp monokristallijn (rigide)", " Wp monocrystalline (rigid)"), spec: pan.totaalWp + t(" Wp totaal", " Wp total"),
+            prijs: afrondPrijs(pan.totaalWp * 0.9), zoek: t("zonnepaneel ", "solar panel ") + pan.moduleWp + "W 12V mono" }
+        : { naam: pan.n + "× Victron BlueSolar " + pan.moduleWp + t(" Wp mono", " Wp mono"), spec: pan.totaalWp + t(" Wp · rigide met frame", " Wp · rigid, framed"),
+            prijs: afrondPrijs(pan.totaalWp * 0.9), zoek: "Victron BlueSolar " + pan.moduleWp + "Wp mono", sleutel: "paneel-victron-" + pan.moduleWp },
       beter: { naam: pan.n + "× " + pan.moduleWp + t(" Wp kwaliteitspaneel", " Wp quality panel"), spec: pan.totaalWp + t(" Wp · hoog rendement · rigide", " Wp · high efficiency · rigid"),
               prijs: afrondPrijs(pan.totaalWp * 1.4), zoek: t("zonnepaneel camper ", "campervan solar panel ") + pan.moduleWp + "W" },
       best: { naam: pan.n + "× " + pan.moduleWp + t(" Wp back-contact (rigide)", " Wp back-contact (rigid)"), spec: pan.totaalWp + t(" Wp · ± 23% rendement · beter bij schaduw", " Wp · ± 23% efficiency · better in shade"),
@@ -117,8 +123,11 @@ function bouwAdvies(behoefte) {
       waarom: t("Gedimensioneerd op je zwaarste 230V-apparaat plus aanloopstroom (± ", "Sized for your heaviest 230 V appliance plus start-up current (about ") +
               behoefte.omvormerW + t(" W piek).", " W peak)."),
       tiers: {
-        goed: { naam: t("Budget zuivere sinus ", "Budget pure sine ") + omv.va + " VA", spec: omv.va + t(" VA · 12 V · zuivere sinus", " VA · 12 V · pure sine"),
-                prijs: afrondPrijs(omv.prijs * 0.5), zoek: t("zuivere sinus omvormer 12V ", "pure sine inverter 12V ") + omv.va + "W" },
+        goed: omv.va <= 800
+          ? { naam: t("Edecoa zuivere sinus 1000 W", "Edecoa pure sine 1000 W"), spec: t("1000 W continu · 2000 W piek · 12 V", "1000 W continuous · 2000 W peak · 12 V"),
+              prijs: 190, zoek: "Edecoa zuivere sinus omvormer 1000W 12V", sleutel: "edecoa-1000" }
+          : { naam: t("Budget zuivere sinus ", "Budget pure sine ") + omv.va + " VA", spec: omv.va + t(" VA · 12 V · zuivere sinus", " VA · 12 V · pure sine"),
+              prijs: afrondPrijs(omv.prijs * 0.5), zoek: t("zuivere sinus omvormer 12V ", "pure sine inverter 12V ") + omv.va + "W" },
         beter: { naam: naam, spec: spec, prijs: winkelPrijs(sleutel, omv.prijs), zoek: naam, sleutel: sleutel },
         best: { naam: naam, spec: spec, prijs: winkelPrijs(sleutel, omv.prijs), zoek: naam, sleutel: sleutel },
       },
@@ -135,7 +144,8 @@ function bouwAdvies(behoefte) {
       tiers: {
         goed: { naam: t("Budget B2B-lader ", "Budget B2B charger ") + dc.A + " A", spec: dc.A + " A · 12 V → 12 V",
                 prijs: afrondPrijs(dc.prijs * 0.7), zoek: t("DC-DC lader 12V ", "DC-DC charger 12V ") + dc.A + "A" },
-        beter: { naam: "Victron Orion-Tr Smart 12/12-" + dc.A, spec: dc.A + t(" A · Bluetooth · niet-geïsoleerd", " A · Bluetooth · non-isolated"),
+        /* De Smart 12/12-18 bestaat alleen geïsoleerd; de 30 A ook niet-geïsoleerd (bol.com-listings, nov 2026). */
+        beter: { naam: "Victron Orion-Tr Smart 12/12-" + dc.A + (dc.A === 18 ? t(" (geïsoleerd)", " (isolated)") : ""), spec: dc.A + (dc.A === 18 ? t(" A · Bluetooth · geïsoleerd", " A · Bluetooth · isolated") : t(" A · Bluetooth · niet-geïsoleerd", " A · Bluetooth · non-isolated")),
                 prijs: winkelPrijs("orion-" + dc.A, dc.prijs), zoek: "Victron Orion-Tr Smart 12/12-" + dc.A, sleutel: "orion-" + dc.A },
         best: { naam: "Victron Orion-Tr Smart 12/12-" + dc.A + t(" (geïsoleerd)", " (isolated)"), spec: dc.A + t(" A · Bluetooth · geïsoleerd", " A · Bluetooth · isolated"),
                 prijs: winkelPrijs("orion-" + dc.A + "-isolated", afrondPrijs(dc.prijs * 1.2)), zoek: "Victron Orion-Tr Smart isolated 12/12-" + dc.A, sleutel: "orion-" + dc.A + "-isolated" },

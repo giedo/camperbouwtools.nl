@@ -88,7 +88,7 @@ function bouwIsolatieAdvies(b) {
       beter: { naam: t("PIR-platen ", "PIR boards ") + pir + " mm", spec: formatGetal(m2wd, 1) + t(" m² · λ 0,022 · aluminium toplaag", " m² · λ 0.022 · foil faced"),
               prijs: afrondPrijsI(m2wd * (pir / 10) * 3.5), zoek: t("PIR isolatieplaat ", "PIR insulation board ") + pir + "mm" },
       best: { naam: "Armaflex AF/XG " + arma.spec.split(" ·")[0], spec: formatGetal(m2wd, 1) + " m² · " + arma.spec,
-              prijs: afrondPrijsI(m2wd * arma.mm * 0.65), zoek: "Armaflex " + Math.min(arma.mm, 50) + "mm", sleutel: arma.mm === 19 ? "armaflex-19-rol" : null },
+              prijs: afrondPrijsI(m2wd * arma.mm * 0.65), zoek: "Armaflex " + Math.min(arma.mm, 50) + "mm", sleutel: arma.mm === 19 ? "armaflex-19-rol" : arma.mm === 32 ? "armaflex-32" : null },
     },
   });
   c.push({
@@ -105,7 +105,7 @@ function bouwIsolatieAdvies(b) {
     waarom: t("Naden en kieren zijn warmtelekken en condensplekken: goed afplakken telt bijna net zo zwaar als de platen zelf.", "Seams and gaps leak heat and collect condensation: taping them properly matters almost as much as the boards."),
     tiers: {
       goed: { naam: t("Contactlijm (spuitbus)", "Contact adhesive (spray)"), spec: t("voor EPS- en XPS-platen", "for EPS and XPS boards"), prijs: 15, zoek: t("contactlijm spuitbus isolatie", "spray contact adhesive insulation") },
-      beter: { naam: t("Contactlijm + aluminiumtape", "Contact adhesive + aluminium tape"), spec: t("naden dampdicht afplakken", "seal seams vapour-tight"), prijs: 35, zoek: t("aluminium tape isolatie 50mm", "aluminium foil tape 50mm") },
+      beter: { naam: t("Contactlijm + tesa-aluminiumtape 50 mm", "Contact adhesive + tesa aluminium tape 50 mm"), spec: t("naden dampdicht afplakken (link: de tape)", "seal seams vapour-tight (link: the tape)"), prijs: 35, zoek: "tesa aluminiumtape 50mm", sleutel: "tesa-alutape-50" },
       best: { naam: t("Armaflex-tape 50 mm + reiniger", "Armaflex tape 50 mm + cleaner"), spec: t("dampdicht, zonder naden", "vapour-tight, no gaps"), prijs: 40, zoek: "Armaflex tape 50mm", sleutel: "armaflex-tape" },
     },
   });
@@ -220,6 +220,14 @@ function toonAdvies() {
   document.getElementById("advies-meldingen").innerHTML = m;
   document.getElementById("tier-grid").innerHTML = rendeerPakketten(advies);
   vulWaaromLijst(document.getElementById("waarom-lijst"), advies.componenten);
+  if (typeof bpKoppelPakketten === "function") {
+    var U = {}; DELEN.forEach(function (d) { U[d] = delen[d] ? Math.round(delen[d].U * 100) / 100 : null; });
+    bpKoppelPakketten("isolatie", advies, {
+      kern: [{ label: t("Seizoen", "Season"), waarde: s.naam }].concat(DELEN.filter(function (d) { return delen[d]; }).map(function (d) { return { label: DEEL_LABEL[d], waarde: "R " + formatGetal(delen[d].R, 2) }; })),
+      data: { seizoen: gekozenSeizoen(), busgrootte: document.querySelector('input[name="busgrootte"]:checked').value, m2: g.m2, U: U, doelR: doelR },
+      kgVan: function (c) { return { wanddak: Math.round((g.m2.wand + g.m2.dak) * 1.2), vloer: Math.round(g.m2.vloer * 1.0), bevestiging: 1 }[c.sleutel] || 0; },
+    });
+  }
 
   var r = [t("CAMPER-ISOLATIEADVIES — camperbouwtools.nl", "CAMPER INSULATION PLAN — camperbouwtools.nl"), "",
     t("Seizoen:  ", "Season:   ") + s.naam + " (R ≥ " + formatGetal(doelR, 1) + ")", "Bus:      ".replace("Bus", t("Bus", "Van")) + g.naam, ""];
@@ -267,6 +275,10 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   wizard.init();
   activeerTab("wand");
+  var gw = typeof bpData === "function" ? bpData("gewicht") : null;
+  var bb = typeof bpBus === "function" ? bpBus() : null;
+  if (bb && bb.klasse) gw = { voertuig: bb.klasse };
+  if (gw && gw.voertuig && document.querySelector('input[name="busgrootte"][value="' + gw.voertuig + '"]')) document.querySelector('input[name="busgrootte"][value="' + gw.voertuig + '"]').checked = true;
   document.getElementById("btn-opnieuw").addEventListener("click", beginOpnieuw);
   koppelKopieerKnop("btn-kopieer", "kopieer-status", function () { return laatsteSamenvatting; });
 });

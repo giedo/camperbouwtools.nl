@@ -29,7 +29,7 @@
         <div class="vouw" style="left:25%" aria-hidden="true"></div><div class="vouw" style="left:50%" aria-hidden="true"></div><div class="vouw" style="left:75%" aria-hidden="true"></div><div class="vouw vouw--h" aria-hidden="true"></div>
 
         <nav class="index index--kaart" aria-label="{{Rekentools||Calculators}}">
-          <a href="{{link:elektra}}">{{Elektra||Electrics}}</a><a href="{{link:kabels}}">{{Kabels||Cables}}</a><a href="{{link:water}}">Water</a><a href="{{link:gewicht}}">{{Gewicht||Weight}}</a><a href="{{link:isolatie}}">{{Isolatie||Insulation}}</a><a class="taal" href="{{=alt_path}}" hreflang="{{=alt_lang}}" lang="{{=alt_lang}}">{{English||Nederlands}}</a>
+          <a href="#route">{{Bouwroute||Build route}}</a><a href="{{link:mijn-bouw}}">{{Mijn bouw||My build}} <span class="nav-teller" data-bouwplan-aantal hidden></span></a><a class="taal" href="{{=alt_path}}" hreflang="{{=alt_lang}}" lang="{{=alt_lang}}">{{English||Nederlands}}</a>
         </nav>
 
         <header class="kartouche kader">
@@ -86,7 +86,7 @@
 
     <section class="sectie wrap" aria-labelledby="tools-kop">
       <div class="sectie-kop">
-        <h2 id="tools-kop" class="opkomst">{{Legenda: vijf rekentools||Legend: five calculators}}</h2>
+        <h2 id="tools-kop" class="opkomst">{{Legenda: de rekentools||Legend: the calculators}}</h2>
         <p class="opkomst" style="--d:1">{{Elke tool eindigt in een getal met een eenheid: Ah, mm², liters, kilo's, R. De watertool zet je liters om in kilo's, zodat je ze in de gewichtstool kunt meetellen.||Each calculator ends in a number with a unit: Ah, mm², litres, kilos, R. The water calculator turns your litres into kilos, so you can count them in the weight calculator.}}</p>
       </div>
       <div class="toolslegenda kader opkomst">
@@ -110,26 +110,22 @@
           <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 44C14 20 28 10 36 10s22 10 32 34" fill="#dce8d3" stroke="#161616" stroke-width="3"/><path d="M14 44C20 30 28 22 36 22s16 8 22 22M26 44c3-8 6-12 10-12s7 4 10 12" fill="none" stroke="#7b7768" stroke-width="2"/></svg>
           <div><h3>{{Isolatie &amp; R-waarde||Insulation &amp; R-value}}</h3><p>{{De R-waarde van wand, dak en vloer, laag voor laag, tegen het doel van je seizoen.||The R-value of walls, roof and floor, layer by layer, against your season's target.}}</p><div class="geeft">R · U · mm</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
         </a>
-        <div class="tool-regel tool-regel--binnenkort">
-          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 24H68" stroke="#7b7768" stroke-width="10" stroke-dasharray="10 8"/></svg>
-          <div><h3>{{Standkachel, aslast, gas||Heater, axle load, LPG}}</h3><p>{{In aanleg. De kachel-tool rekent straks met het warmteverlies uit je isolatie.||Under construction. The heater tool will use the heat loss from your insulation.}}</p></div><span class="open">{{In aanleg||Planned}}</span>
-        </div>
+        <a class="tool-regel" href="#route">
+          <svg class="symbool" viewBox="0 0 72 48" aria-hidden="true"><path d="M4 24H68" stroke="#161616" stroke-width="14"/><path d="M4 24H68" stroke="#d7301f" stroke-width="8"/><path d="M8 24H64" stroke="#ffd34d" stroke-width="2" stroke-dasharray="6 6"/><rect x="28" y="14" width="16" height="20" fill="#fbfaf5" stroke="#161616" stroke-width="3"/></svg>
+          <div><h3>{{Plus zeven keuzehulpen||Plus seven choice guides}}</h3><p>{{Fietsendrager, standkachel, koelkast, koken, gasflessen, dakindeling en aslast. Elk met de voor- en nadelen naast elkaar, en ze rekenen door met wat je al koos.||Bike rack, heater, fridge, cooking, gas bottles, roof layout and axle load. Each with the pros and cons side by side, and they build on what you already chose.}}</p><div class="geeft">{{keuze · kW · kg||choice · kW · kg}}</div></div><span class="open"><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></span>
+        </a>
       </div>
     </section>
 
-    <section class="sectie wrap" aria-labelledby="etappe-kop">
+    <section class="sectie wrap" id="route" aria-labelledby="etappe-kop">
       <div class="sectie-kop">
         <h2 id="etappe-kop" class="opkomst">{{Je bouw in vijf etappes||Your build in five stages}}</h2>
-        <p class="opkomst" style="--d:1">{{Denk eerst je inrichting helemaal door, voordat je ook maar iets bouwt: die bepaalt waar accu, tanks en kabels komen. Daarna werk je van buiten naar binnen. Begin met wat later niet meer kan: je gewichtsbudget en de isolatie achter de wanden.||Think your layout through before you build anything: it decides where the battery, tanks and cables go. Then work from the outside in. Start with what cannot change later: your weight budget and the insulation behind the walls.}}</p>
+        <p class="opkomst" style="--d:1">{{Denk eerst je inrichting helemaal door, voordat je ook maar iets bouwt: die bepaalt waar accu, tanks en kabels komen. Daarna werk je van buiten naar binnen. Volg je de route, dan neemt elke tool over wat je al koos, en staat aan het eind je hele boodschappenlijst klaar in <a href="{{link:mijn-bouw}}">Mijn bouw</a>.||Think your layout through before you build anything: it decides where the battery, tanks and cables go. Then work from the outside in. Follow the route and every tool picks up what you already chose; at the end your whole shopping list is waiting in <a href="{{link:mijn-bouw}}">My build</a>.}}</p>
       </div>
       <div class="etappes">
         <div class="etappes-weg" aria-hidden="true"></div>
         <ol>
-          <li class="etappe opkomst" style="--d:0"><span class="afrit" aria-hidden="true">1</span><h3>{{Gewicht||Weight}}</h3><p>{{Een L2H2-bus van 3500 kg heeft ± 1400 kg laadvermogen; een complete bouw neemt daar al snel een kwart van.||A 3,500 kg L2H2 van has about 1,400 kg of payload; a full build easily takes a quarter of it.}}</p><a href="{{link:gewicht}}">{{Naar gewicht||To weight}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
-          <li class="etappe opkomst" style="--d:1"><span class="afrit" aria-hidden="true">2</span><h3>{{Isolatie||Insulation}}</h3><p>{{Verdwijnt achter de wandpanelen. Kies nu de dikte die je seizoen en bestemming vragen.||Disappears behind the wall panels. Pick the thickness your season and destination need now.}}</p><a href="{{link:isolatie}}">{{Naar isolatie||To insulation}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
-          <li class="etappe opkomst" style="--d:2"><span class="afrit" aria-hidden="true">3</span><h3>{{Elektra||Electrics}}</h3><p>{{Je apparaten bepalen de accu, je bestemming bepaalt de zonnepanelen.||Your appliances decide the battery, your destination decides the solar.}}</p><a href="{{link:elektra}}">{{Naar elektra||To electrics}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
-          <li class="etappe opkomst" style="--d:3"><span class="afrit" aria-hidden="true">4</span><h3>{{Kabels||Cables}}</h3><p>{{Liggen de stromen vast, dan reken je per circuit kabel en zekering uit, vóór de panelen dichtgaan.||Once the currents are known, size wire and fuse per circuit, before the panels go on.}}</p><a href="{{link:kabels}}">{{Naar kabels||To cables}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
-          <li class="etappe opkomst" style="--d:4"><span class="afrit" aria-hidden="true">5</span><h3>Water</h3><p>{{Tanks komen als laatste: het zwaarste wat je per reis anders laadt. Check daarna je gewicht nog één keer.||Tanks come last: the heaviest thing you load differently each trip. Check your weight once more.}}</p><a href="{{link:water}}">{{Naar water||To water}} <svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></li>
+{{etappes}}
         </ol>
       </div>
     </section>

@@ -1,0 +1,69 @@
+<!--meta
+{
+ "id": "koelkast",
+ "type": "tool",
+ "nl": {
+  "path": "/koelkast/",
+  "h1": "Koelkastkeuzehulp",
+  "title": "Welke koelkast in je camper? Compressor of absorptie | Camperbouwtools",
+  "description": "Kies tussen compressorkoelkast, koelbox, absorptiekoelkast of passieve koelbox, met voor- en nadelen en het verbruik in Wh per dag voor je accu."
+ },
+ "en": {
+  "path": "/en/fridge/",
+  "h1": "Fridge choice guide",
+  "title": "Which fridge for your campervan? Compressor or absorption | Camperbouwtools",
+  "description": "Choose between compressor fridge, cool box, absorption fridge or passive cool box, with pros and cons and the daily Wh use for your battery."
+ },
+ "scripts": [
+  "/js/keuzehulp.js",
+  "/js/koelkast.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Koelkast&shy;keuzehulp||Fridge choice guide}}</h1>
+          <p class="tool-lead">{{Compressor, koelbox of absorptie? Vertel hoe je reist en ik zet de opties met hun voor- en nadelen naast elkaar. Het verbruik gaat mee naar je elektra-advies.||Compressor, cool box or absorption? Tell me how you travel and I'll put the options side by side with their pros and cons. The power use goes into your electrics plan.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Welk type bij je past||Which type suits you}}</span><span class="waarde">✓</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Hoeveel liter||How many litres}}</span><span class="waarde">L</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Verbruik voor je accu||Use for your battery}}</span><span class="waarde">Wh</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Gas per dag (absorptie)||Gas per day (absorption)}}</span><span class="waarde">g</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw situatie||Your situation}}</h2>
+        <p class="wizard-stap-uitleg">{{Beantwoord de vragen; de opties hieronder schuiven direct mee. Wat al in je bouwplan staat, heb ik vast ingevuld.||Answer the questions; the options below update straight away. What's already in your build plan is filled in for you.}}</p>
+        <div id="kh-vragen"><noscript><p>{{Deze keuzehulp werkt met JavaScript.||This choice guide needs JavaScript.}}</p></noscript></div>
+        <div id="kh-uitkomst" aria-live="polite"></div>
+        <section class="advies-sectie">
+          <h3>{{Je opties naast elkaar||Your options side by side}}</h3>
+          <div class="optie-grid" id="kh-opties"></div>
+          <p class="prijs-disclaimer">{{Prijzen en gewichten zijn indicatief (prijspeil 2026). Productlinks zijn affiliate-links: koop je via zo'n link, dan krijg ik mogelijk een kleine commissie, zonder meerkosten voor jou.||Prices and weights are indicative (2026 level). Product links are affiliate links: if you buy through one, I may earn a small commission at no extra cost to you.}} <a href="{{link:disclaimer}}">Disclaimer</a>.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Compressor of absorptie||Compressor or absorption}}</h3>
+          <p>{{Een compressorkoelkast werkt als die thuis: zuinig op 12 volt en hij koelt ook bij hitte door. Een absorptiekoelkast koelt met warmte, van een gasvlam of een verwarmingselement. Op gas is hij off-grid handig, op 12 volt trekt hij veel stroom en draait hij alleen tijdens het rijden.||A compressor fridge works like the one at home: efficient on 12 volts, and it keeps cooling in the heat. An absorption fridge cools using heat, from a gas flame or a heating element. On gas it's handy off-grid; on 12 volts it draws a lot of current and only runs while driving.}}</p>
+          <h3>{{Verbruik||Consumption}}</h3>
+          <p class="formule">{{Wh per dag = 45 W × 8 uur (bij hitte 11 uur)||Wh per day = 45 W × 8 hours (11 hours in the heat)}}</p><p>{{Een compressor van ± 45 W slaat niet de hele dag aan, maar ongeveer 40 procent van de tijd. Dat is dezelfde aanname als in de elektra-tool, zodat de getallen op elkaar aansluiten.||A ± 45 W compressor doesn't run all day, but about 40 percent of the time. That's the same assumption as in the electrics tool, so the numbers line up.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Elektra-tool van deze site: 45 W compressor, ± 40% looptijd.||This site's electrics tool: 45 W compressor, ± 40% duty cycle.}}</li>
+            <li>{{Productgegevens (inhoud, prijs) van de bol.com-pagina's, november 2026.||Product data (volume, price) from the bol.com pages, November 2026.}}</li>
+            <li>{{Gasverbruik absorptiekoelkast: aanname van ± 300 g per etmaal; verschilt per model.||Absorption fridge gas use: assumption of ± 300 g per day; differs per model.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

@@ -22,6 +22,8 @@ const SITE = "https://camperbouwtools.nl";
 const LANGS = ["nl", "en"];
 const STATIC = ["css", "js", "assets", "favicon.svg"];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const ROUTE = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "route.json"), "utf8"));
+const ROUTE_VOLGORDE = ROUTE.etappes.flatMap((e) => e.tools);
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -29,7 +31,7 @@ const stripTags = (s) => String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").
 
 function bilingual(html, lang) {
   // {{ nl || en }} — niet-gretig, zodat meerdere blokken per regel kunnen.
-  return html.replace(/\{\{(?!=|link:|nav:|faq\}\}|kaart|opties:)([\s\S]*?)\|\|([\s\S]*?)\}\}/g, (_, nl, en) =>
+  return html.replace(/\{\{(?!=|link:|nav:|faq\}\}|kaart|opties:|routebalk|volgende|etappes)([\s\S]*?)\|\|([\s\S]*?)\}\}/g, (_, nl, en) =>
     (lang === "nl" ? nl : en).trim()
   );
 }
@@ -166,6 +168,51 @@ function bestemmingOpties(lang, gekozen) {
   return ZON.bestemmingen.map((b) => `<option value="${b.id}"${b.id === gekozen ? " selected" : ""}>${lang === "nl" ? b.nl : b.en}</option>`).join("");
 }
 
+/* ---------- bouwroute: routebalk bovenaan elke tool, volgende stap onderaan ---------- */
+const PIJL = '<svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg>';
+function routebalk(lang, routes, hier) {
+  const etappes = ROUTE.etappes.map((e, i) => {
+    const actief = e.tools.includes(hier);
+    const tools = e.tools.map((id) =>
+      `<li data-route-tool="${id}"><a href="${routes[id][lang]}"${id === hier ? ' aria-current="page"' : ""}>${ROUTE.tools[id][lang]}</a></li>`).join("");
+    return `<li class="rb-etappe${actief ? " is-hier" : ""}" data-route-etappe="${e.id}"><span class="rb-nr" aria-hidden="true">${i + 1}</span>` +
+      `<span class="rb-naam">${e[lang]} <span class="rb-tel" data-route-tel></span></span><ol class="rb-tools">${tools}</ol></li>`;
+  }).join("");
+  return `<nav class="routebalk wrap" aria-label="${lang === "nl" ? "Bouwroute" : "Build route"}"><ol class="rb-etappes">${etappes}</ol>` +
+    `<p class="rb-voet"><span data-route-voortgang></span> <a href="${routes["mijn-bouw"][lang]}">${lang === "nl" ? "Mijn bouw" : "My build"} ${PIJL}</a></p></nav><div class="wrap" id="route-poort"></div>`;
+}
+function volgendeStap(lang, routes, hier) {
+  const i = ROUTE_VOLGORDE.indexOf(hier);
+  if (i < 0) return "";
+  const volgende = ROUTE_VOLGORDE[i + 1];
+  const etappe = ROUTE.etappes.find((e) => e.tools.includes(volgende || ""));
+  const doel = volgende ? routes[volgende][lang] : routes["mijn-bouw"][lang];
+  const naam = volgende ? ROUTE.tools[volgende][lang] : (lang === "nl" ? "Mijn bouw" : "My build");
+  const uitleg = volgende ? (etappe.tools[0] === volgende ? etappe.uitleg[lang] : "")
+    : (lang === "nl" ? "Je hebt de hele route gehad. Je keuzes en je boodschappenlijst staan bij elkaar." : "You have done the whole route. Your choices and shopping list are in one place.");
+  return `<section class="volgende-stap wrap" aria-labelledby="vs-kop"><div class="vs-kaart"><p class="vs-label">${lang === "nl" ? "Volgende op je route" : "Next on your route"}</p>` +
+    `<h2 id="vs-kop"><a href="${doel}">${naam} ${PIJL}</a></h2>${uitleg ? `<p>${uitleg}</p>` : ""}` +
+    `<p class="vs-mijnbouw">${lang === "nl" ? "Je keuzes gaan automatisch mee naar" : "Your choices go automatically to"} <a href="${routes["mijn-bouw"][lang]}">${lang === "nl" ? "Mijn bouw" : "My build"}</a>.</p></div></section>`;
+}
+function routeData(lang, routes) {
+  return "/* GEGENEREERD uit src/route.json */\nvar CBT_ROUTE = " + JSON.stringify({
+    etappes: ROUTE.etappes.map((e) => ({ id: e.id, nl: e.nl, en: e.en, tools: e.tools })),
+    tools: ROUTE.tools, nodig: ROUTE.nodig,
+    paden: Object.fromEntries(Object.entries(routes).map(([id, r]) => [id, r[lang]])),
+  }) + ";\n";
+}
+function etappesHome(lang, routes) {
+  return ROUTE.etappes.map((e, i) =>
+    `<li class="etappe opkomst" style="--d:${i}"><span class="afrit" aria-hidden="true">${i + 1}</span><h3>${e[lang]}</h3><p>${e.uitleg[lang]}</p>` +
+    `<ul class="etappe-tools">${e.tools.map((id) => `<li data-route-tool="${id}"><a href="${routes[id][lang]}">${ROUTE.tools[id][lang]} ${PIJL}</a></li>`).join("")}</ul></li>`).join("\n");
+}
+
+/* ---------- reviews: goedgekeurde ervaringen, geladen via /api/reviews ---------- */
+function reviewsBlok(lang) {
+  return `<section class="reviews wrap" aria-labelledby="rv-kop" data-reviews hidden><div class="grid12"><div class="kop"><h2 id="rv-kop">${lang === "nl" ? "Wat bouwers zeggen" : "What builders say"}</h2>` +
+    `<p class="rv-noot">${lang === "nl" ? "Ervaringen van bezoekers. Ik lees ze voordat ze hier verschijnen." : "Visitors' experiences. I read them before they appear here."}</p></div><ul class="rv-lijst" data-reviews-lijst></ul></div></section>`;
+}
+
 /* ---------- render ---------- */
 function render(layout, page, lang, routes) {
   const m = page.meta, L = m[lang];
@@ -186,10 +233,17 @@ function render(layout, page, lang, routes) {
     jsonld: jsonLd(page, lang, routes),
     scripts: (m.scripts || []).map((s) => `<script src="${s}" defer></script>`).join("\n  "),
     feedback: m.type === "tool" ? fs.readFileSync(path.join(ROOT, "src", "feedback.html"), "utf8") : "",
+    data_tool: m.type === "tool" ? m.id : "",
+    robots: m.noindex ? '<meta name="robots" content="noindex">' : "",
+    routebalk: m.type === "tool" ? routebalk(lang, routes, m.id) : "",
+    volgende: m.type === "tool" ? volgendeStap(lang, routes, m.id) : "",
   };
 
   let html = layout.replace("{{content}}", page.body);
   html = html.replace("{{feedback}}", vars.feedback);
+  html = html.replace("{{reviews}}", m.type === "tool" ? reviewsBlok(lang) : "");
+  html = html.replace("{{routebalk}}", vars.routebalk).replace("{{volgende}}", vars.volgende);
+  html = html.replace("{{etappes}}", () => etappesHome(lang, routes));
   html = html.replace(/\{\{faq\}\}/g, m.faq ? faqHtml(m.faq, lang) : "");
   html = html.replace("{{kaart}}", () => kaartSvg(lang));
   html = html.replace(/\{\{kaart-klein\}\}/g, () => kaartSvg(lang, { klein: true }));
@@ -203,7 +257,7 @@ function render(layout, page, lang, routes) {
     if (!routes[id]) throw new Error(`${page.file}: onbekende link ${id}`);
     return routes[id][lang];
   });
-  html = html.replace(/\{\{nav:([\w-]+)\}\}/g, (_, id) => (id === m.id ? ' aria-current="page"' : ""));
+  html = html.replace(/\{\{nav:([\w-]+)\}\}/g, (_, id) => (id === m.id || (id === "route" && m.type === "tool") ? ' aria-current="page"' : ""));
   html = bilingual(html, lang);
 
   const rest = html.match(/\{\{[\s\S]{0,40}/);
@@ -247,6 +301,7 @@ for (const page of pages) {
   }
 }
 for (const s of STATIC) copy(path.join(ROOT, s), path.join(DIST, s));
+for (const lang of LANGS) fs.writeFileSync(path.join(DIST, "js", `route-data.${lang}.js`), routeData(lang, routes));
 for (const f of fs.readdirSync(path.join(ROOT, "src", "root"))) copy(path.join(ROOT, "src", "root", f), path.join(DIST, f));
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap(pages));
 fs.writeFileSync(path.join(DIST, "js", "zonuren-data.js"),

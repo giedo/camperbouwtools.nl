@@ -1,0 +1,59 @@
+<!--meta
+{
+ "id": "indeling",
+ "type": "tool",
+ "nl": {
+  "path": "/indeling/",
+  "h1": "Indelingsplanner",
+  "title": "Camper indeling maken: plattegrond van je bus op schaal | Camperbouwtools",
+  "description": "Sleep bed, keuken, koelkast, tanks en accu op een plattegrond van je eigen bus. Met controle op gangpad, schuifdeur en wielkasten, en de gewichtsverdeling voor je aslast."
+ },
+ "en": {
+  "path": "/en/layout/",
+  "h1": "Layout planner",
+  "title": "Campervan layout planner: a to-scale floor plan of your van | Camperbouwtools",
+  "description": "Drag bed, kitchen, fridge, tanks and battery onto a floor plan of your own van. With checks on aisle, sliding door and wheel arches, and the weight distribution for your axle loads."
+ },
+ "scripts": [
+  "/js/indeling.js"
+ ]
+}
+-->
+    <header class="tool-kop">
+      <div class="wrap">
+        <div class="tool-kartouche kader">
+          <h1>{{Indelings&shy;planner||Layout planner}}</h1>
+          <p class="tool-lead">{{Denk je indeling door voordat je iets bouwt: die bepaalt waar accu, tanks en kabels komen. Sleep alles op een plattegrond van je eigen bus, op schaal.||Think your layout through before you build anything: it decides where the battery, tanks and cables go. Drag everything onto a to-scale floor plan of your own van.}}</p>
+        </div>
+        <aside class="tool-geeft" aria-label="{{Wat je krijgt||What you get}}">
+          <h2>{{Wat je krijgt||What you get}}</h2>
+            <div class="leg"><span class="symbool" style="background:var(--snelweg)"></span><span class="uitleg">{{Plattegrond op schaal||To-scale floor plan}}</span><span class="waarde">cm</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--inkt)"></span><span class="uitleg">{{Smalste gangpad||Narrowest aisle}}</span><span class="waarde">cm</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--zon-3)"></span><span class="uitleg">{{Waarschuwingen||Warnings}}</span><span class="waarde">!</span></div>
+            <div class="leg"><span class="symbool" style="background:var(--eweg)"></span><span class="uitleg">{{Plek per blok voor je aslast||Position per block for your axle load}}</span><span class="waarde">↔</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="tool-werk wrap" aria-label="{{Keuzehulp||Choice guide}}">
+      <div class="tool-paneel kader">
+        <h2 class="wizard-stap-titel">{{Jouw indeling||Your layout}}</h2>
+        <div id="indeling-tool"><noscript><p>{{Deze planner werkt met JavaScript.||This planner needs JavaScript.}}</p></noscript></div>
+      </div>
+    </section>
+
+    <section class="tool-uitleg wrap" aria-labelledby="uitleg-kop">
+      <div class="grid12">
+        <div class="kop"><h2 id="uitleg-kop">{{Zo kies en reken ik||How I choose and calculate}}</h2></div>
+        <div class="uitleg-tekst">
+          <h3>{{Zo werkt de planner||How the planner works}}</h3>
+          <p>{{Je ziet je laadruimte van bovenaf: links de cabine, boven de schuifdeur (rechts in de rijrichting), onder de bestuurderskant. Blokken klikken vast op een raster van 5 cm. Met het toetsenbord kies je een blok met Tab, verplaats je het met de pijltjes en draai je het met R.||You see your load space from above: the cab on the left, the sliding door at the top (right-hand side), the driver's side at the bottom. Blocks snap to a 5 cm grid. With the keyboard, pick a block with Tab, move it with the arrows and rotate it with R.}}</p><p>{{Koelkast, watertank en accu krijgen de maat en het gewicht van wat je in de andere tools koos. Elk blok krijgt een plek mee, zodat de aslast-tool niet met een grove zone rekent maar met waar het echt staat.||Fridge, water tank and battery get the size and weight of what you chose in the other tools. Each block carries its position, so the axle-load tool doesn't use a rough zone but where it really sits.}}</p>
+          <h3>{{Bronnen en aannames||Sources and assumptions}}</h3>
+          <ul class="bronnenlijst">
+            <li>{{Laadruimtematen per bus: zie de bronnen op de gewichtstool.||Load space per van: see the sources on the weight tool.}}</li>
+            <li>{{Aannames: schuifdeuropening 110 cm, wielkast 90 cm lang, achteras 75–110 cm voor de achterdeur, gangpad minstens 50 cm (mijn vuistregel).||Assumptions: sliding door opening 110 cm, wheel arch 90 cm long, rear axle 75–110 cm in front of the rear door, aisle at least 50 cm (my rule of thumb).}}</li>
+            <li>{{Watertank: 30 cm hoog aangenomen, de liters bepalen het vloeroppervlak.||Water tank: assumed 30 cm tall, the litres set the floor area.}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>

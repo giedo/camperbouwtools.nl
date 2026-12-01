@@ -6,6 +6,7 @@
   <title>{{=title}}</title>
   <meta name="description" content="{{=description}}">
   <link rel="canonical" href="{{=canonical}}">
+  {{=robots}}
   <link rel="alternate" hreflang="nl" href="{{=url_nl}}">
   <link rel="alternate" hreflang="en" href="{{=url_en}}">
   <link rel="alternate" hreflang="x-default" href="{{=url_nl}}">
@@ -25,7 +26,7 @@
   <script>document.documentElement.classList.add("js")</script>
   {{=jsonld}}
 </head>
-<body class="{{=body_class}} page-{{=page_id}}">
+<body class="{{=body_class}} page-{{=page_id}}" data-tool="{{=data_tool}}">
   <div class="cookie" id="cookie" role="region" aria-labelledby="cookie-kop" hidden>
     <p class="cookie-tekst"><b id="cookie-kop">{{Cookies? Alleen met jouw ja.||Cookies? Only if you say yes.}}</b> {{Zonder toestemming volgt niets je; met "Accepteren" tel ik anoniem welke tools gebruikt worden.||Without consent nothing tracks you; with "Accept" I count anonymously which tools get used.}} <a href="{{link:cookies}}">{{Meer over cookies||More about cookies}}</a></p>
     <div class="cookie-knoppen">
@@ -53,18 +54,18 @@
       <svg viewBox="0 0 120 72" aria-hidden="true"><use href="#e12v"/></svg>
       <span>camperbouwtools</span>
     </a>
-    <nav class="index" aria-label="{{Rekentools||Calculators}}">
-      <a href="{{link:elektra}}"{{nav:elektra}}>{{Elektra||Electrics}}</a>
-      <a href="{{link:kabels}}"{{nav:kabels}}>{{Kabels||Cables}}</a>
-      <a href="{{link:water}}"{{nav:water}}>Water</a>
-      <a href="{{link:gewicht}}"{{nav:gewicht}}>{{Gewicht||Weight}}</a>
-      <a href="{{link:isolatie}}"{{nav:isolatie}}>{{Isolatie||Insulation}}</a>
+    <nav class="index" aria-label="{{Hoofdmenu||Main menu}}">
+      <a href="{{link:home}}#route"{{nav:route}}>{{Bouwroute||Build route}}</a>
+      <a href="{{link:mijn-bouw}}"{{nav:mijn-bouw}} class="nav-mijnbouw">{{Mijn bouw||My build}} <span class="nav-teller" data-bouwplan-aantal hidden></span></a>
       <a class="taal" href="{{=alt_path}}" hreflang="{{=alt_lang}}" lang="{{=alt_lang}}" data-taalwissel>{{English||Nederlands}}</a>
     </nav>
   </header>
 
   <main id="main">
+{{routebalk}}
 {{content}}
+{{volgende}}
+{{reviews}}
 {{feedback}}
   </main>
 
@@ -78,11 +79,19 @@
         <nav aria-labelledby="f-tools">
           <h2 id="f-tools">{{Rekentools||Calculators}}</h2>
           <ul>
+            <li><a href="{{link:gewicht}}">{{Gewicht &amp; laadvermogen||Weight &amp; payload}}</a></li>
+            <li><a href="{{link:indeling}}">{{Indelingsplanner||Layout planner}}</a></li>
+            <li><a href="{{link:fietsendrager}}">{{Fietsendrager kiezen||Choosing a bike rack}}</a></li>
+            <li><a href="{{link:isolatie}}">{{Isolatie &amp; R-waarde||Insulation &amp; R-value}}</a></li>
+            <li><a href="{{link:standkachel}}">{{Standkachel||Diesel heater}}</a></li>
+            <li><a href="{{link:koelkast}}">{{Koelkast kiezen||Choosing a fridge}}</a></li>
+            <li><a href="{{link:koken}}">{{Kooktoestel kiezen||Choosing a cooker}}</a></li>
             <li><a href="{{link:elektra}}">{{Elektra &amp; accu||Electrics &amp; battery}}</a></li>
             <li><a href="{{link:kabels}}">{{Kabels &amp; zekeringen||Cables &amp; fuses}}</a></li>
+            <li><a href="{{link:gas}}">{{Gasflessen||Gas bottles}}</a></li>
             <li><a href="{{link:water}}">{{Water &amp; tanks||Water &amp; tanks}}</a></li>
-            <li><a href="{{link:gewicht}}">{{Gewicht &amp; laadvermogen||Weight &amp; payload}}</a></li>
-            <li><a href="{{link:isolatie}}">{{Isolatie &amp; R-waarde||Insulation &amp; R-value}}</a></li>
+            <li><a href="{{link:dakindeling}}">{{Dakindeling||Roof layout}}</a></li>
+            <li><a href="{{link:aslast}}">{{Aslast||Axle load}}</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-over">
@@ -115,6 +124,8 @@
   </footer>
 
   <script src="/js/shared.js" defer></script>
+  <script src="/js/route-data.{{=lang}}.js" defer></script>
+  <script src="/js/bouwplan.js" defer></script>
   {{=scripts}}
 </body>
 </html>
