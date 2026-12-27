@@ -1,10 +1,12 @@
-# Affiliate-strategie camperbouwcalculator.nl
+# Affiliate-strategie camperbouwtools.nl
 
 **Onderzoeksdatum:** 9 juni 2026
 **Prijspeil van alle prijsclaims:** juni 2026
 **Methode:** elke programma- en prijsclaim is geverifieerd via web search. Niet-verifieerbare claims zijn expliciet gelabeld met `[cannot confirm]`. Schattingen zijn gelabeld met `[hypothesis]`.
 
 > **Belangrijke kanttekening vooraf:** commissiepercentages en cookie-duur worden geregeld aangepast door programma's. De waarden hieronder zijn wat ik op de programma-/informatiepagina's vond in juni 2026. Verifieer elk percentage bij aanmelding op de officiële programmapagina voordat je het ergens publiceert.
+
+> **Bijgewerkt december 2026:** de prijzen en commissies hieronder zijn een momentopname van juni 2026 en staan niet meer op de site. Hoe de koppeling nu werkt, staat in `affiliate-aansluiten.md`.
 
 ---
 

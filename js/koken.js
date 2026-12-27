@@ -41,7 +41,7 @@ var KH_KOKEN = {
         return { punten: p, redenen: r };
       },
       items: function () {
-        return [{ naam: "Dometic CE00 (2 pits + spoelbak)", spec: t("1,6 + 1,0 kW · 30 mbar · inbouw", "1.6 + 1.0 kW · 30 mbar · built-in"), prijs: 342, kg: 7, zoek: "Dometic CE00 kookplaat spoelbak", sleutel: "dometic-ce00" }];
+        return [{ naam: "Dometic CE00 (2 pits + spoelbak)", spec: t("1,6 + 1,0 kW · 30 mbar · inbouw", "1.6 + 1.0 kW · 30 mbar · built-in"), kg: 7, zoek: "Dometic CE00 kookplaat spoelbak", sleutel: "dometic-ce00" }];
       },
       data: function (a) { return { soort: "gas", gasGramPerDag: Math.round(1.6 * 1000 / PROPAAN_KWH_PER_KG * KOOKUREN[a.hoeveel]), apparaten: [] }; },
     },
@@ -56,7 +56,7 @@ var KH_KOKEN = {
         if (a.gas === "nee") p -= 10;
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: t("Gascassette-kooktoestel (butaan)", "Gas cartridge stove (butane)"), spec: t("1 pit · los", "1 burner · loose"), prijs: 30, kg: 2, zoek: t("gascassette kooktoestel camping", "butane cartridge camping stove") }]; },
+      items: function () { return [{ naam: t("Gascassette-kooktoestel (butaan)", "Gas cartridge stove (butane)"), spec: t("1 pit · los", "1 burner · loose"), kg: 2, zoek: t("gascassette kooktoestel camping", "butane cartridge camping stove") }]; },
       data: function (a) { return { soort: "cassette", apparaten: [] }; },
     },
     { id: "inductie", naam: t("Inductie op de accu", "Induction on the battery"), kort: t("Een inductieplaat op 230 V via de omvormer.", "An induction hob on 230 V through the inverter."),
@@ -73,7 +73,7 @@ var KH_KOKEN = {
         if (a.hoeveel === "veel" && a.plek === "offgrid") p -= 6;
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: t("Inductiekookplaat 1 zone (vermogen instelbaar)", "Induction hob, 1 zone (adjustable power)"), spec: t("230 V · begrens op ± 1500 W", "230 V · limit to ± 1500 W"), prijs: 70, kg: 3, zoek: t("inductiekookplaat 1 zone instelbaar vermogen", "single induction hob adjustable power") }]; },
+      items: function () { return [{ naam: t("Inductiekookplaat 1 zone (vermogen instelbaar)", "Induction hob, 1 zone (adjustable power)"), spec: t("230 V · begrens op ± 1500 W", "230 V · limit to ± 1500 W"), kg: 3, zoek: t("inductiekookplaat 1 zone instelbaar vermogen", "single induction hob adjustable power") }]; },
       data: function (a) { return { soort: "inductie", apparaten: [{ naam: t("Inductiekookplaat", "Induction hob"), watt: 1500, uren: KOOKUREN[a.hoeveel], voltage: 230 }] }; },
     },
     { id: "diesel", naam: t("Diesel-kooktoestel", "Diesel cooker"), kort: t("Kookt op diesel uit de tank van je bus.", "Cooks on diesel from your van's tank."),
@@ -86,7 +86,7 @@ var KH_KOKEN = {
         if (a.hoeveel === "weinig") p -= 10;
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: t("Diesel-kooktoestel", "Diesel cooker"), spec: t("bijv. met keramische kookplaat · 12 V", "e.g. with ceramic hob · 12 V"), prijs: 0, kg: 8, zoek: t("diesel kooktoestel camper", "diesel cooker campervan") }]; },
+      items: function () { return [{ naam: t("Diesel-kooktoestel", "Diesel cooker"), spec: t("bijv. met keramische kookplaat · 12 V", "e.g. with ceramic hob · 12 V"), kg: 8, zoek: t("diesel kooktoestel camper", "diesel cooker campervan") }]; },
       data: function () { return { soort: "diesel", apparaten: [] }; },
     },
   ],

@@ -4,10 +4,10 @@
   "type": "home",
   "nl": { "path": "/", "title": "Camperbouwtools — de rekenkaart voor zelfbouwers in heel Europa", "description": "Gratis rekentools voor wie zelf een bus ombouwt: kies je bestemming op de kaart van Europa en zie je zonnepanelen, accu, water en isolatie. Met gemeten zonuren (PVGIS), zonder account." },
   "en": { "path": "/en/", "title": "Camperbouwtools — the calculator map for van builders across Europe", "description": "Free calculators for DIY van builders: pick your destination on the map of Europe and see your solar, battery, water and insulation. Using measured sun hours (PVGIS), no account needed." },
-  "scripts": ["/js/elektra-advies.js", "/js/home.js"],
+  "scripts": ["/js/home.js"],
   "faq": [
     { "q": { "nl": "Zijn de tools echt gratis?", "en": "Are the calculators really free?" },
-      "a": { "nl": "Ja. Je hebt geen account nodig en er is geen betaalde versie. Ik houd de site in de lucht met affiliate-links: koop je een product via een link, dan krijg ik soms een kleine commissie van de winkel. Jij betaalt daar niets extra voor.", "en": "Yes. No account and no paid tier. I keep the site running through affiliate links: if you buy a product through a link, the shop may pay me a small commission. You pay nothing extra." } },
+      "a": { "nl": "Ja. Je hebt geen account nodig en er is geen betaalde versie. Productlinks kunnen affiliate-links zijn: dan krijg ik een kleine commissie van de winkel en betaal jij niets extra. Onderaan elke pagina staat of dat nu zo is.", "en": "Yes. No account and no paid tier. Product links can be affiliate links: the shop then pays me a small commission and you pay nothing extra. The bottom of every page says whether that is the case right now." } },
     { "q": { "nl": "Waar komen de zonuren op de kaart vandaan?", "en": "Where do the sun hours on the map come from?" },
       "a": { "nl": "Uit PVGIS, de zonnedatabase van het Joint Research Centre van de Europese Commissie (SARAH3-satellietdata, 2015 tot en met 2020). Per bestemming staat de gemiddelde instraling op een plat dak, het zomerhalfjaar (april tot september) en het winterhalfjaar apart.", "en": "From PVGIS, the solar database of the European Commission's Joint Research Centre (SARAH3 satellite data, 2015 to 2020). For each destination I use the average radiation on a flat roof, with the summer half (April to September) and the winter half kept apart." } },
     { "q": { "nl": "Bewaar je wat ik invul?", "en": "Do you store what I enter?" },
@@ -139,23 +139,23 @@
         <article class="route-kaart kader opkomst" style="--d:0">
           <div class="wegklasse-rij"><span class="wegklasse wegklasse--lokaal" aria-hidden="true"></span><span class="wegnaam">{{Binnendoor||Back road}}</span></div>
           <h3>{{Goed||Good}}</h3>
-          <p class="prijs">≈ € <span data-pakket-prijs="goed">600</span><small>{{Voorbeeld: weekendbus, 100 Ah, 200 Wp||Example: weekend van, 100 Ah, 200 Wp}}</small></p>
+          <p class="route-voorbeeld">{{Voorbeeld: weekendbus, 100 Ah, 200 Wp||Example: weekend van, 100 Ah, 200 Wp}}</p>
           <ul><li>{{Budget-LiFePO4-accu||Budget LiFePO4 battery}}</li><li>{{Eenvoudige MPPT-regelaar||Simple MPPT controller}}</li><li>{{Rigide panelen||Rigid panels}}</li></ul>
         </article>
         <article class="route-kaart kader opkomst" style="--d:1">
           <div class="wegklasse-rij"><span class="wegklasse wegklasse--hoofd" aria-hidden="true"></span><span class="wegnaam">{{Hoofdweg||Main road}}</span></div>
           <h3>{{Beter||Better}}</h3>
-          <p class="prijs">≈ € <span data-pakket-prijs="beter">940</span><small>{{Zelfde bus, A-merk en DC-DC-lader||Same van, branded parts and DC-DC charger}}</small></p>
+          <p class="route-voorbeeld">{{Zelfde bus, A-merk en DC-DC-lader||Same van, branded parts and DC-DC charger}}</p>
           <ul><li>{{A-merk-accu met Bluetooth||Branded battery with Bluetooth}}</li><li>Victron SmartSolar</li><li>{{DC-DC-lader die bijlaadt tijdens het rijden||DC-DC charger that tops up while driving}}</li></ul>
         </article>
         <article class="route-kaart kader opkomst" style="--d:2">
           <div class="wegklasse-rij"><span class="wegklasse wegklasse--snel" aria-hidden="true"></span><span class="wegnaam">{{Snelweg||Motorway}}</span></div>
           <h3>Best</h3>
-          <p class="prijs">≈ € <span data-pakket-prijs="best">1.350</span><small>{{Victron-accu en accumonitor||Victron battery and monitor}}</small></p>
+          <p class="route-voorbeeld">{{Victron-accu en accumonitor||Victron battery and monitor}}</p>
           <ul><li>{{Victron LiFePO4 met externe BMS||Victron LiFePO4 with external BMS}}</li><li>{{Accumonitor (SmartShunt)||Battery monitor (SmartShunt)}}</li><li>{{Hoogrendement-panelen||High-efficiency panels}}</li></ul>
         </article>
       </div>
-      <div class="routes-voet"><span>{{Prijzen indicatief, prijspeil 2026. Productlinks kunnen affiliate-links zijn.||Indicative prices, 2026 level. Product links may be affiliate links.}} <a href="{{link:disclaimer}}#producten">{{Zo kies ik producten||How I pick products}}</a></span><a class="btn-primary" href="{{link:elektra}}"><span>{{Stel je eigen pakket samen||Build your own kit}}</span><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></div>
+      <div class="routes-voet"><span>{{Actuele prijzen zie je in de winkel.||You see current prices in the shop.}} <a href="{{link:disclaimer}}#producten">{{Zo kies ik producten||How I pick products}}</a></span><a class="btn-primary" href="{{link:elektra}}"><span>{{Stel je eigen pakket samen||Build your own kit}}</span><svg class="pijl" aria-hidden="true" focusable="false"><use href="#pijl"/></svg></a></div>
     </section>
 
     <section class="sectie wrap" id="bronnen" aria-labelledby="bron-kop">

@@ -15,6 +15,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PRODUCTEN } from "./src/winkels/producten.mjs";
+import { leesPartners } from "./src/winkels/partners.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, "dist");
@@ -24,6 +26,25 @@ const STATIC = ["css", "js", "assets", "favicon.svg"];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const ROUTE = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "route.json"), "utf8"));
 const ROUTE_VOLGORDE = ROUTE.etappes.flatMap((e) => e.tools);
+
+/* ---------- winkels: partner-ID's en de eerlijke tekst die daarbij hoort ---------- */
+const PARTNERS = leesPartners(process.env);
+const HEEFT_BOL = !!PARTNERS.bolSiteId, HEEFT_AMAZON = Object.keys(PARTNERS.amazon).length > 0;
+/* Pas "affiliate-links" zeggen als ze het zijn; bol (art. 3.8 v) en Amazon (art. 5) eisen dat het er dan ook staat. */
+const COMMISSIE = {
+  nl: " Koop je via zo'n link, dan krijg ik mogelijk een kleine commissie van de winkel. Jij betaalt niets extra en het heeft geen invloed op de berekening.",
+  en: " If you buy through one, the shop may pay me a small commission. You pay nothing extra and it has no influence on the calculation.",
+};
+const WINKELNOOT = HEEFT_BOL && HEEFT_AMAZON
+  ? `{{Productlinks naar bol (Nederland en België) en Amazon (andere landen) zijn affiliate-links.${COMMISSIE.nl}||Product links to bol (the Netherlands and Belgium) and Amazon (other countries) are affiliate links.${COMMISSIE.en}}}`
+  : HEEFT_BOL || HEEFT_AMAZON
+    ? `{{Productlinks gaan naar bol (Nederland en België) of Amazon (andere landen). De links naar ${HEEFT_BOL ? "bol" : "Amazon"} zijn affiliate-links.${COMMISSIE.nl}||Product links go to bol (the Netherlands and Belgium) or Amazon (other countries). The links to ${HEEFT_BOL ? "bol" : "Amazon"} are affiliate links.${COMMISSIE.en}}}`
+    : "{{Productlinks gaan naar bol (Nederland en België) of Amazon (andere landen). Ik krijg daar nu geen commissie voor.||Product links go to bol (the Netherlands and Belgium) or Amazon (other countries). I don't earn a commission on them at the moment.}}";
+const NOTEN = {
+  winkelnoot: WINKELNOOT,
+  productnoot: "{{Maten en gewichten zijn indicatief. De actuele prijs zie je in de winkel.||Sizes and weights are indicative. You see the current price in the shop.}} " + WINKELNOOT,
+  amazonnoot: HEEFT_AMAZON ? "<p>{{Als Amazon-partner verdien ik aan kwalificerende aankopen.||As an Amazon Associate I earn from qualifying purchases.}}</p>" : "",
+};
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -258,6 +279,7 @@ function render(layout, page, lang, routes) {
     return routes[id][lang];
   });
   html = html.replace(/\{\{nav:([\w-]+)\}\}/g, (_, id) => (id === m.id || (id === "route" && m.type === "tool") ? ' aria-current="page"' : ""));
+  html = html.replace(/\{\{(winkelnoot|productnoot|amazonnoot)\}\}/g, (_, k) => NOTEN[k]);
   html = bilingual(html, lang);
 
   const rest = html.match(/\{\{[\s\S]{0,40}/);
@@ -308,4 +330,9 @@ fs.writeFileSync(path.join(DIST, "js", "zonuren-data.js"),
   "/* GEGENEREERD uit assets/kaart/zonuren.json (PVGIS-SARAH3, 2015-2020) */\nvar ZONUREN = " +
   JSON.stringify(ZON.bestemmingen.map(({ id, nl, en, lat, zomer, winter, maand }) => ({ id, nl, en, lat, zomer, winter, maand }))) + ";\n");
 
+fs.writeFileSync(path.join(DIST, "js", "winkel-data.js"),
+  "/* GEGENEREERD uit src/winkels/ en de Netlify-instellingen */\nvar CBT_WINKEL = " +
+  JSON.stringify({ ...PARTNERS, producten: Object.fromEntries(Object.entries(PRODUCTEN).map(([k, { id, slug }]) => [k, { id, slug }])) }) + ";\n");
+
+for (const [naam, aan] of [["bol", HEEFT_BOL], ["Amazon", HEEFT_AMAZON]]) if (!aan) console.log(`let op: geen partner-ID voor ${naam}, links zijn gewone links`);
 console.log(`build ok — ${n} pagina's (${pages.length} × ${LANGS.length} talen) → dist/`);

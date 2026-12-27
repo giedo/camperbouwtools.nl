@@ -94,9 +94,9 @@ var KH_KACHEL = {
         return { punten: p, redenen: why };
       },
       items: function () {
-        return [{ naam: "Webasto Air Top 2000 STC", spec: t("2,0 kW · diesel · 12 V", "2.0 kW · diesel · 12 V"), prijs: 0, kg: 3, zoek: "Webasto Air Top 2000 STC diesel", sleutel: "webasto-at2000" },
-          { naam: t("Webasto inbouwkit Air Top 2000 STC", "Webasto installation kit Air Top 2000 STC"), spec: t("leidingen, uitlaat, aanzuig, tankaftakking", "lines, exhaust, intake, tank fitting"), prijs: 228, kg: 3, zoek: "Webasto inbouwkit Air Top 2000 STC", sleutel: "webasto-at2000-kit" },
-          { naam: "Webasto MultiControl HD", spec: t("bediening met weekklok", "controller with 7-day timer"), prijs: 120, kg: 0.3, zoek: "Webasto MultiControl HD", sleutel: "webasto-multicontrol" }];
+        return [{ naam: "Webasto Air Top 2000 STC", spec: t("2,0 kW · diesel · 12 V", "2.0 kW · diesel · 12 V"), kg: 3, zoek: "Webasto Air Top 2000 STC diesel", sleutel: "webasto-at2000" },
+          { naam: t("Webasto inbouwkit Air Top 2000 STC", "Webasto installation kit Air Top 2000 STC"), spec: t("leidingen, uitlaat, aanzuig, tankaftakking", "lines, exhaust, intake, tank fitting"), kg: 3, zoek: "Webasto inbouwkit Air Top 2000 STC", sleutel: "webasto-at2000-kit" },
+          { naam: "Webasto MultiControl HD", spec: t("bediening met weekklok", "controller with 7-day timer"), kg: 0.3, zoek: "Webasto MultiControl HD", sleutel: "webasto-multicontrol" }];
       },
       data: function (a) { return { soort: "diesel", kw: 2, apparaten: [{ naam: t("Standkachel (ventilator)", "Diesel heater (fan)"), watt: 25, uren: Number(a.uren) / 2, voltage: 12 }] }; },
     },
@@ -108,7 +108,7 @@ var KH_KACHEL = {
         if (r.klasseKw === 2) p += 8; else p -= 15;
         return { punten: p, redenen: [] };
       },
-      items: function () { return [{ naam: "Autoterm 2D (2 kW)", spec: t("diesel · 12 V · vaak uitverkocht, check de voorraad", "diesel · 12 V · often out of stock, check availability"), prijs: 0, kg: 4, zoek: "Autoterm 2D dieselkachel", sleutel: "autoterm-2d" }]; },
+      items: function () { return [{ naam: "Autoterm 2D (2 kW)", spec: t("diesel · 12 V · vaak uitverkocht, check de voorraad", "diesel · 12 V · often out of stock, check availability"), kg: 4, zoek: "Autoterm 2D dieselkachel", sleutel: "autoterm-2d" }]; },
       data: function (a) { return { soort: "diesel", kw: 2, apparaten: [{ naam: t("Standkachel (ventilator)", "Diesel heater (fan)"), watt: 25, uren: Number(a.uren) / 2, voltage: 12 }] }; },
     },
     { id: "diesel4", naam: t("Dieselkachel 4 kW", "Diesel heater 4 kW"), kort: t("Voor grote of slecht geïsoleerde bussen in strenge vorst.", "For large or poorly insulated vans in hard frost."),
@@ -119,7 +119,7 @@ var KH_KACHEL = {
         if (r.klasseKw === 4) { p += 25; why.push(t("Jouw warmteverlies vraagt meer dan 2 kW.", "Your heat loss calls for more than 2 kW.")); } else { p -= 10; why.push(t("Overkill voor jouw bus.", "Overkill for your van.")); }
         return { punten: p, redenen: why };
       },
-      items: function () { return [{ naam: t("Dieselkachel 4 kW", "Diesel heater 4 kW"), spec: t("bijv. Webasto Air Top Evo 40", "e.g. Webasto Air Top Evo 40"), prijs: 0, kg: 6, zoek: "Webasto Air Top Evo 40" }]; },
+      items: function () { return [{ naam: t("Dieselkachel 4 kW", "Diesel heater 4 kW"), spec: t("bijv. Webasto Air Top Evo 40", "e.g. Webasto Air Top Evo 40"), kg: 6, zoek: "Webasto Air Top Evo 40" }]; },
       data: function (a) { return { soort: "diesel", kw: 4, apparaten: [{ naam: t("Standkachel (ventilator)", "Diesel heater (fan)"), watt: 35, uren: Number(a.uren) / 2, voltage: 12 }] }; },
     },
     { id: "gas", naam: t("Gaskachel met boiler (combi)", "Gas heater with boiler (combi)"), kort: t("Verwarmt lucht én maakt warm water, op propaan.", "Heats the air and makes hot water, on propane."),
@@ -130,14 +130,14 @@ var KH_KACHEL = {
         if (a.gas === "ja") { p += 10; why.push(t("Je hebt al gas aan boord.", "You already have gas on board.")); } else { p -= 30; why.push(t("Zonder gas aan boord valt deze af.", "Without gas on board, this drops out.")); }
         return { punten: p, redenen: why };
       },
-      items: function () { return [{ naam: t("Gas-combiverwarming (lucht + boiler)", "Gas combi heater (air + boiler)"), spec: t("bijv. Truma Combi 4", "e.g. Truma Combi 4"), prijs: 0, kg: 15, zoek: "Truma Combi 4" }]; },
+      items: function () { return [{ naam: t("Gas-combiverwarming (lucht + boiler)", "Gas combi heater (air + boiler)"), spec: t("bijv. Truma Combi 4", "e.g. Truma Combi 4"), kg: 15, zoek: "Truma Combi 4" }]; },
       data: function (a) { return { soort: "gas", kw: 4, apparaten: [] }; },
     },
     { id: "elektrisch", naam: t("Elektrisch kacheltje op walstroom", "Electric heater on shore power"), kort: t("Alleen op de camping, met een aansluiting.", "Only on campsites, with a hook-up."),
       pro: [t("Goedkoop en zonder inbouw", "Cheap, no installation")],
       con: [t("Werkt niet off-grid: je accu kan dit niet leveren", "Doesn't work off-grid: your battery can't supply this"), t("Campingaansluitingen zijn vaak 4–10 A", "Campsite hook-ups are often 4–10 A")],
       score: function (a) { return { punten: Number(a.buiten) >= 10 ? 5 : -20, redenen: [t("Alleen als je altijd op walstroom staat.", "Only if you're always on shore power.")] }; },
-      items: function () { return [{ naam: t("Keramisch kacheltje 230 V met lage stand", "Ceramic heater 230 V with low setting"), spec: t("bijv. 500/1000 W, past op een 4 A-aansluiting", "e.g. 500/1000 W, fits a 4 A hook-up"), prijs: 30, kg: 1.5, zoek: t("keramisch kacheltje 500W", "ceramic heater 500W") }]; },
+      items: function () { return [{ naam: t("Keramisch kacheltje 230 V met lage stand", "Ceramic heater 230 V with low setting"), spec: t("bijv. 500/1000 W, past op een 4 A-aansluiting", "e.g. 500/1000 W, fits a 4 A hook-up"), kg: 1.5, zoek: t("keramisch kacheltje 500W", "ceramic heater 500W") }]; },
       data: function () { return { soort: "elektrisch", kw: 1, apparaten: [] }; },
     },
   ],

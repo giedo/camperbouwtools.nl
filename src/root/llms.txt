@@ -18,5 +18,5 @@ Every calculator page explains its formula under "Zo rekenen we" / "How we calcu
 
 ## About
 
-- [Disclaimer (NL)](https://camperbouwtools.nl/disclaimer/) / [EN](https://camperbouwtools.nl/en/disclaimer/): results are indicative, not professional advice; affiliate links to Bol.com and Amazon.
+- [Disclaimer (NL)](https://camperbouwtools.nl/disclaimer/) / [EN](https://camperbouwtools.nl/en/disclaimer/): results are indicative, not professional advice; product links to bol (NL/BE) and Amazon (other countries).
 - [Cookies & privacy](https://camperbouwtools.nl/cookies/): no tracking without consent; inputs never leave the browser.

@@ -16,9 +16,14 @@ var BP_LEEG = function () { return { v: 1, tools: {}, lijst: {}, gekocht: {} }; 
 function bpLees() {
   try {
     var p = JSON.parse(localStorage.getItem(BP_KEY) || "null");
-    if (p && p.v === 1) { p.tools = p.tools || {}; p.lijst = p.lijst || {}; p.gekocht = p.gekocht || {}; return p; }
+    if (p && p.v === 1) { p.tools = p.tools || {}; p.lijst = p.lijst || {}; p.gekocht = p.gekocht || {}; bpWisOudePrijzen(p); return p; }
   } catch (e) { /* privémodus of kapotte data */ }
   return BP_LEEG();
+}
+/* Bouwplannen van vóór december 2026 bevatten vaste bedragen; die kloppen niet meer. */
+function bpWisOudePrijzen(p) {
+  Object.keys(p.lijst).forEach(function (id) { p.lijst[id].forEach(function (it) { delete it.prijs; }); });
+  Object.keys(p.tools).forEach(function (id) { (p.tools[id].kern || []).forEach(function (k) { k.waarde = String(k.waarde).replace(/ · ≈ € .*$/, ""); }); });
 }
 function bpBewaar(p) {
   try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch (e) { /* vol of geblokkeerd: tool werkt gewoon door */ }
@@ -28,7 +33,7 @@ function bpBewaar(p) {
 /* Een tool legt zijn uitkomst vast.
    kern:  [{ label, waarde }]  — korte samenvatting voor Mijn bouw
    data:  {}                  — waarden die andere tools overnemen
-   items: [{ naam, spec, prijs, kg, zoek, sleutel, groep }] — vervangt de vorige items van deze tool */
+   items: [{ naam, spec, kg, zoek, sleutel, groep }] — vervangt de vorige items van deze tool */
 function bpZetTool(id, info) {
   var p = bpLees();
   p.tools[id] = { klaar: true, datum: new Date().toISOString().slice(0, 10), kern: info.kern || [], data: info.data || {} };
@@ -61,7 +66,7 @@ function bpItemsUitAdvies(advies, niveau, kgVan) {
   advies.componenten.forEach(function (c) {
     var it = c.tiers[niveau];
     if (!it || !it.naam || it.naam === "—") return;
-    items.push({ naam: it.naam, spec: it.spec || "", prijs: it.prijs || 0, kg: (kgVan && kgVan(c, it)) || it.kg || 0, zoek: it.zoek || "", sleutel: it.sleutel || "", groep: c.label });
+    items.push({ naam: it.naam, spec: it.spec || "", kg: (kgVan && kgVan(c, it)) || it.kg || 0, zoek: it.zoek || "", sleutel: it.sleutel || "", groep: c.label });
   });
   return items;
 }
@@ -76,7 +81,7 @@ function bpKoppelPakketten(toolId, advies, opties) {
   function bewaar(n) {
     niveau = n;
     var data = Object.assign({}, opties.data || {}, { _pakket: n });
-    bpZetTool(toolId, { kern: (opties.kern || []).concat([{ label: t("Pakket", "Kit"), waarde: advies.tiers[n].naam + " · ≈ € " + formatGetal(advies.tiers[n].totaal) }]),
+    bpZetTool(toolId, { kern: (opties.kern || []).concat([{ label: t("Pakket", "Kit"), waarde: advies.tiers[n].naam }]),
       data: data, items: bpItemsUitAdvies(advies, n, opties.kgVan).concat(opties.extraItems || []) });
     if (!grid) return;
     grid.querySelectorAll("[data-kies-tier]").forEach(function (k) {
@@ -176,7 +181,7 @@ function bpRendeerMijnBouw() {
     vak.innerHTML = html;
     return;
   }
-  var totaal = 0, open = 0, kg = 0;
+  var open = 0, kg = 0;
   html += '<div class="mb-lijst">';
   var huidigeTool = null;
   items.forEach(function (it) {
@@ -186,20 +191,20 @@ function bpRendeerMijnBouw() {
       html += '<h3 class="mb-groep">' + bpToolNaam(it.tool) + ' <a href="' + bpPad(it.tool) + '">' + t("wijzig", "change") + "</a></h3><ul>";
     }
     var gekocht = !!p.gekocht[it.key];
-    totaal += it.prijs || 0; kg += it.kg || 0;
-    if (!gekocht) open += it.prijs || 0;
+    kg += it.kg || 0;
+    if (!gekocht) open++;
     var id = "mb-" + Math.abs(hashTekst(it.key));
     html += '<li class="mb-item' + (gekocht ? " is-gekocht" : "") + '"><input type="checkbox" id="' + id + '" data-gekocht="' + escAttr(it.key) + '"' + (gekocht ? " checked" : "") + ">" +
       '<label for="' + id + '"><span class="product-naam">' + it.naam + "</span>" + (it.spec ? '<span class="product-spec">' + (it.groep ? it.groep + " · " : "") + it.spec + "</span>" : "") + "</label>" +
-      '<span class="mb-cijfers">' + (it.prijs ? "≈ €&nbsp;" + formatGetal(it.prijs) : "") + (it.kg ? '<small>' + formatGetal(it.kg, it.kg < 10 ? 1 : 0) + " kg</small>" : "") + "</span>" +
+      '<span class="mb-cijfers">' + (it.kg ? '<small>' + formatGetal(it.kg, it.kg < 10 ? 1 : 0) + " kg</small>" : "") + "</span>" +
       (it.zoek || it.sleutel ? productLink(it.zoek || it.naam, it.sleutel) : "") + "</li>";
   });
   html += "</ul></div>";
   html += '<div class="spec-rij mb-totaal">' +
-    specChip(t("Totaal indicatief", "Indicative total"), "€ " + formatGetal(totaal)) +
-    specChip(t("Nog te kopen", "Still to buy"), "€ " + formatGetal(open)) +
+    specChip(t("Onderdelen", "Parts"), formatGetal(items.length)) +
+    specChip(t("Nog te kopen", "Still to buy"), formatGetal(open)) +
     specChip(t("Gewicht onderdelen", "Weight of parts"), formatGetal(kg) + " kg") + "</div>";
-  html += '<p class="prijs-disclaimer">' + t("Prijzen en gewichten zijn indicatief (prijspeil 2026). Je vinkt af wat je al hebt; dat blijft in deze browser bewaard.", "Prices and weights are indicative (2026 level). Tick off what you already have; it stays saved in this browser.") + "</p>";
+  html += '<p class="prijs-disclaimer">' + t("Gewichten zijn indicatief. Je vinkt af wat je al hebt; dat blijft in deze browser bewaard.", "Weights are indicative. Tick off what you already have; it stays saved in this browser.") + (toontPrijzen() ? " Een prijs zie je alleen als ik hem net bij bol heb kunnen ophalen. Reken altijd met de prijs in de winkel." : "") + "</p>";
   html += '<div class="resultaat-acties"><button type="button" class="btn-secundair" data-mb-wis>' + t("Wis mijn bouwplan", "Clear my build plan") + "</button>" +
     '<span><button type="button" class="btn-secundair" data-mb-print>' + t("Afdrukken", "Print") + '</button> <button type="button" class="btn-primary" data-mb-kopieer>' + t("Kopieer lijst", "Copy list") + '</button><span class="kopieer-status" data-mb-status role="status" hidden></span></span></div></section>';
   vak.innerHTML = html;
@@ -220,9 +225,8 @@ function bpRendeerMijnBouw() {
     var tl = null;
     items.forEach(function (it) {
       if (it.tool !== tl) { tl = it.tool; r.push("", bpToolNaam(tl).toUpperCase()); }
-      r.push((p.gekocht[it.key] ? "  [x] " : "  [ ] ") + it.naam + (it.spec ? " (" + it.spec.replace(/<[^>]+>/g, "") + ")" : "") + (it.prijs ? " — ≈ €" + formatGetal(it.prijs) : ""));
+      r.push((p.gekocht[it.key] ? "  [x] " : "  [ ] ") + it.naam + (it.spec ? " (" + it.spec.replace(/<[^>]+>/g, "") + ")" : ""));
     });
-    r.push("", t("Totaal indicatief: €", "Indicative total: €") + formatGetal(totaal));
     kopieerNaarKlembord(r.join("\n"), function (ok) {
       var s = vak.querySelector("[data-mb-status]"); s.textContent = ok ? t("Gekopieerd", "Copied") : t("Kopiëren mislukt", "Copy failed"); s.hidden = false;
     });

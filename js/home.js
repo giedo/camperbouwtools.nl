@@ -294,16 +294,7 @@ function initUitsnede() {
   }
 }
 
-/* Pakketprijzen op de homepage komen uit dezelfde adviesmotor als de elektra-tool. */
-function initPakketten() {
-  if (typeof bouwAdvies !== "function") return;
-  var a = bouwAdvies({ accuAh: 98, accuWh: 1110, zonWp: 200, omvormerW: 25, opladenRijden: true, budgetVoorkeur: "balans" });
-  document.querySelectorAll("[data-pakket-prijs]").forEach(function (el) {
-    el.textContent = formatGetal(a.tiers[el.getAttribute("data-pakket-prijs")].totaal);
-  });
-}
-
 if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", function () { initKaart(); initUitsnede(); initPakketten(); });
+  document.addEventListener("DOMContentLoaded", function () { initKaart(); initUitsnede(); });
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { rekenReis: rekenReis, zoekRoute: zoekRoute, kiesUitsnede: kiesUitsnede };

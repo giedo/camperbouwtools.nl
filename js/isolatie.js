@@ -71,7 +71,6 @@ function armaflexKeuze(doelR) {
   for (var j = 0; j < maten.length; j++) if (maten[j] >= nodig - 50) return { mm: 50 + maten[j], spec: "50 + " + maten[j] + t(" mm · 2 lagen · zelfklevend", " mm · 2 layers · self-adhesive") };
   return { mm: 100, spec: t("2× 50 mm · 2 lagen", "2× 50 mm · 2 layers") };
 }
-function afrondPrijsI(n) { return Math.round(n / 5) * 5; }
 
 function bouwIsolatieAdvies(b) {
   var m2wd = b.m2.wand + b.m2.dak, m2v = b.m2.vloer;
@@ -83,48 +82,44 @@ function bouwIsolatieAdvies(b) {
     waarom: t("Gedimensioneerd op jouw doel van R ≥ ", "Sized for your target of R ≥ ") + formatGetal(b.doelR, 1) + t(" voor ± ", " for about ") + formatGetal(m2wd, 1) +
             t(" m² wand en dak. PIR geeft de meeste isolatie per centimeter; Armaflex volgt elke ronding en is meteen dampdicht.", " m² of wall and roof. PIR gives the most insulation per centimetre; Armaflex follows every curve and is vapour-tight straight away."),
     tiers: {
-      goed: { naam: t("EPS-platen ", "EPS boards ") + eps + " mm", spec: formatGetal(m2wd, 1) + t(" m² · λ 0,036 · dampscherm nodig", " m² · λ 0.036 · needs a vapour barrier"),
-              prijs: afrondPrijsI(m2wd * (eps / 10) * 2.0), zoek: t("EPS isolatieplaat ", "EPS insulation board ") + eps + "mm" },
-      beter: { naam: t("PIR-platen ", "PIR boards ") + pir + " mm", spec: formatGetal(m2wd, 1) + t(" m² · λ 0,022 · aluminium toplaag", " m² · λ 0.022 · foil faced"),
-              prijs: afrondPrijsI(m2wd * (pir / 10) * 3.5), zoek: t("PIR isolatieplaat ", "PIR insulation board ") + pir + "mm" },
-      best: { naam: "Armaflex AF/XG " + arma.spec.split(" ·")[0], spec: formatGetal(m2wd, 1) + " m² · " + arma.spec,
-              prijs: afrondPrijsI(m2wd * arma.mm * 0.65), zoek: "Armaflex " + Math.min(arma.mm, 50) + "mm", sleutel: arma.mm === 19 ? "armaflex-19-rol" : arma.mm === 32 ? "armaflex-32" : null },
+      goed: { naam: t("EPS-platen ", "EPS boards ") + eps + " mm", spec: formatGetal(m2wd, 1) + t(" m² · λ 0,036 · dampscherm nodig", " m² · λ 0.036 · needs a vapour barrier"), zoek: t("EPS isolatieplaat ", "EPS insulation board ") + eps + "mm" },
+      beter: { naam: t("PIR-platen ", "PIR boards ") + pir + " mm", spec: formatGetal(m2wd, 1) + t(" m² · λ 0,022 · aluminium toplaag", " m² · λ 0.022 · foil faced"), zoek: t("PIR isolatieplaat ", "PIR insulation board ") + pir + "mm" },
+      best: { naam: "Armaflex AF/XG " + arma.spec.split(" ·")[0], spec: formatGetal(m2wd, 1) + " m² · " + arma.spec, zoek: "Armaflex " + Math.min(arma.mm, 50) + "mm", sleutel: arma.mm === 19 ? "armaflex-19-rol" : arma.mm === 32 ? "armaflex-32" : null },
     },
   });
   c.push({
     sleutel: "vloer", label: t("Vloerisolatie (drukvast)", "Floor insulation (load-bearing)"),
     waarom: t("De vloer vraagt drukvast materiaal: XPS draagt je vloerplaat zonder in te zakken. Voor ± ", "The floor needs load-bearing material: XPS carries your floor board without compressing. For about ") + formatGetal(m2v, 1) + " m².",
     tiers: {
-      goed: { naam: t("XPS-platen 20 mm", "XPS boards 20 mm"), spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), prijs: afrondPrijsI(m2v * 6), zoek: t("XPS isolatieplaat 20mm", "XPS insulation board 20mm") },
-      beter: { naam: t("XPS-platen ", "XPS boards ") + Math.max(30, xps - 10) + " mm", spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), prijs: afrondPrijsI(m2v * Math.max(30, xps - 10) / 10 * 3), zoek: t("XPS isolatieplaat ", "XPS insulation board ") + Math.max(30, xps - 10) + "mm" },
-      best: { naam: t("XPS-platen ", "XPS boards ") + Math.max(40, xps) + " mm", spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), prijs: afrondPrijsI(m2v * Math.max(40, xps) / 10 * 3), zoek: t("XPS isolatieplaat ", "XPS insulation board ") + Math.max(40, xps) + "mm" },
+      goed: { naam: t("XPS-platen 20 mm", "XPS boards 20 mm"), spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), zoek: t("XPS isolatieplaat 20mm", "XPS insulation board 20mm") },
+      beter: { naam: t("XPS-platen ", "XPS boards ") + Math.max(30, xps - 10) + " mm", spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), zoek: t("XPS isolatieplaat ", "XPS insulation board ") + Math.max(30, xps - 10) + "mm" },
+      best: { naam: t("XPS-platen ", "XPS boards ") + Math.max(40, xps) + " mm", spec: formatGetal(m2v, 1) + t(" m² · drukvast", " m² · load-bearing"), zoek: t("XPS isolatieplaat ", "XPS insulation board ") + Math.max(40, xps) + "mm" },
     },
   });
   c.push({
     sleutel: "bevestiging", label: t("Lijm en tape", "Adhesive and tape"),
     waarom: t("Naden en kieren zijn warmtelekken en condensplekken: goed afplakken telt bijna net zo zwaar als de platen zelf.", "Seams and gaps leak heat and collect condensation: taping them properly matters almost as much as the boards."),
     tiers: {
-      goed: { naam: t("Contactlijm (spuitbus)", "Contact adhesive (spray)"), spec: t("voor EPS- en XPS-platen", "for EPS and XPS boards"), prijs: 15, zoek: t("contactlijm spuitbus isolatie", "spray contact adhesive insulation") },
-      beter: { naam: t("Contactlijm + tesa-aluminiumtape 50 mm", "Contact adhesive + tesa aluminium tape 50 mm"), spec: t("naden dampdicht afplakken (link: de tape)", "seal seams vapour-tight (link: the tape)"), prijs: 35, zoek: "tesa aluminiumtape 50mm", sleutel: "tesa-alutape-50" },
-      best: { naam: t("Armaflex-tape 50 mm + reiniger", "Armaflex tape 50 mm + cleaner"), spec: t("dampdicht, zonder naden", "vapour-tight, no gaps"), prijs: 40, zoek: "Armaflex tape 50mm", sleutel: "armaflex-tape" },
+      goed: { naam: t("Contactlijm (spuitbus)", "Contact adhesive (spray)"), spec: t("voor EPS- en XPS-platen", "for EPS and XPS boards"), zoek: t("contactlijm spuitbus isolatie", "spray contact adhesive insulation") },
+      beter: { naam: t("Contactlijm + tesa-aluminiumtape 50 mm", "Contact adhesive + tesa aluminium tape 50 mm"), spec: t("naden dampdicht afplakken (link: de tape)", "seal seams vapour-tight (link: the tape)"), zoek: "tesa aluminiumtape 50mm", sleutel: "tesa-alutape-50" },
+      best: { naam: t("Armaflex-tape 50 mm + reiniger", "Armaflex tape 50 mm + cleaner"), spec: t("dampdicht, zonder naden", "vapour-tight, no gaps"), zoek: "Armaflex tape 50mm", sleutel: "armaflex-tape" },
     },
   });
   c.push({
     sleutel: "afwerking", label: t("Cabine en koudebruggen", "Cab and thermal bridges"), optioneel: true,
     waarom: t("Het grootste warmtelek zit voorin: de cabineramen. Thermomatten schelen 's winters merkbaar.", "The biggest heat leak is up front: the cab windows. Thermal screens make a noticeable difference in winter."),
     tiers: {
-      goed: { naam: "—", spec: "", prijs: 0 },
-      beter: { naam: t("Dampremmende folie (optioneel)", "Vapour barrier film (optional)"), spec: t("tegen condens achter de bekleding", "against condensation behind the lining"), prijs: 0, zoek: t("dampremmende folie", "vapour barrier film") },
-      best: { naam: t("Thermomatten cabine (set)", "Cab thermal screens (set)"), spec: t("isolerende raammatten op maat", "insulated window covers to size"), prijs: 85, zoek: t("thermomatten camper cabine", "thermal screens campervan cab") },
+      goed: { naam: "—", spec: "" },
+      beter: { naam: t("Dampremmende folie (optioneel)", "Vapour barrier film (optional)"), spec: t("tegen condens achter de bekleding", "against condensation behind the lining"), zoek: t("dampremmende folie", "vapour barrier film") },
+      best: { naam: t("Thermomatten cabine (set)", "Cab thermal screens (set)"), spec: t("isolerende raammatten op maat", "insulated window covers to size"), zoek: t("thermomatten camper cabine", "thermal screens campervan cab") },
     },
   });
-  function totaal(n) { return c.reduce(function (s, x) { return s + (x.tiers[n] ? x.tiers[n].prijs : 0); }, 0); }
   return {
     componenten: c,
     tiers: {
-      goed: { naam: t("Goed", "Good"), tagline: t("Instap: goedkoop, let op condens", "Entry: cheap, watch for condensation"), totaal: totaal("goed") },
-      beter: { naam: t("Beter", "Better"), tagline: t("Degelijk: PIR, meeste R per cm", "Solid: PIR, most R per cm"), totaal: totaal("beter") },
-      best: { naam: "Best", tagline: t("Premium: Armaflex, dampdicht zonder naden", "Premium: Armaflex, vapour-tight without gaps"), totaal: totaal("best") },
+      goed: { naam: t("Goed", "Good"), tagline: t("Instap: goedkoop, let op condens", "Entry: cheap, watch for condensation") },
+      beter: { naam: t("Beter", "Better"), tagline: t("Degelijk: PIR, meeste R per cm", "Solid: PIR, most R per cm") },
+      best: { naam: "Best", tagline: t("Premium: Armaflex, dampdicht zonder naden", "Premium: Armaflex, vapour-tight without gaps") },
     },
     aanbevolen: { prijs: "goed", balans: "beter", kwaliteit: "best" }[b.budgetVoorkeur] || "beter",
   };
@@ -232,7 +227,7 @@ function toonAdvies() {
   var r = [t("CAMPER-ISOLATIEADVIES — camperbouwtools.nl", "CAMPER INSULATION PLAN — camperbouwtools.nl"), "",
     t("Seizoen:  ", "Season:   ") + s.naam + " (R ≥ " + formatGetal(doelR, 1) + ")", "Bus:      ".replace("Bus", t("Bus", "Van")) + g.naam, ""];
   DELEN.forEach(function (deel) { var d = delen[deel]; if (d) r.push(DEEL_LABEL[deel] + ": R " + formatGetal(d.R, 2) + " · U " + formatGetal(d.U, 2) + " — " + (d.R >= doelR ? t("op doel", "on target") : t("ONDER DOEL", "BELOW TARGET"))); });
-  laatsteSamenvatting = r.concat([""], pakketRegels(advies), ["", t("Indicatief, prijspeil 2026.", "Indicative, 2026 prices.")]).join("\n");
+  laatsteSamenvatting = r.concat([""], pakketRegels(advies), ["", t("Indicatief advies.", "Indicative advice.")]).join("\n");
 }
 
 function beginOpnieuw() {
