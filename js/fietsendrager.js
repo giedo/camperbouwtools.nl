@@ -43,8 +43,8 @@ var KH_FIETS = {
       },
       items: function (a) {
         return a.bus === "ducato"
-          ? [{ naam: "Fiamma Carry-Bike 200 DJ (Ducato > 2006)", spec: t("2 fietsen · op de rechter achterdeur · check de maximale belasting", "2 bikes · on the right rear door · check the maximum load"), prijs: 640, kg: 9, zoek: "Fiamma Carry-Bike 200 DJ Ducato", sleutel: "fiamma-200dj" }]
-          : [{ naam: t("Achterdeurdrager voor jouw bus", "Rear-door rack for your van"), spec: t("bijv. Thule Elite Van XT of Fiamma Carry-Bike", "e.g. Thule Elite Van XT or Fiamma Carry-Bike"), prijs: 0, kg: 9, zoek: "Thule Elite Van XT" }];
+          ? [{ naam: "Fiamma Carry-Bike 200 DJ (Ducato > 2006)", spec: t("2 fietsen · op de rechter achterdeur · check de maximale belasting", "2 bikes · on the right rear door · check the maximum load"), kg: 9, zoek: "Fiamma Carry-Bike 200 DJ Ducato", sleutel: "fiamma-200dj" }]
+          : [{ naam: t("Achterdeurdrager voor jouw bus", "Rear-door rack for your van"), spec: t("bijv. Thule Elite Van XT of Fiamma Carry-Bike", "e.g. Thule Elite Van XT or Fiamma Carry-Bike"), kg: 9, zoek: "Thule Elite Van XT" }];
       },
       data: function (a) { return { positie: "deur", dragerKg: 9, overbouwExtra: 0.3 }; },
     },
@@ -60,7 +60,7 @@ var KH_FIETS = {
         return { punten: p, redenen: r };
       },
       items: function (a) {
-        return [{ naam: "Thule EasyFold XT 2 (933)", spec: t("2 fietsen · max. 60 kg, 30 kg per fiets · kantelbaar · 13-polig", "2 bikes · max 60 kg, 30 kg per bike · tilting · 13-pin"), prijs: 599, kg: 18, zoek: "Thule EasyFold XT 2 933", sleutel: "thule-easyfold-xt2" }];
+        return [{ naam: "Thule EasyFold XT 2 (933)", spec: t("2 fietsen · max. 60 kg, 30 kg per fiets · kantelbaar · 13-polig", "2 bikes · max 60 kg, 30 kg per bike · tilting · 13-pin"), kg: 18, zoek: "Thule EasyFold XT 2 933", sleutel: "thule-easyfold-xt2" }];
       },
       data: function () { return { positie: "trekhaak", dragerKg: 18, overbouwExtra: 0.6 }; },
     },
@@ -74,7 +74,7 @@ var KH_FIETS = {
         if (a.aantal === "3") p -= 10;
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: t("Fietsrails of wielklemmen voor in de bus", "Bike rails or wheel clamps for inside"), spec: t("vastzetten aan sjorogen in de vloer", "secure to lashing points in the floor"), prijs: 60, kg: 4, zoek: t("fietsrail vloer bus wielklem", "bike floor rail van wheel clamp") }]; },
+      items: function () { return [{ naam: t("Fietsrails of wielklemmen voor in de bus", "Bike rails or wheel clamps for inside"), spec: t("vastzetten aan sjorogen in de vloer", "secure to lashing points in the floor"), kg: 4, zoek: t("fietsrail vloer bus wielklem", "bike floor rail van wheel clamp") }]; },
       data: function () { return { positie: "garage", dragerKg: 4, overbouwExtra: 0 }; },
     },
     { id: "dak", naam: t("Op het dak", "On the roof"), kort: t("Fietsen op een imperiaal of dakdragers.", "Bikes on a roof rack."),

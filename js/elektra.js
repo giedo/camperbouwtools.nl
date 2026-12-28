@@ -229,7 +229,7 @@ function toonAdvies() {
   r.push(t("               winter: ", "               winter: ") + formatGetal(zonWinter.aanbevolen) + " Wp");
   r.push(t("Omvormer:      ", "Inverter:      ") + (omvormer ? formatGetal(omvormer.aanbevolen) + " W" : t("niet nodig", "not needed")), "");
   r = r.concat(pakketRegels(advies));
-  r.push("", t("Indicatief advies, prijspeil 2026. Controleer altijd de specificaties van je eigen onderdelen.", "Indicative advice, 2026 prices. Always check the specifications of your own parts."));
+  r.push("", t("Indicatief advies. Controleer altijd de specificaties van je eigen onderdelen.", "Indicative advice. Always check the specifications of your own parts."));
   laatsteSamenvatting = r.join("\n");
 }
 

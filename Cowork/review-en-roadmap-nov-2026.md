@@ -29,8 +29,8 @@ Alle rekenkernen zijn in Node getest (zie sessie); uitkomsten komen overeen met 
 - **Amazon.nl** heeft sinds maart 2020 een eigen partnerprogramma (PartnerNet). Commissie per categorie; de enige openbare cijfers zijn van de lancering (gemiddeld ± 9,8%, sommige categorieën 14%) en kunnen intussen lager zijn. Controleer de actuele tabel in PartnerNet.
 - **EU-landen**: met één Associates-account (store ID) kun je verdienen in UK, DE, FR, IT, ES. **Nederland** zit in een aparte groep: daar stel je betaling apart in. **België (amazon.com.be)** kwamen we niet tegen in de OneLink-lijsten.
 - **OneLink** (automatisch doorsturen naar het juiste land) werkt volgens Geniuslink niet voor amazon.nl. Daarom kiest de site zelf de winkel per bezoeker (`kiesWinkel()` in `js/shared.js`).
-- **Regels**: drie kwalificerende verkopen binnen 180 dagen, anders sluit Amazon het account. De zin "Als Amazon-partner verdienen wij aan kwalificerende aankopen" staat al in de disclaimer.
-- **Aanpak in de code**: Bol blijft voor NL/BE (met directe productlinks); Amazon-zoeklinks per land met `&tag=` zodra je tags invult in `WINKELS`. Zoektermen zijn per taal (NL/EN), zodat ze op elke Amazon-site werken.
+- **Regels**: drie kwalificerende verkopen binnen 180 dagen, anders sluit Amazon het account. De verplichte Amazon-zin verschijnt vanzelf zodra er een Amazon-tag is ingevuld.
+- **Aanpak in de code** (dec 2026): NL/BE naar bol, alle andere landen naar Amazon. Zie `Cowork/affiliate-aansluiten.md`.
 
 ## 3. Ontbrekende tools (onderzoek + prioriteit)
 
@@ -51,6 +51,6 @@ Concurrenten zijn vooral Amerikaans (Far Out Ride: elektra-, kabel-, MPPT-calcul
 - [ ] Logo kiezen (`ontwerp/logo-keuze.html`); site staat nu op A · Blokbus.
 - [ ] Netlify: build command `node build.mjs`, publish `dist` (staat in `netlify.toml`). **Formulierdetectie aanzetten** onder Forms, anders komt feedback niet binnen.
 - [ ] E-mailadres `hallo@camperbouwtools.nl` bestaat? Anders aanpassen in `src/pages/cookies.html` en `disclaimer.html`.
-- [ ] Bol Partner-deeplink en Amazon-tags invullen in `WINKELS` (`js/shared.js`).
+- [ ] Bol- en Amazon-gegevens invullen in Netlify: zie `Cowork/affiliate-aansluiten.md`.
 - [ ] Wil je statistiek? Zet `METING.src` (bijv. Plausible of GoatCounter); laadt pas na toestemming.
 - [ ] Voorbeeldgetallen op de homepage (tegels, pakketprijs) controleren.

@@ -10,9 +10,9 @@ var DAK_RAND = 5, DAK_TUSSEN = 5;
 var DAK_STANDAARD = { compact: 250, middel: 300, groot: 350 };
 var DAK_PANEEL = { 115: [101.5, 66.8, 8], 175: [148.5, 66.8, 12], 200: [150, 68, 12] }; /* l × b (cm), kg; 200 Wp = aanname */
 var DAK_ITEMS = {
-  maxxfan: { naam: "MaxxFan Deluxe", l: 58.5, b: 41.7, kg: 6, soort: "gat", sleutel: "maxxfan-wit", prijs: 375, spec: t("ventilator · past in een uitsparing van 40 × 40 cm", "fan · fits a 40 × 40 cm cut-out") },
-  heki: { naam: "Dometic Midi Heki Style", l: 90, b: 70, kg: 11, soort: "gat", sleutel: "midi-heki", prijs: 909, spec: t("dakraam · uitsparing 70 × 50 cm (maat op het dak is een aanname)", "roof window · 70 × 50 cm cut-out (footprint is an assumption)") },
-  airco: { naam: t("Dakairco", "Roof air conditioner"), l: 100, b: 70, kg: 30, soort: "airco", prijs: 0, spec: t("maat en gewicht verschillen per model: check de handleiding", "size and weight differ per model: check the manual") },
+  maxxfan: { naam: "MaxxFan Deluxe", l: 58.5, b: 41.7, kg: 6, soort: "gat", sleutel: "maxxfan-wit", spec: t("ventilator · past in een uitsparing van 40 × 40 cm", "fan · fits a 40 × 40 cm cut-out") },
+  heki: { naam: "Dometic Midi Heki Style", l: 90, b: 70, kg: 11, soort: "gat", sleutel: "midi-heki", spec: t("dakraam · uitsparing 70 × 50 cm (maat op het dak is een aanname)", "roof window · 70 × 50 cm cut-out (footprint is an assumption)") },
+  airco: { naam: t("Dakairco", "Roof air conditioner"), l: 100, b: 70, kg: 30, soort: "airco", spec: t("maat en gewicht verschillen per model: check de handleiding", "size and weight differ per model: check the manual") },
 };
 
 /* Rijen vullen van voor naar achter; elk item mag 90° draaien. Geeft posities en wat niet past. */
@@ -85,9 +85,9 @@ function dakStart() {
       specChip(t("Vrije lengte", "Free length"), formatGetal(r.vrijeLengte) + " cm") + specChip(t("Gewicht dak", "Roof weight"), "± " + formatGetal(kg) + " kg") + "</div>" + m + '<div class="dak-wrap">' + svg + "</div>";
 
     if (typeof bpZetTool === "function") {
-      var planItems = items.filter(function (x) { return x.soort !== "paneel"; }).map(function (x) { return { naam: x.naam, spec: x.spec, prijs: x.prijs || 0, kg: x.kg, zoek: x.naam, sleutel: x.sleutel || "" }; });
-      if (rek) planItems.push({ naam: t("Imperiaal / dakrek voor jouw bus", "Roof rack for your van"), spec: t("± 35 kg (aanname)", "± 35 kg (assumption)"), prijs: 0, kg: 35, zoek: t("imperiaal camper bus", "roof rack campervan") });
-      if (n && !rek) planItems.push({ naam: t("Spoilerset / montagebeugels voor zonnepanelen", "Spoiler set / mounting brackets for solar panels"), spec: t("lijmen of schroeven op het dak", "glue or screw to the roof"), prijs: 40, kg: 2, zoek: t("zonnepaneel spoiler set camper", "solar panel spoiler mounting set campervan") });
+      var planItems = items.filter(function (x) { return x.soort !== "paneel"; }).map(function (x) { return { naam: x.naam, spec: x.spec, kg: x.kg, zoek: x.naam, sleutel: x.sleutel || "" }; });
+      if (rek) planItems.push({ naam: t("Imperiaal / dakrek voor jouw bus", "Roof rack for your van"), spec: t("± 35 kg (aanname)", "± 35 kg (assumption)"), kg: 35, zoek: t("imperiaal camper bus", "roof rack campervan") });
+      if (n && !rek) planItems.push({ naam: t("Spoilerset / montagebeugels voor zonnepanelen", "Spoiler set / mounting brackets for solar panels"), spec: t("lijmen of schroeven op het dak", "glue or screw to the roof"), kg: 2, zoek: t("zonnepaneel spoiler set camper", "solar panel spoiler mounting set campervan") });
       bpZetTool("dakindeling", { kern: [{ label: t("Past", "Fits"), waarde: r.pastNiet.length ? t("nee", "no") : t("ja", "yes") }, { label: t("Vrij", "Free"), waarde: formatGetal(r.vrijeLengte) + " cm" }, { label: t("Gewicht dak", "Roof weight"), waarde: formatGetal(kg) + " kg" }],
         data: { dakKg: kg, rek: rek }, items: planItems });
     }

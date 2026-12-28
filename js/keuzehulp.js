@@ -10,7 +10,7 @@
      uitkomst(antw) → { html, kern: [{label, waarde}], data: {} }   (optioneel: getallen bovenaan)
      opties: [{ id, naam, kort, pro: [], con: [], feiten?,
                 score(antw) → { punten, redenen: [] },
-                items(antw) → [{ naam, spec, prijs, kg, zoek, sleutel }],
+                items(antw) → [{ naam, spec, kg, zoek, sleutel }],
                 data(antw) → {} }] }
    ============================================================ */
 function khRendeerVragen(kh, vak, antw) {
@@ -71,7 +71,7 @@ function khStart(kh) {
         (o.feiten ? '<p class="optie-feiten">' + (typeof o.feiten === "function" ? o.feiten(a) : o.feiten) + "</p>" : "") +
         items.filter(function (it) { return it.zoek || it.sleutel; }).map(function (it) {
           return '<div class="product-item"><div class="product-naam">' + it.naam + "</div>" + (it.spec ? '<div class="product-spec">' + it.spec + "</div>" : "") +
-            (it.prijs ? '<div class="product-prijs">≈ €&nbsp;' + formatGetal(it.prijs) + "</div>" : "") + productLink(it.zoek || it.naam, it.sleutel) + "</div>";
+            productLink(it.zoek || it.naam, it.sleutel) + "</div>";
         }).join("") +
         '<button type="button" class="btn-kies-tier" data-kies-optie="' + o.id + '" aria-pressed="' + (o.id === gekozen) + '">' +
         (o.id === gekozen ? t("✓ In mijn bouwplan", "✓ In my build plan") : t("Kies deze", "Choose this")) + "</button></article>";

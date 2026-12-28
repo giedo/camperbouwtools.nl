@@ -37,7 +37,7 @@ var KH_KOELKAST = {
         if (a.vast === "ja") p += 15; else { p -= 15; r.push(t("Jij wilt hem juist los.", "You want it loose.")); }
         return { punten: p, redenen: r };
       },
-      items: function (a) { return [{ naam: "Dometic CoolMatic CRX 50", spec: t("50 L · 12/24 V · uitneembaar vriesvak", "50 L · 12/24 V · removable freezer"), prijs: 949, kg: 19, zoek: "Dometic CRX 50", sleutel: "dometic-crx-50" }]; },
+      items: function (a) { return [{ naam: "Dometic CoolMatic CRX 50", spec: t("50 L · 12/24 V · uitneembaar vriesvak", "50 L · 12/24 V · removable freezer"), kg: 19, zoek: "Dometic CRX 50", sleutel: "dometic-crx-50" }]; },
       data: function (a) { return { soort: "compressor", apparaten: [{ naam: t("Compressorkoelkast", "Compressor fridge"), watt: 45, uren: a.warm === "ja" ? 11 : 8, voltage: 12 }] }; },
     },
     { id: "koelbox", naam: t("Compressor-koelbox", "Compressor cool box"), kort: t("Dezelfde techniek, maar los en met een deksel bovenop.", "The same technology, but loose with a lid on top."),
@@ -51,7 +51,7 @@ var KH_KOELKAST = {
         if (a.personen === "3") { p -= 5; r.push(t("Met 3+ personen wordt 46 L krap.", "With 3+ people 46 L gets tight.")); }
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: "Dometic CFX3 45", spec: t("46 L · 12/24/230 V · app", "46 L · 12/24/230 V · app"), prijs: 849, kg: 18, zoek: "Dometic CFX3 45", sleutel: "dometic-cfx3-45" }]; },
+      items: function () { return [{ naam: "Dometic CFX3 45", spec: t("46 L · 12/24/230 V · app", "46 L · 12/24/230 V · app"), kg: 18, zoek: "Dometic CFX3 45", sleutel: "dometic-cfx3-45" }]; },
       data: function (a) { return { soort: "compressor", apparaten: [{ naam: t("Compressor-koelbox", "Compressor cool box"), watt: 45, uren: a.warm === "ja" ? 11 : 8, voltage: 12 }] }; },
     },
     { id: "absorptie", naam: t("Absorptiekoelkast (3-weg)", "Absorption fridge (3-way)"), kort: t("Koelt op gas, 230 V of 12 V tijdens het rijden.", "Cools on gas, 230 V or 12 V while driving."),
@@ -67,7 +67,7 @@ var KH_KOELKAST = {
         if (a.vast === "nee") p -= 10;
         return { punten: p, redenen: r };
       },
-      items: function () { return [{ naam: t("Dometic absorptiekoelkast (RM 5000-serie)", "Dometic absorption fridge (RM 5000 series)"), spec: t("3-weg: gas · 230 V · 12 V", "3-way: gas · 230 V · 12 V"), prijs: 0, kg: 20, zoek: "Dometic RM 5310", sleutel: "dometic-rm-5310" }]; },
+      items: function () { return [{ naam: t("Dometic absorptiekoelkast (RM 5000-serie)", "Dometic absorption fridge (RM 5000 series)"), spec: t("3-weg: gas · 230 V · 12 V", "3-way: gas · 230 V · 12 V"), kg: 20, zoek: "Dometic RM 5310", sleutel: "dometic-rm-5310" }]; },
       data: function () { return { soort: "absorptie", apparaten: [], gasGramPerDag: 300 }; },
     },
     { id: "passief", naam: t("Passieve koelbox", "Passive cool box"), kort: t("Koelbox met koelelementen of ijs, zonder stroom.", "Cool box with ice packs, no power."),
